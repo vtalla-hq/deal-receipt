@@ -199,9 +199,10 @@ def forecast_rows():
 
 
 def write_forecast(book):
-    ws = book.sheet("Forecast", "The March 2021 forecast against what happened",
+    ws = book.sheet("Forecast", "A forecast from 2021 documents against what happened in 2024",
                     "Calendar 2024, the first full year together. The forecast is the announcement-day model, not re-run: only "
-                    "Shaw's wireless business is taken out. Most of it, Freedom Mobile, was sold to Quebecor. Shaw Mobile stayed with Rogers.", [26, 48, 16, 13, 16, 13, 13, 15, 72], "A5")
+                    "Shaw's wireless business is taken out. Most of it, Freedom Mobile, was sold to Quebecor. Shaw Mobile stayed with Rogers. "
+                    "We built it in December 2026, before opening the later reports, but not blind: we knew that the deal had closed and that Rogers had reported $1 billion of savings.", [26, 48, 16, 13, 16, 13, 13, 15, 72], "A5")
     book.header(ws, 3, ["", "", "", "Forecast", "Forecast without wireless", "Actual", "Actual less forecast", "Difference, share"])
     book.header(ws, 4, ["Row id", "", "Unit", "forecast", "without_wireless", "actual", "difference", "difference_share"])
     ws.row_dimensions[3].height = 26
@@ -223,7 +224,7 @@ def write_forecast(book):
         ws.row_dimensions[at].height = 13
 
     at += 2
-    book.header(ws, at, ["Rogers alone in 2024: our 2021 forecast", "", "Unit", "Rogers alone", "", "Actual", "Difference",
+    book.header(ws, at, ["Rogers alone in 2024: our forecast from 2021 documents", "", "Unit", "Rogers alone", "", "Actual", "Difference",
                          "Difference, share"])
     ws[f"A{at}"].alignment = Alignment(wrap_text=False)
     ws.row_dimensions[at].height = 26
@@ -463,7 +464,7 @@ def write_receipt(book):
         ws[f"H{at}"].alignment = Alignment(wrap_text=True, horizontal="center", vertical="top")
     colour_words(ws, f"H{verdicts}:H{at}", {MET: GOOD, MET_OWN: UNSURE, MET_BOTH: GOOD, NOT_MET: BAD, CLAIMED: UNSURE})
     words_only('="The release gives no number for a significant rise. A promise per share counts as met if 2024 beats both 2022 and our '
-               '2021 forecast for Rogers without Shaw. Against that forecast, 2024 came out at "'
+               'forecast, from 2021 documents, for Rogers without Shaw. Against that forecast, 2024 came out at "'
                '&TEXT([Forecast!alone_eps@=H],"+0%;-0%")&" for reported earnings per share, "'
                '&TEXT([Forecast!alone_eps_adjusted@=H],"+0%;-0%")&" adjusted, and "'
                '&TEXT([Forecast!alone_cash_flow_per_share@=H],"+0%;-0%")&" for cash flow per share."', 2)
@@ -544,7 +545,7 @@ def write_receipt(book):
         {c: (f"={against('deal_return_full_depreciation', c)}", None) for c in by_peer}, total=True, note="Added later")
     add("cost_of_capital_low", "Cost of capital, low end", "ratio", {"D": f"={low}"}, PERCENT, note="CIBC's range at the announcement")
     add("cost_of_capital_high", "Cost of capital, high end", "ratio", {"D": f"={high}"}, PERCENT)
-    add("model_return_on_deal", "To compare: the return our 2021 model gave for 2024", "ratio",
+    add("model_return_on_deal", "To compare: the return our model from 2021 documents gave for 2024", "ratio",
         {"D": "=[Returns!return_on_deal@2024E]"}, PERCENT, note="With all of Shaw's wireless business")
     add("borrowing_rate_2024", "To compare: what Rogers paid on its debt in 2024", "ratio",
         {"D": f"={rogers('average_borrowing_rate', 2024)}"}, PERCENT, note="Before tax")
@@ -644,7 +645,7 @@ def write_answer(book, ws):
             f'"Rogers reported "&{got}&", less than it promised. ")')
     seen = (f'"Compared with two rivals, its 2024 accounts show "&IF({most}<=0,"no saving on either test. ","between "&IF({least}<=0,'
             f'"nothing",{billions(least)})&" and "&{billions(most)}&" billion, depending on the rival and the test. ")')
-    cost = ('[cost_of_capital_low@=D]*100&"% to "&[cost_of_capital_high@=D]*100&"% that Shaw\'s bank CIBC put on investors\' money in 2021. "')
+    cost = ('[cost_of_capital_low@=D]*100&"% to "&[cost_of_capital_high@=D]*100&"% that Shaw\'s bank CIBC estimated investors wanted in 2021. "')
     paid = (f'"The deal earned about "&{percent("deal_return")}&" on its price in 2024, "&{place("deal_return")}&"the "&{cost}'
             f'&"After all the depreciation on what it bought, it earned about "&{percent("deal_return_full_depreciation")}&", "'
             f'&{place("deal_return_full_depreciation")}&"that range."')

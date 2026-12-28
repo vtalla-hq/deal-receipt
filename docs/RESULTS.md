@@ -37,12 +37,14 @@ Commands: `uv run python scripts/build_receipt.py`, then `uv run python scripts/
 | Line, wireless included in the forecast | Forecast | Actual | Cell |
 |---|---|---|---|
 | Finance costs | 1,538 | 2,295 | `Forecast` `finance_costs` |
+| Net income | 3,222 | 1,734 | `Forecast` `net_income` |
+| Net debt over adjusted EBITDA | 3.6 | 4.5 | `Forecast` `leverage` |
 | Earnings per share, as reported | $6.09 | $3.25 | `Forecast` `eps` |
 | Return on invested capital | 8.0% | 6.5% | `Forecast` `return_on_capital` |
 
 ## Announcement-day model
 
-Frozen at the tag `announcement-day`, commit `00760cf`. The same cells are in both workbooks.
+Built in December 2026 from documents published by March 15, 2021, plus the bank opinions in Shaw's April 2021 circular. Frozen at the tag `announcement-day`, commit `00760cf`. The same cells are in both workbooks.
 
 | Result | Value | Cell |
 |---|---|---|

@@ -5,16 +5,16 @@ For the owner. Practise aloud with `model/final/deal_receipt.xlsx` open. Amounts
 ## The answer
 
 **1. What did you find, in one sentence?**
-Rogers reported the $1 billion a year of savings it promised, the 2024 accounts show part of that, and the price hasn't clearly been
-earned back: we estimate 5.2% on our planned measure (4.2% to 6.3%, depending on the rival), or 2.4% after all the depreciation on what
+Rogers reported the $1 billion a year of savings it promised, our tests on the 2024 accounts find part of that on average, and the price hasn't clearly been
+earned back: we estimate 5.2% on our main measure (4.2% to 6.3%, depending on the rival), or 2.4% after all the depreciation on what
 it bought, against the 5% to 6% cost of capital that Shaw's bank CIBC estimated in 2021.
 `Receipt`
 
 **2. Which number should I trust, 5.2% or 2.4%?**
-They answer different questions. The first charges Shaw's own old depreciation, 915. The second adds the 917 Rogers records each year
+They answer different questions. The first charges Shaw's own old depreciation, 915. The second adds the 917 Rogers recorded in 2024
 on the extra value it gave Shaw's assets when it bought them. If you ask what the buyer earned on what it paid, the second is stricter
 and I'd lead with both. The first was in the plan. The second was added after I saw the results, and says so.
-The first also sits on the edge: add back the July 2022 outage credits and it drops to 4.7%, below the range.
+The first also sits on the edge: add back the July 2022 outage credits and it drops to 4.7% (3.7% to 5.8%), below the range.
 `Receipt` `deal_return`, `deal_return_full_depreciation`
 
 **3. So was it a bad deal?**
@@ -52,12 +52,12 @@ the model has a separate net value: 8,815 with the savings and -3,791 without, o
 `Returns` `net_value`, `Scenarios`
 
 **9. How much saving did Rogers need?**
-338 a year on the growth method, 233 on the multiple method. With a cost of capital from 5% to 6% the range is 166 to 591. So the deal
-could pay with well under half of the promise. `Returns` `synergies_needed`, `Sensitivity`
+338 a year on the growth method, 233 on the multiple method. With a cost of capital from 5% to 6% the range is 166 to 591. So at our 5.4%
+the deal could pay with about a third of the promise. At 6% it needs more than half, and that is before the 6,500 Rogers promised to invest. `Returns` `synergies_needed`, `Sensitivity`
 
 **10. What is the DCF most sensitive to?**
 The cost of capital, then growth after 2027. Moving the cost of capital from 5.4% to 5.9% takes Shaw from $33.34 to $29.01 a share. Moving growth
-from 1% to 1.5% takes it to $36.81. About 75% of the value lies after 2027, and those two rates drive that part.
+from 1% to 1.5% takes it to $36.80. About 75% of the value lies after 2027, and those two rates drive that part.
 `Sensitivity`, first table; `DCF` `terminal_share`
 
 **11. Why is your value below the $40.50 Rogers paid?**
@@ -67,7 +67,7 @@ capital is the average of what Shaw's two banks used. `DCF` `value_per_share`
 **12. Why did 2024 earnings per share come in so far below your forecast, 3.25 against 6.09?**
 Finance costs were 2,295 against 1,538. Our model has the deal's debt at 3.1%; Rogers' average rate in 2024 was 4.61%. Depreciation was
 higher, there were 406 of restructuring and similar costs, the deal closed 15 months later than assumed, and the forecast still includes
-the wireless business that had to be sold. The business itself was close: adjusted EBITDA 9,617 against 9,766. `Forecast`
+Shaw's wireless business, most of which had to be sold. The business itself was close: adjusted EBITDA 9,617 against 9,766. `Forecast`
 
 ## The comparison
 
@@ -80,13 +80,16 @@ Its costs grew 9.9%, partly because it bought LifeWorks in September 2022. That 
 with BCE and 531 with TELUS.
 
 **15. Why not use more peers?**
-Quebecor bought Shaw's wireless business as part of this deal, so it isn't untouched. Cogeco's site doesn't allow automated downloads,
+Quebecor bought Freedom Mobile, most of Shaw's wireless business, as part of this deal, so it isn't untouched. Cogeco's site doesn't allow automated downloads,
 and Rogers part-owned it. Two peers are too few for a significance test, so there isn't one.
 
 **16. Couldn't you have picked the rules to fit the answer?**
-The rules and the 2021 model were committed before the later figures were loaded, and a test checks the frozen files against that git tag.
+The model was built in December 2026 from documents published by March 15, 2021, plus the bank opinions in Shaw's April 2021 circular.
+It and the rules were committed before the later figures were loaded, and a test checks the frozen files against that git tag.
 Some facts were already known, and the plan lists them. Changes made afterwards are dated in `docs/RECEIPT_PLAN.md`. None changed a
-test or a threshold.
+test or a threshold, but four choices the plan had left open were filled in afterwards: a limit of 5.5 for "just over 5 times" debt, the 5.1
+ratio and not the 6.2, beating both 2022 and Rogers alone for earnings, and both dividend ratios below 30%. The debt one decides a verdict:
+6.2 wouldn't pass.
 
 **17. Why is adjusted earnings per share "met, on Rogers' own measure only"?**
 The rule compares Rogers' own adjusted figure with 2022 and with our forecast for Rogers alone, $4.67. $5.09 passes. Rogers leaves 917

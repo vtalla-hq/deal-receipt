@@ -334,7 +334,7 @@ def test_receipt_checks_pass_and_the_answer_leads(values):
     assert answer == (
         "Rogers says it reached the $1 billion a year of savings it promised, but no filing lets us check. Compared with two "
         "rivals, its 2024 accounts show between $0.1 and $1.2 billion, depending on the rival and the test. The deal earned about "
-        "5.2% on its price in 2024, near the low end of the 5% to 6% that Shaw's bank CIBC put on investors' money in 2021. "
+        "5.2% on its price in 2024, near the low end of the 5% to 6% that Shaw's bank CIBC estimated investors wanted in 2021. "
         "After all the depreciation on what it bought, it earned about 2.4%, well below that range.")
     assert spread.startswith("The averages are $0.7 billion on costs and $0.5 billion on margin. Against BCE alone")
     order = list(receipt)

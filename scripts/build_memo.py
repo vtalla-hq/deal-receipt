@@ -300,7 +300,7 @@ def render_combined_chart(
         ax2.text(b_v + 0.18, y - 0.02, f"{b_v:.1f}%", color="#1D4B7A", fontsize=7.0, fontweight="bold", ha="left", va="center")
 
     ax2.set_yticks([0, 1, 2])
-    ax2.set_yticklabels(["All wear &\ntear booked", "No 2022\noutage", "Planned\nview"], fontsize=7.8, fontweight="bold", color="#171C22")
+    ax2.set_yticklabels(["All wear &\ntear booked", "No 2022\noutage", "Main\nmeasure"], fontsize=7.8, fontweight="bold", color="#171C22")
     ax2.set_xlim(0, 7.6)
     ax2.set_ylim(-0.48, 2.95)
     ax2.set_xticks([0, 2, 4, 6])
@@ -387,6 +387,12 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
 
     eps_rep_22 = float(f("Forecast", "actual_eps", "FY2022"))
     eps_rep_24 = float(f("Forecast", "actual_eps", "FY2024"))
+    eps_rep_23 = float(f("Forecast", "actual_eps", "FY2023"))
+    eps_alone = float(f("Receipt", "eps_adjusted", "rogers_alone"))
+    ret_fees_bce = float(f("Receipt", "deal_return_consent_fees", "BCE"))
+    ret_fees_telus = float(f("Receipt", "deal_return_consent_fees", "TELUS"))
+    lev_fc_24 = float(f("Forecast", "leverage", "forecast"))
+    lev_act_24 = float(f("Forecast", "leverage", "actual"))
     eps_adj_22 = float(f("Forecast", "actual_eps_adjusted", "FY2022"))
     eps_adj_24 = float(f("Forecast", "actual_eps_adjusted", "FY2024"))
     eps_adj_dep_24 = float(f("Receipt", "eps_adjusted_with_depreciation", "figure_2024"))
@@ -509,10 +515,10 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
             (
                 ("We built the model in December 2026 using only documents published by March 15, 2021, and the bank opinions in Shaw's April 2021 shareholder circular. "
                 "We saved the judging rules and froze the model before opening Rogers' 2023 to 2025 reports. "
-                "It wasn't a blind test: we already knew that the deal had closed, that Rogers had reported $1 billion of savings, and a few later debt figures. "
-                "Changes made afterwards are listed in the repository, including two rules we had left open, for debt and for earnings per share. "
-                "We used 2024 as the headline year because it was the first full calendar year together and predates Rogers consolidating Maple Leaf Sports & Entertainment in 2025. "
-                "Because nobody can observe what Rogers would have earned alone, we used BCE and TELUS as yardsticks and always show both rivals beside their average."),
+                "It wasn't a blind test: we already knew that the deal had closed, that Rogers had reported $1 billion of savings, a few later debt figures, and some 2022 and 2023 results for BCE and TELUS. "
+                "Changes made afterwards are listed in the repository, including four choices we had left open: how close counts as just over 5 times debt, which of Rogers' two debt ratios to use, what counts as higher earnings per share, and that dividends must pass on both measures. "
+                "We used 2024 because it was the first full year together. "
+                "Nobody can see what Rogers would have earned alone, so BCE and TELUS are our yardsticks."),
                 False,
                 None,
             ),
@@ -543,28 +549,28 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
     rows_data = [
         (
             f"Savings above {fmt_b(syn_promised, 0)}/yr within 2 years",
-            f"Rogers reported {fmt_b(syn_got, 0)}/yr by early 2024.",
+            f"Rogers reported {fmt_b(syn_got, 0)}/yr by early 2024. The promise was more than that.",
             "Company says met, filings can't confirm",
             RGB_PART,
             HEX_PART_BG,
         ),
         (
-            "Much higher earnings per share (2022 vs. 2024)",
-            f"Reported: {fmt_cad(eps_rep_22)} to {fmt_cad(eps_rep_24)}. Adjusted by Rogers (leaving out one-offs and {fmt_m(fair_val_dep)} of Shaw asset depreciation): {fmt_cad(eps_adj_22)} to {fmt_cad(eps_adj_24)}. Counting that depreciation: about {fmt_cad(eps_adj_dep_24)}. Interest on money borrowed early for Shaw had already cut 2022 by about $0.31.",
+            "Much higher earnings per share from the first year (2022 vs. 2024)",
+            f"Reported: {fmt_cad(eps_rep_22)} to {fmt_cad(eps_rep_24)}. Adjusted by Rogers (leaving out one-offs and {fmt_m(fair_val_dep)} of Shaw asset depreciation): {fmt_cad(eps_adj_22)} to {fmt_cad(eps_adj_24)}. Counting that depreciation: about {fmt_cad(eps_adj_dep_24)}, which wouldn't pass, because we forecast {fmt_cad(eps_alone)} for Rogers alone. Reported earnings were {fmt_cad(eps_rep_23)} in 2023, the year it closed. Interest on money borrowed early for Shaw had already cut 2022 by about $0.31.",
             f"Reported: not met\nAdjusted: {v_eps_adj}",
             RGB_INK,
             HEX_PAPER_ALT,
         ),
         (
-            "Much higher cash flow per share",
+            "Much higher cash flow per share from the first year",
             f"Rose from {fmt_cad(cfps_22)} in 2022 to {fmt_cad(cfps_24)} in 2024. Rogers gave no number, so met means above both 2022 and our forecast for Rogers alone.",
             "Met",
             RGB_MET,
             HEX_MET_BG,
         ),
         (
-            f"Debt just over {fmt_x(lev_prom, 0)} earnings at close",
-            f"{fmt_x(lev_got)} counting a full year of Shaw; {fmt_x(lev_3mo)} printed with only 3 months since closing.",
+            f"Debt just over {fmt_x(lev_prom, 0)} yearly operating profit at close",
+            f"{fmt_x(lev_got)} in June 2023, counting a full year of Shaw. Rogers also printed {fmt_x(lev_3mo)}, counting 3 months, which wouldn't pass.",
             "Met",
             RGB_MET,
             HEX_MET_BG,
@@ -624,10 +630,10 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
             ("adjusted profit ", True, None),
             ("(operating earnings before interest, taxes, depreciation, and one-off charges) with BCE and TELUS. ", False, None),
             (
-                (f"The cost test asks how much lower Rogers' costs were than if they had grown like a rival's. On average that suggests {fmt_m(cost_avg)} of savings, but the two rivals split widely. "
+                (f"The cost test adds up what Rogers and Shaw's cable business spent in 2022, grows that at a rival's pace, and asks how much less Rogers really spent in 2024. On average that suggests {fmt_m(cost_avg)} of savings, but the two rivals split widely. "
                 f"TELUS's costs grew {fmt_pct(peer_cost_telus)}, partly because it bought LifeWorks in September 2022, lifting the TELUS comparison to {fmt_m(cost_telus)}. "
                 f"Against BCE alone, the cost test gives just {fmt_m(cost_bce)}. "
-                f"Holding 2022 combined costs flat with no rival yardstick gives {fmt_m(cost_nopeer)}. "
+                f"With 2022 costs held flat and no rival, it gives {fmt_m(cost_nopeer)}. "
                 f"The margin test asks how much more of each dollar of sales Rogers kept as profit, beyond the change at its rivals. That is steadier: {fmt_m(margin_bce)} against BCE and {fmt_m(margin_telus)} against TELUS (average {fmt_m(margin_avg)}). "
                 f"Because both averages are positive but under {fmt_b(syn_promised, 0)}, our verdict is "),
                 False,
@@ -641,15 +647,15 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
     add_body(
         doc,
         [
-            ("Returns depend on how depreciation and 2022 outages are treated. ", True, None),
+            ("The return depends on how depreciation and the July 2022 outage are treated. ", True, None),
             (
-                (f"Using Shaw's old depreciation charge, the deal earned {fmt_pct(ret_avg)} a year on the {fmt_b(price_paid)} price ({fmt_pct(ret_telus)} against TELUS, {fmt_pct(ret_bce)} against BCE). "
+                (f"The return is Rogers' extra 2024 profit, compared with Rogers alone growing like a rival, divided by the price. Using Shaw's old depreciation charge, the deal earned {fmt_pct(ret_avg)} in 2024 on the {fmt_b(price_paid)} price ({fmt_pct(ret_telus)} against TELUS, {fmt_pct(ret_bce)} against BCE). "
                 f"That sits only just inside the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} cost of capital. "
                 f"In July 2022 an outage led Rogers to credit customers {fmt_m(outage)}, which made 2022 look weaker. Without that, the return is {fmt_pct(ret_out_avg)} ({fmt_pct(ret_out_telus)} to {fmt_pct(ret_out_bce)}). "
-                f"Rogers also records {fmt_m(fair_val_dep)} of yearly depreciation and amortization on the extra value it placed on Shaw's assets. "
+                f"Rogers also recorded {fmt_m(fair_val_dep)} of depreciation and amortization in 2024 on the extra value it placed on Shaw's assets. "
                 f"Counting all of that depreciation cuts the 2024 return to {fmt_pct(ret_full_avg)} ({fmt_pct(ret_full_telus)} to {fmt_pct(ret_full_bce)}). "
-                f"That sits below the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} cost of capital under both rivals and below Rogers' {fmt_pct(borrow_2024, 2)} average borrowing rate. "
-                f"The price leaves out {fmt_m(consent_fees)} of fees Rogers paid to keep the Shaw financing when closing slipped. With them the first figure is {fmt_pct(ret_fees_avg)}, not {fmt_pct(ret_avg)}."),
+                f"That is below the cost of capital under both rivals. We added the {fmt_pct(ret_out_avg)} and {fmt_pct(ret_full_avg)} views after seeing the results, so neither is used for a verdict. "
+                f"The price leaves out {fmt_m(consent_fees)} of fees Rogers paid to keep the Shaw financing when closing slipped. With them the first figure is {fmt_pct(ret_fees_avg)} ({fmt_pct(ret_fees_telus)} to {fmt_pct(ret_fees_bce)})."),
                 False,
                 None,
             ),
@@ -709,7 +715,8 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
                 f"After that come interest and other costs. Finance costs were {fmt_b(fin_act, 2)} versus {fmt_b(fin_fc, 2)} forecast ({fmt_m(fin_diff_m)}, or {fmt_pct(fin_diff, 0)} higher). "
                 f"Net income was {fmt_b(ni_act, 2)} against {fmt_b(ni_fc, 2)} expected ({fmt_m(ni_diff_m)}, or {fmt_pct(abs(ni_diff), 0)} lower). "
                 f"Those two forecasts still include Shaw's wireless business, and the actual profit is after {fmt_m(restructuring)} of restructuring and other costs that we didn't forecast. "
-                f"Our forecast assumed a closing at the start of 2022 rather than {closing_got}, and put the deal's debt at {fmt_pct(model_debt_rate)} compared with Rogers' {fmt_pct(borrow_2024, 2)} average rate in 2024."),
+                f"Our forecast assumed a closing at the start of 2022 rather than {closing_got}, and put the deal's debt at {fmt_pct(model_debt_rate)} compared with Rogers' {fmt_pct(borrow_2024, 2)} average rate in 2024. "
+                f"Debt ended 2024 at {fmt_x(lev_act_24)} adjusted profit, against {fmt_x(lev_fc_24)} in the forecast."),
                 False,
                 None,
             ),
@@ -723,7 +730,7 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
         doc,
         [
             (
-                ("This work covers one deal and two rivals. It is not a controlled experiment. "
+                ("This is one deal and two rivals, not a controlled experiment. "
                 "We can show what public accounts say and whether that fits the company's claim, not prove what would have happened without the merger. "
                 "Real cost cuts can still be hidden by inflation, reinvestment, or lost customers. "
                 "Filings also cannot show what Rogers counted as a saving or whether customers paid through higher bills or weaker service."),
@@ -740,7 +747,7 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
         doc,
         [
             (
-                ("Every reported figure in the workbook has its source document and page number, and our own assumptions are listed with reasons. "
+                ("Every reported figure in the workbook has its source document and page (or web page), and our own assumptions are listed with reasons. "
                 "A separately written Python program works out the same figures from scratch, and the frozen model and judging rules are preserved in git history. "
                 "Inspect the workbook, rules, and code at "),
                 False,

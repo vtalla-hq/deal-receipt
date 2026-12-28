@@ -501,6 +501,15 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
     goodwill_act = float(f("Forecast", "goodwill", "actual"))
 
     consent_fees = abs(float(f("Results", "Rogers.consent_fees.FY2023.RCI_AR23", "Value")))
+    ret_fees_bce = float(f("Receipt", "deal_return_consent_fees", "BCE"))
+    ret_fees_telus = float(f("Receipt", "deal_return_consent_fees", "TELUS"))
+    margin_outage = [float(f("Receipt", "margin_test_outage", peer)) for peer in ("BCE", "TELUS")]
+    cable_cost_telus = float(f("Receipt", "cable_cost_test", "TELUS"))
+    eps_rep_23 = float(f("Forecast", "actual_eps", "FY2023"))
+    eps_alone = float(f("Receipt", "eps_adjusted", "rogers_alone"))
+    costs_2021 = abs(float(f("Results", "Rogers.shaw_costs.FY2021.RCI_AR22", "Value")))
+    lev_fc_24 = float(f("Forecast", "leverage", "forecast"))
+    lev_act_24 = float(f("Forecast", "leverage", "actual"))
     ret_fees_avg = float(f("Receipt", "deal_return_consent_fees", "Average"))
     restructuring = abs(float(f("Results", "Rogers.restructuring.FY2024.RCI_AR24", "Value")))
     cash_payout = float(f("Results", "Rogers.dividends_paid.FY2024.RCI_AR24", "Value")) / -float(f("Results", "Rogers.free_cash_flow.FY2024.RCI_AR24", "Value"))
@@ -669,7 +678,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
                 (
                     f"Rogers paid {fmt_b(price_paid)}, after selling Freedom Mobile (most of Shaw's wireless business). "
                     f"We estimate the deal earned {fmt_pct(ret_avg)} in 2024 ({fmt_pct(ret_telus)} to {fmt_pct(ret_bce)}, depending on the rival), only just inside "
-                    f"the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} that Shaw's bank CIBC put on investors' money in 2021. After all the depreciation Rogers "
+                    f"the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} a year that Shaw's bank CIBC estimated investors wanted in 2021. After all the depreciation Rogers "
                     f"books on what it bought, it earned {fmt_pct(ret_full_avg)} ({fmt_pct(ret_full_telus)} to {fmt_pct(ret_full_bce)})."
                 ),
                 14.5,
@@ -701,7 +710,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         2.08,
         3.40,
         0.92,
-        f"As planned ({fmt_pct(ret_telus)} TELUS to {fmt_pct(ret_bce)} BCE)\n"
+        f"Our main measure ({fmt_pct(ret_telus)} TELUS to {fmt_pct(ret_bce)} BCE)\n"
         f"Without 2022 outage credits: {fmt_pct(ret_out_avg)} ({fmt_pct(ret_out_telus)} to {fmt_pct(ret_out_bce)})",
         size=13,
         color=BG_COUNTER,
@@ -752,8 +761,8 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         f"This presentation checks the results of Rogers Communications buying Shaw Communications, built for a deal committee deciding what to demand before the next large merger. "
         f"All figures are in Canadian dollars. Rogers reported reaching its {fmt_b(syn_got)} yearly savings target by early 2024. "
         f"In the 2024 accounts, measured against BCE and TELUS, implied savings range from {fmt_m(sav_min)} to {fmt_m(sav_max)} depending on the rival and test, averaging {fmt_m(cost_avg)} on costs and {fmt_m(margin_avg)} on margin. "
-        f"On the {fmt_b(price_paid)} net price paid, the deal earned {fmt_pct(ret_avg)} a year as planned, only just inside the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} cost of capital, and {fmt_pct(ret_out_avg)} without Rogers' July 2022 outage credits. "
-        f"Counting all depreciation Rogers books on Shaw's assets lowers the return to {fmt_pct(ret_full_avg)}, below the cost of capital under both rivals. So the price has not clearly been earned back.",
+        f"On the {fmt_b(price_paid)} net price paid, the deal earned {fmt_pct(ret_avg)} in 2024 on our main measure ({fmt_pct(ret_telus)} to {fmt_pct(ret_bce)}), only just inside the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} cost of capital, and {fmt_pct(ret_out_avg)} ({fmt_pct(ret_out_telus)} to {fmt_pct(ret_out_bce)}) without Rogers' July 2022 outage credits. "
+        f"Counting all depreciation Rogers books on Shaw's assets lowers the return to {fmt_pct(ret_full_avg)} ({fmt_pct(ret_full_telus)} to {fmt_pct(ret_full_bce)}), below the cost of capital under both rivals. So the price has not clearly been earned back.",
         "Receipt!synergies, Receipt!cost_test, Receipt!margin_test, Receipt!price_paid, Receipt!deal_return, "
         "Receipt!deal_return_outage, Receipt!deal_return_full_depreciation, Receipt!cost_of_capital_low, Receipt!cost_of_capital_high, "
         "Results!Rogers.shaw_fair_value_depreciation.FY2024.RCI_AR24.",
@@ -794,33 +803,33 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
     promise_rows = [
         (
             f"Savings above {fmt_b(syn_promised, 0)} a year within two years",
-            f"Rogers reported {fmt_b(syn_got, 0)} a year by early 2024 (Q1 2024 release).",
+            f"Rogers reported {fmt_b(syn_got, 0)} a year by early 2024 (Q1 2024 release). The promise was more than that.",
             "◐ Company says met, filings can't confirm",
             PART_INK,
             PART_BG,
         ),
         (
-            "Much higher earnings per share (2022 vs. 2024)",
+            "Much higher earnings per share from the first year (2022 vs. 2024)",
             (
                 f"Reported: {fmt_cad(eps_rep_22)} to {fmt_cad(eps_rep_24)}. Adjusted by Rogers (leaves out one-offs and "
                 f"{fmt_m(fair_val_dep)} of Shaw asset depreciation): {fmt_cad(eps_adj_22)} to {fmt_cad(eps_adj_24)}. "
-                f"With that depreciation counted: about {fmt_cad(eps_adj_dep_24)}. "
-                "Interest on money borrowed early for Shaw had already cut 2022 by about $0.31."
+                f"With that depreciation counted, {fmt_cad(eps_adj_dep_24)} wouldn't pass: we forecast {fmt_cad(eps_alone)} for Rogers alone. "
+                f"Interest on money borrowed early for Shaw had already cut 2022 by about $0.31. Reported 2023, the year it closed: {fmt_cad(eps_rep_23)}."
             ),
             f"✕ Reported: not met\n◐ Adjusted: {v_eps_adj}",
             INK,
             BG_PAPER_ALT,
         ),
         (
-            "Much higher cash flow per share (2022 vs. 2024)",
-            f"{fmt_cad(cfps_22)} to {fmt_cad(cfps_24)} ({fmt_pct(cfps_chg, 1, sign=True)}). Rogers gave no number, so met means above both 2022 and our forecast for Rogers alone.",
+            "Much higher cash flow per share from the first year",
+            f"{fmt_cad(cfps_22)} to {fmt_cad(cfps_24)} ({fmt_pct(cfps_chg, 1, sign=True)}). Rogers gave no number for either promise, so met means above both 2022 and our forecast for Rogers alone.",
             "✓ Met",
             MET_INK,
             MET_BG,
         ),
         (
-            f"Debt just over {fmt_x(lev_prom, 0)} yearly earnings at closing",
-            f"{fmt_x(lev_got)} counting 12 months of Shaw earnings (Q2 2023); {fmt_x(lev_3mo)} printed with only 3 months since closing.",
+            f"Debt just over {fmt_x(lev_prom, 0)} yearly operating profit at closing",
+            f"{fmt_x(lev_got)} in June 2023, counting 12 months of Shaw. Rogers also printed {fmt_x(lev_3mo)}, counting 3 months, which wouldn't pass.",
             "✓ Met",
             MET_INK,
             MET_BG,
@@ -848,7 +857,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         ),
     ]
 
-    row_heights = [0.36, 0.54, 1.30, 0.60, 0.60, 0.72, 0.46, 0.46]
+    row_heights = [0.34, 0.52, 1.36, 0.60, 0.60, 0.72, 0.45, 0.45]
     for idx, h in enumerate(row_heights):
         tbl.rows[idx].height = Inches(h)
 
@@ -927,7 +936,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         [
             (
                 "From the news and the brief: ",
-                "The deal had closed, Rogers had reported $1B of savings, Freedom Mobile was sold, and debt was 4.7x earnings in early 2024.",
+                "The deal had closed, Rogers had reported $1B of savings, Freedom Mobile was sold, and debt was 4.7x adjusted EBITDA in early 2024.",
                 12.5,
                 INK,
             ),
@@ -949,14 +958,14 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         right_b.text_frame,
         [
             (
-                "Two open thresholds filled in later: ",
-                f'"Just over 5x" was set below 5.5x; "accretive" required beating both 2022 and Rogers alone. Either test alone gives the same two verdicts, but the {fmt_cad(eps_adj_dep_24)} passes one and fails the other.',
+                "Four open choices filled in later: ",
+                f'"Just over 5x" means below 5.5x. Debt uses {fmt_x(lev_got)}; {fmt_x(lev_3mo)} wouldn\'t pass. Earnings must beat 2022 and Rogers alone. Dividends must pass on both measures.',
                 12.5,
                 INK,
             ),
             (
                 "Price correction & extra views: ",
-                f"Added 2021 deal costs to price ({fmt_m(shaw_costs)} total) plus extra views not used for verdicts: full-depreciation return (+{fmt_m(fair_val_dep)}), outage-adjusted return ({fmt_pct(ret_out_avg)}), and cable-only tests.",
+                f"Added {fmt_m(costs_2021)} of 2021 deal costs (now {fmt_m(shaw_costs)} in all), which took the return from 5.3% to {fmt_pct(ret_avg)}. Extra views, not used for verdicts: all depreciation, no outage credits, cable only.",
                 12.5,
                 INK,
             ),
@@ -976,7 +985,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         f"On December 27, 2026, we saved the judging rules in RECEIPT_PLAN.md before opening any later annual reports. On December 28, we froze the model and then opened the 2023 to 2025 filings. "
         f"The top of the plan lists what was already known from the brief and search snippets — the closing date, Rogers' reported $1 billion of synergies, Freedom Mobile's sale, Q1 2024 leverage of 4.7x, and later Cogeco, MLSE, and Blackstone deals — and confirms none was used in the model's assumptions. "
         f"For the no-merger yardstick, we used equal-weighted telecom segments of BCE and TELUS chained year by year: from 2022 to 2024, costs moved {fmt_pct(peer_cost_bce, 1, sign=True)} at BCE and {fmt_pct(peer_cost_telus, 1, sign=True)} at TELUS, while EBITDA grew {fmt_pct(peer_eb_bce, 1, sign=True)} and {fmt_pct(peer_eb_telus, 1, sign=True)}. "
-        f"All post-opening changes are logged openly: two thresholds the plan had left open were set after opening the filings — below 5.5x for leverage, and beating both 2022 and Rogers alone for accretion — plus 2021 deal costs were added to the price and extra views such as full-depreciation and outage-adjusted returns were added.",
+        f"All post-opening changes are logged openly: four choices the plan had left open were made after opening the filings: below 5.5x for debt, the {fmt_x(lev_got)} ratio and not the {fmt_x(lev_3mo)}, beating both 2022 and Rogers alone for earnings per share, and both dividend ratios below 30%. The debt choice decides a verdict, because {fmt_x(lev_3mo)} would not pass. In addition, 2021 deal costs were added to the price and extra views such as full-depreciation and outage-adjusted returns were added.",
         "Peers!cost_growth, Peers!ebitda_growth, Receipt!shaw_costs, Receipt!deal_return_outage, "
         "Results!Rogers.shaw_fair_value_depreciation.FY2024.RCI_AR24.",
     )
@@ -1077,7 +1086,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
             ),
             (
                 "What's left out: ",
-                f"{fmt_m(consent_fees)} of fees to keep the Shaw financing when closing slipped. With them the 2024 return is {fmt_pct(ret_fees_avg)}, not {fmt_pct(ret_avg)}.",
+                f"{fmt_m(consent_fees)} of fees to keep the Shaw financing when closing slipped. With them the 2024 return is {fmt_pct(ret_fees_avg)} ({fmt_pct(ret_fees_telus)} to {fmt_pct(ret_fees_bce)}).",
                 12,
                 INK,
             ),
@@ -1151,9 +1160,8 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         ser.format.fill.solid()
         ser.format.fill.fore_color.rgb = colors5[s_idx]
         # Solid fill on negative no-savings bars: set invertIfNegative=0 inside the <c:dPt> element itself
-        pt_neg = ser.points[2]
-        pt_neg.format.fill.solid()
-        pt_neg.format.fill.fore_color.rgb = MISS_INK if s_idx == 0 else OCHRE
+        ser.points[2].format.fill.solid()
+        ser.points[2].format.fill.fore_color.rgb = colors5[s_idx]
         set_dpt_invert_false(ser, 2)
         ser.has_data_labels = True
         dl = ser.data_labels
@@ -1195,7 +1203,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         2.68,
         3.37,
         0.58,
-        f"Growth method ({fmt_m(syn_need_g)}) vs. multiple ({fmt_m(syn_need_m)}) at {fmt_pct(wacc_base)} base WACC; rises to {fmt_m(sens['range_high']['syn_growth'])} at {fmt_pct(coc_high)}.",
+        f"Growth and multiple method, at a {fmt_pct(wacc_base)} WACC. At {fmt_pct(coc_high)}: {fmt_m(sens['range_high']['syn_growth'])} and {fmt_m(sens['range_high']['syn_mult'])}.",
         size=12,
         color=INK,
     )
@@ -1239,7 +1247,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         f"Without synergies, the deal would lose {fmt_b(abs(nv_none_g))} of value for Rogers on the growth method and {fmt_b(abs(nv_none_m))} on the multiple method. "
         f"With the full {fmt_b(syn_promised)} a year of synergies — worth {fmt_b(val_syn)} in present value net of integration costs — net value reached {fmt_b(nv_full_g)} to {fmt_b(nv_full_m)}. "
         f"To break even at our {fmt_pct(wacc_base)} base cost of capital, Rogers needed {fmt_m(syn_need_g)} a year on the growth method or {fmt_m(syn_need_m)} on the multiple method — "
-        f"rising to {fmt_m(sens['range_high']['syn_growth'])} a year at a {fmt_pct(coc_high, 0)} cost of capital. "
+        f"rising to {fmt_m(sens['range_high']['syn_growth'])} and {fmt_m(sens['range_high']['syn_mult'])} a year at a {fmt_pct(coc_high, 0)} cost of capital. "
         f"The values leave out the {fmt_b(invest)} the release promised to invest: if all of it were new, it would cost up to {fmt_b(invest_cost)} at closing, before any tax saving. If several things went wrong at once, net value would be {fmt_b(nv_bad_g, sign=True)} on the growth method or {fmt_b(nv_bad_m, sign=True)} on the multiple method. The Shaw family owns 4.5% of the merged company, so that part of the value is theirs.",
         "Returns!net_value, Returns!net_value_multiple, Returns!synergies_needed, Returns!synergies_needed_multiple, "
         "Returns!shaw_value, Returns!shaw_value_multiple, Returns!value_synergies, Returns!value_integration, "
@@ -1252,7 +1260,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
     s6 = prs.slides.add_slide(blank)
     set_bg(s6, BG_COUNTER)
     t6 = (
-        f"Only part of the {fmt_b(syn_got)} Rogers reported shows up in its 2024 accounts, "
+        f"On average our tests find only part of the {fmt_b(syn_got)} Rogers reported, "
         f"and against BCE alone just {fmt_m(cost_bce)} on costs"
     )
     add_title(s6, t6)
@@ -1383,7 +1391,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
             ),
             (
                 "Margin test is tighter: ",
-                f"Both peers cluster near half the claim: {fmt_m(margin_bce)} (BCE) to {fmt_m(margin_telus)} (TELUS), avg {fmt_m(margin_avg)} ({fmt_m(margin_outage_avg)} removing 2022 outage credits).",
+                f"Both peers cluster near half the claim: {fmt_m(margin_bce)} (BCE) to {fmt_m(margin_telus)} (TELUS), avg {fmt_m(margin_avg)}. Without the 2022 outage credits, {fmt_m(margin_outage_avg)} ({fmt_m(margin_outage[0])} to {fmt_m(margin_outage[1])}).",
                 12.5,
                 INK,
             ),
@@ -1395,7 +1403,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
             ),
             (
                 "Extra cable-only view: ",
-                f"Cable costs show {fmt_m(cable_cost_avg)} avg ({fmt_m(cable_cost_bce)} BCE); added later, not used for the verdict.",
+                f"Cable costs show {fmt_m(cable_cost_avg)} avg ({fmt_m(cable_cost_bce)} BCE, {fmt_m(cable_cost_telus)} TELUS); added later, not used for the verdict.",
                 12,
                 INK_MUTED,
             ),
@@ -1429,7 +1437,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
     set_bg(s7, BG_COUNTER)
     t7 = (
         f"We estimate the deal earned {fmt_pct(ret_avg)} on its price ({fmt_pct(ret_telus)} to {fmt_pct(ret_bce)}), "
-        f"or {fmt_pct(ret_full_avg)} after all the depreciation"
+        f"or {fmt_pct(ret_full_avg)} ({fmt_pct(ret_full_telus)} to {fmt_pct(ret_full_bce)}) after all depreciation"
     )
     add_title(s7, t7)
 
@@ -1447,9 +1455,9 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
     )
 
     row_labels_7 = [
-        ("Planned view", "Shaw's old\ndepreciation", 3.30),
-        ("No 2022 outage", "adds back July\n2022 credits", 4.29),
-        ("All depreciation", "full wear & tear\nRogers books", 5.28),
+        ("Main measure", "Shaw's old\ndepreciation", 3.14),
+        ("No 2022 outage", "adds back July\n2022 credits", 4.02),
+        ("All depreciation", "full wear & tear\nRogers books", 4.90),
     ]
     for name, sub, ry in row_labels_7:
         add_box(s7, 0.66, ry, 1.58, 0.26, name, size=12.5, bold=True, color=INK, align=PP_ALIGN.RIGHT)
@@ -1491,7 +1499,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
     s_bce7.add_data_point(ret_full_bce, 1.0)
 
     ch7 = s7.shapes.add_chart(
-        XL_CHART_TYPE.XY_SCATTER_LINES, Inches(2.30), Inches(1.96), Inches(5.96), Inches(4.74), xy7
+        XL_CHART_TYPE.XY_SCATTER_LINES, Inches(2.30), Inches(1.96), Inches(5.96), Inches(4.28), xy7
     ).chart
     style_chart_common(ch7, show_legend=True, legend_pos=XL_LEGEND_POSITION.TOP)
 
@@ -1586,9 +1594,16 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
     ch7.value_axis.maximum_scale = 4.15
     ch7.value_axis.major_unit = 1.0
 
+    add_box(
+        s7, 0.80, 6.30, 7.35, 0.46,
+        f"Rogers' return on all its capital: {fmt_pct(roic[2022])} in 2022, {fmt_pct(roic[2023])} in 2023, {fmt_pct(roic[2024])} in 2024 and {fmt_pct(roic[2025])} in 2025. "
+        "The deal isn't the only reason it moved: Rogers took in MLSE in 2025.",
+        size=12, color=INK_MUTED,
+    )
+
     # Right: Paired return readout (planned + outage-adjusted together with full depreciation)
     add_panel(s7, 8.65, 1.48, 4.13, 2.66, fill=BG_PAPER, border=RULE, border_pt=1.0)
-    add_box(s7, 8.90, 1.62, 3.63, 0.28, "Planned view (old depreciation)", size=13, bold=True, color=INK_MUTED)
+    add_box(s7, 8.90, 1.62, 3.63, 0.28, "Main measure (old depreciation)", size=13, bold=True, color=INK_MUTED)
     add_box(s7, 8.90, 1.94, 3.63, 0.54, f"{fmt_pct(ret_avg)}  ({fmt_pct(ret_out_avg)} ex-outage)", size=22, bold=True, color=INK)
     add_box(
         s7,
@@ -1605,15 +1620,15 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
 
     add_panel(s7, 8.65, 4.30, 4.13, 2.56, fill=MISS_BG, border=RULE, border_pt=1.0)
     add_box(s7, 8.90, 4.44, 3.63, 0.28, "All depreciation booked on Shaw", size=13, bold=True, color=MISS_INK)
-    add_box(s7, 8.90, 4.70, 3.63, 0.54, f"{fmt_pct(ret_full_avg)} a year", size=28, bold=True, color=MISS_INK)
+    add_box(s7, 8.90, 4.70, 3.63, 0.54, f"{fmt_pct(ret_full_avg)} in 2024", size=28, bold=True, color=MISS_INK)
     add_box(
         s7,
         8.90,
         5.24,
         3.63,
         1.56,
-        f"{fmt_pct(ret_full_telus)} (TELUS) to {fmt_pct(ret_full_bce)} (BCE), below the cost of capital with both. Takes off {fmt_m(fair_val_dep)} more depreciation and amortization.\n"
-        f"Rogers' return on all its capital: {fmt_pct(roic[2022])} in 2022, {fmt_pct(roic[2023])}, {fmt_pct(roic[2024])}, then {fmt_pct(roic[2025])} in 2025, when it took in MLSE.",
+        f"{fmt_pct(ret_full_telus)} (TELUS) to {fmt_pct(ret_full_bce)} (BCE), below the cost of capital with both. Takes off {fmt_m(fair_val_dep)} more depreciation and amortization. "
+        f"We added this view and the {fmt_pct(ret_out_avg)} one after seeing the results, so neither is used for a verdict.",
         size=12,
         color=INK,
     )
@@ -1626,10 +1641,10 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
     add_notes(
         s7,
         f"Was the {fmt_b(price_paid)} price earned back? We always show both depreciation views together, plus the outage adjustment. "
-        f"On our planned measure — using Shaw's historical depreciation of {fmt_m(shaw_dep_old)} — the deal earned {fmt_pct(ret_avg)} a year in 2024, ranging from {fmt_pct(ret_telus)} with TELUS to {fmt_pct(ret_bce)} with BCE. "
-        f"That average sits only just inside the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} cost of capital. Once Rogers' July 2022 outage credits are added back to the 2022 base, that planned return falls to {fmt_pct(ret_out_avg)}, below 5%. "
+        f"On our main measure, using Shaw's historical depreciation of {fmt_m(shaw_dep_old)}, the deal earned {fmt_pct(ret_avg)} in 2024, ranging from {fmt_pct(ret_telus)} with TELUS to {fmt_pct(ret_bce)} with BCE. "
+        f"That average sits only just inside the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} cost of capital. Once Rogers' July 2022 outage credits are added back to the 2022 base, that return falls to {fmt_pct(ret_out_avg)}, below 5%. "
         f"Counting all depreciation Rogers books on Shaw's assets — adding {fmt_m(fair_val_dep)} — cuts the 2024 return to {fmt_pct(ret_full_avg)}, ranging from {fmt_pct(ret_full_telus)} with TELUS to {fmt_pct(ret_full_bce)} with BCE. "
-        f"That sits below the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} cost of capital under both peers and below Rogers' {fmt_pct(borrow_2024, 2)} average borrowing rate. "
+        f"That sits below the {fmt_pct(coc_low, 0)} to {fmt_pct(coc_high, 0)} cost of capital under both peers. "
         f"Rogers' after-tax return on all its capital went from {fmt_pct(roic[2022])} in 2022 to {fmt_pct(roic[2024])} in 2024 and {fmt_pct(roic[2025])} in 2025. The deal isn't the only reason it moved: Rogers took in MLSE in 2025.",
         "Forecast!actual_return_on_capital, Receipt!deal_return, Receipt!deal_return_outage, Receipt!deal_return_full_depreciation, Receipt!extra_profit, "
         "Receipt!shaw_depreciation, Receipt!price, Receipt!cost_of_capital_low, Receipt!cost_of_capital_high, "
@@ -1751,7 +1766,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
                 (
                     f"Our forecast assumed a closing at the start of 2022, not {closing_got}, and deal debt at {fmt_pct(model_debt_rate)} (Rogers paid {fmt_pct(borrow_2024, 2)} on average in 2024). "
                     "Its finance costs and net income still include Shaw's wireless business. "
-                    f"Actual net income is after {fmt_m(restructuring)} of restructuring and other costs; the forecast has none. Operating costs were {fmt_pct(cost_diff)} over, capital spending {fmt_pct(capex_diff, 0)} over."
+                    f"Actual net income is after {fmt_m(restructuring)} of restructuring and other costs; the forecast has none. Operating costs were {fmt_pct(cost_diff)} over, capital spending {fmt_pct(capex_diff, 0)} over. Debt was {fmt_x(lev_act_24)} adjusted EBITDA, against {fmt_x(lev_fc_24)}."
                 ),
                 12,
                 INK,
@@ -1929,7 +1944,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         (
             "1",
             "Fix a pre-signing savings baseline and report against it every year",
-            f"Rogers reported {fmt_b(syn_got)}, but filings lack a synergy line and show {fmt_m(sav_min)}–{fmt_m(sav_max)} ({fmt_m(margin_avg)}–{fmt_m(cost_avg)} avg; {fmt_m(cost_bce)} on costs vs. BCE).",
+            f"Rogers reported {fmt_b(syn_got)}, but filings lack a synergy line, and our tests give {fmt_m(sav_min)} to {fmt_m(sav_max)}, depending on the rival and the test.",
         ),
         (
             "2",
@@ -1939,7 +1954,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         (
             "3",
             "Require deal returns after all depreciation on what is bought",
-            f"Leaving out {fmt_m(fair_val_dep)} of depreciation and amortization lifts the average 2024 return from {fmt_pct(ret_full_avg)} to {fmt_pct(ret_avg)} and adjusted EPS from {fmt_cad(eps_adj_dep_24)} to {fmt_cad(eps_adj_24)}.",
+            f"Leaving out {fmt_m(fair_val_dep)} of depreciation and amortization lifts the 2024 return from {fmt_pct(ret_full_avg)} ({fmt_pct(ret_full_telus)} to {fmt_pct(ret_full_bce)}) to {fmt_pct(ret_avg)} ({fmt_pct(ret_telus)} to {fmt_pct(ret_bce)}), and adjusted EPS from {fmt_cad(eps_adj_dep_24)} to {fmt_cad(eps_adj_24)}.",
         ),
         (
             "4",
@@ -2005,7 +2020,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
     add_notes(
         s10,
         f"To close, here are four things a deal committee should ask for before signing the next large merger, each drawn from Rogers and Shaw. "
-        f"First, fix a pre-signing savings baseline and report against it every year: Rogers reported {fmt_b(syn_got)}, while filings show {fmt_m(sav_min)} to {fmt_m(sav_max)} depending on the rival and test ({fmt_m(margin_avg)} to {fmt_m(cost_avg)} on average, and {fmt_m(cost_bce)} on costs versus BCE). "
+        f"First, fix a pre-signing savings baseline and report against it every year: Rogers reported {fmt_b(syn_got)}, while our tests on the filings give {fmt_m(sav_min)} to {fmt_m(sav_max)} depending on the rival and test ({fmt_m(margin_avg)} to {fmt_m(cost_avg)} on average, and {fmt_m(cost_bce)} on costs versus BCE). "
         f"Second, name the no-deal peer yardstick up front so peer shocks like TELUS's LifeWorks purchase are examined openly. "
         f"Third, require deal returns after all depreciation on acquired assets: leaving out {fmt_m(fair_val_dep)} lifts 2024 return from {fmt_pct(ret_full_avg)} to {fmt_pct(ret_avg)} and adjusted EPS from {fmt_cad(eps_adj_dep_24)} to {fmt_cad(eps_adj_24)}. "
         f"Fourth, ask that the price still works at half the promised synergies. In our model this deal did, by {fmt_b(nv_half_g)} to {fmt_b(nv_half_m)}, but only before the {fmt_b(invest)} of investment Rogers also promised. "

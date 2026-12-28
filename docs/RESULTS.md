@@ -11,8 +11,10 @@ Commands: `uv run python scripts/build_receipt.py`, then `uv run python scripts/
 |---|---|---|---|---|
 | Cost test, 2024 | 82 | 1,242 | 662 | `Receipt` `cost_test` |
 | Margin test, 2024 | 502 | 531 | 517 | `Receipt` `margin_test` |
-| Return on the price, 2024 | 6.3% | 4.2% | 5.3% | `Receipt` `deal_return` |
-| The same, after all depreciation on what was bought | 3.5% | 1.4% | 2.5% | `Receipt` `deal_return_full_depreciation` |
+| Return on the price, 2024 | 6.3% | 4.2% | 5.2% | `Receipt` `deal_return` |
+| The same, after all depreciation on what was bought | 3.5% | 1.4% | 2.4% | `Receipt` `deal_return_full_depreciation` |
+| Return without the 2022 outage credits (added later) | 5.8% | 3.7% | 4.7% | `Receipt` `deal_return_outage` |
+| Return with 819 of consent fees in the price (added later) | 6.1% | 4.1% | 5.1% | `Receipt` `deal_return_consent_fees` |
 | Cost test, cable business alone (added later) | 755 | 1,187 | 971 | `Receipt` `cable_cost_test` |
 | Margin test without the 2022 outage credits (added later) | 413 | 442 | 428 | `Receipt` `margin_test_outage` |
 
@@ -20,7 +22,7 @@ Commands: `uv run python scripts/build_receipt.py`, then `uv run python scripts/
 |---|---|---|
 | Cost test with costs held at 2022, no peer | 137 | `Receipt` `cost_test` `No peers` |
 | Verdict on the savings | partly visible | `Receipt` `saving_verdict` `Average` |
-| Price | 24,048 | `Receipt` `price` |
+| Price | 24,185 | `Receipt` `price` |
 | Adjusted earnings per share with the 917 put back | $3.82 | `Receipt` `eps_adjusted_with_depreciation` `figure_2024` |
 | Rogers alone in 2024, our forecast | $4.67 a share | `Receipt` `eps_adjusted` `rogers_alone` |
 
@@ -55,8 +57,8 @@ Frozen at the tag `announcement-day`, commit `00760cf`. The same cells are in bo
 
 | Check | Command | Result |
 |---|---|---|
-| Python against Excel, final workbook | `uv run python checker/compare.py model/final/deal_receipt.xlsx` | 1,568 cells, 0 misses. Tolerance 0.001 on amounts, 0.000001 on ratios. Largest difference shows as 0.000000000 |
+| Python against Excel, final workbook | `uv run python checker/compare.py model/final/deal_receipt.xlsx` | 1,599 cells, 0 misses. Tolerance 0.001 on amounts, 0.000001 on ratios. Largest difference shows as 0.000000000 |
 | Python against Excel, frozen workbook | `uv run python checker/compare.py` | 1,243 cells, 0 misses |
-| Facts found on their pages (needs the reports) | `uv run python scripts/verify_facts.py` | 1,135 facts on 93 pages, 0 not found |
+| Facts found on their pages (needs the reports) | `uv run python scripts/verify_facts.py` | 1,141 facts on 95 pages, 0 not found |
 | Printed totals add up | `uv run python scripts/build_db.py` | 173 totals, 0 that don't add up |
 | Power BI measures in Excel's Data Model | `uv run python scripts/build_powerbi.py` | 23 values, 0 wrong. With two measures broken on purpose, 7 wrong |

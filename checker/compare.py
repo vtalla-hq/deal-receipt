@@ -220,8 +220,11 @@ def compare_results(result, rows, later):
         result.misses.append("Results: no value column")
         return
     listed = {text(row[0]): row[header.index("value")] for row in rows[HEADER_ROW:] if text(row[0])}
+    control = listed.pop("control_total", None)
     if not listed:
         result.misses.append("Results: no figures")
+    known = [later.facts[key] for key in listed if key in later.facts]
+    result.number("Results control_total", "control_total", control, sum(known))
     for key, value in listed.items():
         if key in later.facts:
             result.number(f"Results {key}", key, value, later.facts[key])

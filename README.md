@@ -2,9 +2,9 @@
 
 Did Rogers' purchase of Shaw deliver what the company promised, and did shareholders get their money's worth?
 
-**Partly, and not clearly.** Rogers reported the $1 billion a year of savings it promised. Its 2024 accounts show part of that.
-The deal earned 5.3% on its price in 2024 on our planned measure, or 2.5% after all the depreciation Rogers books on what it
-bought. The money cost 5% to 6%.
+**Partly, and not clearly.** Rogers reported the $1 billion a year of savings it promised, but no filing lets us check it. Compared with
+two rivals, its 2024 accounts show between $0.1 and $1.2 billion. The deal earned 5.2% on its price in 2024 on our planned measure, near
+the low end of the 5% to 6% that investors' money cost, and 2.4% after all the depreciation Rogers books on what it bought.
 
 **See it:** https://deal-receipt.vercel.app
 
@@ -16,14 +16,15 @@ All money is in Canadian dollars. BCE and TELUS stand in for "no merger", so mos
 |---|---|---|---|
 | Savings that show up in 2024 costs ($1,000 million promised) | $82 million | $1,242 million | $662 million |
 | Savings that show up in the 2024 profit margin | $502 million | $531 million | $517 million |
-| 2024 return on the $24.0 billion price, as planned | 6.3% | 4.2% | 5.3% |
-| The same, after all depreciation on what was bought (added later) | 3.5% | 1.4% | 2.5% |
+| 2024 return on the $24.2 billion price, as planned | 6.3% | 4.2% | 5.2% |
+| The same, after all depreciation on what was bought (added later) | 3.5% | 1.4% | 2.4% |
+| As planned, without the July 2022 outage credits (added later) | 5.8% | 3.7% | 4.7% |
 
 | Promise in March 2021 | What happened | Verdict |
 |---|---|---|
 | Savings above $1 billion a year within two years | Rogers reported $1 billion a year by early 2024 | company says met, filings can't confirm |
 | Much higher earnings per share, as reported | $3.33 in 2022, $3.25 in 2024 | not met |
-| The same, as Rogers adjusts it | $3.79 to $5.09. With the $917 million of depreciation it leaves out: $3.82 | met, by the rule set beforehand |
+| The same, as Rogers adjusts it | $3.79 to $5.09. With the $917 million of depreciation it leaves out: $3.82 | met, on Rogers' own measure only |
 | Much higher cash flow per share | $8.90 to $10.64 | met |
 | Debt just over 5 times yearly earnings at closing | 5.1 with a full year of Shaw, 6.2 as reported | met |
 | Dividends below 30% within 24 months | 35.2% of free cash flow, 61.8% of net income | not met |
@@ -40,7 +41,7 @@ Every number, with its workbook cell, command, machine and date: [docs/RESULTS.m
 | [deal_receipt_2021.xlsx](model/announcement/deal_receipt_2021.xlsx) | The same model as it stood before later results were loaded |
 | [Deck](deck/deal_receipt.pptx) and [memo](deck/memo.docx) | Ten slides for a deal committee, and two pages for someone who isn't in finance |
 | [checker/](checker) | A Python program that works everything out again and compares it with the workbook |
-| [data/](data) | 1,135 figures from annual reports, each with document, page, period and unit |
+| [data/](data) | 1,141 figures from annual reports, each with document, page, period and unit |
 | [powerbi/](powerbi) | Tables, tested measures and build steps. There's no `.pbix` file yet |
 
 ## How it works
@@ -56,7 +57,7 @@ later reports --> facts with pages --> forecast against actual, two peers --> re
 1. The 2021 model uses only documents published by announcement day. It was committed and tagged `announcement-day`, together with
    the [rules for judging](docs/RECEIPT_PLAN.md), before any later figure was loaded. Changes made to the rules afterwards are listed there.
 2. The 2024 results are compared with that forecast, and with how costs and margins moved at BCE and TELUS.
-3. Python and Excel agree on all 1,568 cells compared, to within 0.001 on amounts and 0.000001 on ratios.
+3. Python and Excel agree on all 1,599 cells compared, to within 0.001 on amounts and 0.000001 on ratios.
 
 ## Run it
 
@@ -78,7 +79,9 @@ ten minutes between files from Rogers, as that site asks.
 - We can't say what would have happened without the merger, what Rogers counted as a saving, or whether customers paid for it.
 - **The rules weren't written blind.** We already knew that the deal closed, that Rogers reported $1 billion, and a few later debt figures.
   The [plan](docs/RECEIPT_PLAN.md) lists what was known.
-- The lower return, 2.5%, was added after the results were known. So was the $3.82. Neither changes a verdict.
+- **The planned return sits on the edge.** 5.2% is just inside the range. Without the 2022 outage credits it is 4.7%, just below.
+- The lower return, 2.4%, was added after the results were known. So were the $3.82 and the outage view. None changes a verdict.
+- Shaw's wireless business wasn't all sold. About 501,000 Shaw Mobile customers stayed with Rogers, and we can't separate their costs.
 - Shaw's 2022 depreciation for its cable business isn't printed. We split its total by revenue.
 - The forecast assumed the deal would close at the start of 2022. It closed 15 months later, so the forecast's 2024 had more time to save.
 - About 75% of the Shaw valuation comes from the years after 2027, as is usual for this method.
@@ -89,7 +92,8 @@ Not investment advice. Not connected to Rogers or Shaw.
 
 Claude Code agents did most of the work: the facts, the model, the checker, the page and these documents. The owner chose the question
 and directed them. The checker was written by a different agent from the workbook, from the written rules alone. Agents that hadn't seen
-the work reviewed the workbook, broke it on purpose and rebuilt its results.
+the work rebuilt the results, broke the workbook on purpose, and found mistakes that were then fixed, such as a year of deal costs missing
+from the price.
 
 ## More
 

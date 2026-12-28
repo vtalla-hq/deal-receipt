@@ -45,8 +45,10 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - Site, second version: `site/`, 74 figures tied to workbook cells, browser checks pass at 360, 390, 768 and 1440.
 - README, results log, questions and answers, and walkthrough, with a test that ties their figures to the workbook.
 
+- Blind review of the final sheets, round 1: "publish after fixes". 123 of 125 values matched, the other two differ by rounding. All 660 later facts are on their pages. Seven things to fix: the price missed 2021's deal costs (137), the top line sounded surer than the evidence, 5.2% sits on the edge of the range, Shaw Mobile wasn't sold, and the workbook's checks missed 25 of 36 careless edits.
+
 ## In progress
-- Blind review of the final sheets by a new agent. Deck and memo by another agent (`deck/`, `scripts/build_deck.py`, `scripts/build_memo.py`).
+- Workbook author: round 1 fixes. The checker already has them. Deck and memo by another agent (`deck/`, `scripts/build_deck.py`, `scripts/build_memo.py`).
 
 ## Next
 - Fix the review's findings (workbook author for the workbook, head for the checker), check again, review of site, deck and memo by someone new, remove the "provisional" line from the site, P1.

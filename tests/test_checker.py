@@ -396,6 +396,7 @@ def write_final(path, inp, later):
     sheet.append(["Id", "Figure", "Value"])
     for key in sorted(later.facts):
         sheet.append([key, "label", later.facts[key]])
+    sheet.append(["control_total", "label", sum(later.facts.values())])
     book.save(path)
 
 
@@ -568,6 +569,7 @@ def test_receipt_checks_catch_it_too(inp, later, monkeypatch, part, broken, prob
     ("Forecast", "goodwill", 4, lambda v: 1, "Forecast goodwill without_wireless"),
     ("Forecast", "margin", 7, lambda v: v + 0.000002, "Forecast margin difference_share"),
     ("Results", "Rogers.revenue.FY2024.RCI_AR24", 2, lambda v: v + 1, "Results Rogers.revenue.FY2024.RCI_AR24"),
+    ("Results", "control_total", 2, lambda v: v + 1, "Results control_total"),
 ])
 def test_a_changed_final_cell_is_caught(final, sheet, row, column, value, miss):
     change(final, sheet, row, column, value)

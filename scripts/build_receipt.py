@@ -31,6 +31,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 OUTPUT = ROOT / "model" / "final" / "deal_receipt.xlsx"
 NEW_SHEETS = ["Receipt", "Forecast", "Peers", "Results"]
+FORMULA_SHEETS = NEW_SHEETS[:3]
 GREY_TEXT = "595959"
 RCI = {2022: "RCI_AR23", 2023: "RCI_AR23", 2024: "RCI_AR24", 2025: "RCI_AR25"}  # the report chosen for each year
 CLOSING = "2023-04-03.RCI_AR23"
@@ -126,7 +127,7 @@ def write_peers(book):
     at += 1
     for text in ("Two companies are a weak control. No test of chance is possible, and the two disagree about costs.",
                  "TELUS bought LifeWorks in September 2022. A full year of it from 2023 lifts TELUS' cost growth.",
-                 ("Quebecor is left out because it bought Freedom Mobile, Shaw's wireless business. Cogeco is left out because its "
+                 ("Quebecor is left out because it bought Freedom Mobile, most of Shaw's wireless business. Cogeco is left out because its "
                  "site blocks automated access, and Rogers part-owned it.")):
         at += 1
         book.put(ws, f"B{at}", text, color=GREY_TEXT)
@@ -198,7 +199,7 @@ def forecast_rows():
 def write_forecast(book):
     ws = book.sheet("Forecast", "The March 2021 forecast against what happened",
                     "Calendar 2024, the first full year together. The forecast is the announcement-day model, not re-run: only "
-                    "Shaw's wireless business, sold to Quebecor, is taken out.", [26, 48, 16, 13, 16, 13, 13, 15, 72], "A5")
+                    "Shaw's wireless business is taken out. Most of it, Freedom Mobile, was sold to Quebecor. Shaw Mobile stayed with Rogers.", [26, 48, 16, 13, 16, 13, 13, 15, 72], "A5")
     book.header(ws, 3, ["", "", "", "Forecast", "Forecast without wireless", "Actual", "Actual less forecast", "Difference, share"])
     book.header(ws, 4, ["Row id", "", "Unit", "forecast", "without_wireless", "actual", "difference", "difference_share"])
     ws.row_dimensions[3].height = 26
@@ -211,7 +212,7 @@ def write_forecast(book):
                  "H": (f"=[{id}@=G]/[{id}@={base}]", PERCENT)}
         line(book, ws, at, id, label, unit, {c: v for c, v in cells.items() if v}, fmt, note=note, note_column="I")
     for text in (("Compared with the forecast without wireless where there is one. Finance costs, net income, earnings per share, leverage, "
-                 "payout and return on capital still include the wireless business Shaw had to sell."),
+                 "payout and return on capital still include all of Shaw's wireless business."),
                  ("The forecast assumed a closing at the start of 2022, so its 2024 is the third year together and has had more time to save "
                  "costs. The real 2024 was months 10 to 21.")):
         at += 1
@@ -262,6 +263,10 @@ def write_forecast(book):
     at += 1
     book.put(ws, f"B{at}", f'="Reported earnings for 2025 include "&TEXT({rogers("other_income_expense", 2025)},"#,##0")&" of other '
              'income, so they say little about the deal. Cash held for the Shaw closing at the end of 2022 counts as cash."', color=GREY_TEXT)
+    at += 1
+    old_ratio = "[later:Rogers.debt_leverage_ratio.FY2022.RCI_AR22]"
+    book.put(ws, f"B{at}", f'="Rogers changed how it counts net debt in 2023. That moved the 2022 ratio from "&TEXT({old_ratio},"0.0")&"x to "'
+                           '&TEXT([actual_leverage@=D],"0.0")&"x."', color=GREY_TEXT)
 
 
 # ---------------------------------------------------------------- Receipt
@@ -271,10 +276,22 @@ Q2 = "2023-06-30.RCI_Q223"
 SYNERGIES = "[later:Rogers.synergies_reported.2024-03-31.RCI_Q124]"
 LEVERAGE = f"[later:Rogers.pro_forma_leverage_ratio.{Q2}]"
 UPLIFT = rogers("shaw_fair_value_depreciation", 2024)  # on the extra value Rogers gave Shaw's assets; negative
+# Interest in 2022 on money borrowed early for Shaw, less what it earned while it waited, after tax, per share
+EARLY_INTEREST = (f"-({rogers('shaw_financing_interest', 2022).replace('AR23', 'AR22')}"
+                  f"+{rogers('restricted_cash_interest', 2022).replace('AR23', 'AR22')})*(1-{RATE})/{rogers('weighted_shares_basic', 2022)}")
 CLOSED = f"Deal.closing_date.{CLOSING}"
+DIVIDENDS = rogers("dividends_paid", 2024)  # in cash; negative
 PAYOUTS = rogers("payout_free_cash_flow", 2024), rogers("payout_net_income", 2024)
+COSTS = "[later:Rogers.shaw_costs.FY2021.RCI_AR22]", *(rogers("shaw_costs", y) for y in (2022, 2023, 2024))  # negative
+FREEDOM_PRICE = "[later:Rogers.freedom_price.2023-04-03.RCI_AR23]"
+KEPT = "[later:Rogers.shaw_mobile_customers_kept.2023-04-03.RCI_AR23]"
+CONSENT = rogers("consent_fees", 2023)  # negative
+OUTAGE = rogers("outage_credits", 2022)
+GREW_2025 = "(AVERAGE({}/{},{}/{})-1)".format(*(f"[later:{p}.{EBITDA}.FY{y}.{d}]" for p, y, d in (
+    ("BCE", 2025, "BCE_AR25"), ("BCE", 2024, "BCE_AR24"), ("TELUS", 2025, "T_AR25"), ("TELUS", 2024, "T_AR25"))))
 MET, NOT_MET, CLAIMED = "met", "not met", "company says met, filings can't confirm"
-LATER = "added later, not a verdict"
+MET_OWN = "met, on Rogers' own measure only"
+WOULD, WOULD_NOT = "would be met (added later)", "would not be met (added later)"
 VISIBLE, PARTLY, HIDDEN = "visible in the accounts", "partly visible", "not visible"
 
 
@@ -291,12 +308,14 @@ def promise_rows():
     latest = PROMISE.format("expected_close_latest")
     agencies = rogers("investment_grade_agencies", 2024)
 
-    def rise(id, label, name, alone=None):
-        """The label prints 2022. With a forecast for Rogers alone, 2024 has to beat that too."""
+    def rise(id, label, name, alone, yes=MET):
+        """The label prints 2022. 2024 has to beat both that and our forecast for Rogers alone."""
         before, after = f"[Forecast!{name}@=D]", f"[Forecast!{name}@=F]"
-        test = f"AND([{id}@=E]>0,[{id}@=F]>[{id}@=G])" if alone else f"[{id}@=E]>0"
         return (id, f'="{label} ($"&TEXT({before},"0.00")&" in 2022)"', "change, 2022 to 2024", ("significant rise", None),
-                (f"=[{id}@=F]/{before}-1", RISE), (f"={after}", DOLLARS), alone and (f"={alone}", DOLLARS), either(test))
+                (f"=[{id}@=F]/{before}-1", RISE), (f"={after}", DOLLARS), (f"={alone}", DOLLARS), beats(id, yes))
+
+    def beats(id, yes, no=NOT_MET):
+        return either(f"AND([{id}@=E]>0,[{id}@=F]>[{id}@=G])", yes, no)
 
     def rogers_cite(name):
         return "=" + cite(f"Rogers.{name}.FY2024.RCI_AR24")
@@ -310,18 +329,19 @@ def promise_rows():
         (*rise("eps_reported", "Much higher earnings per share from the first year, as reported", "actual_eps",
                "[Accretion!eps_alone@2024E]"),
          rogers_cite("eps_basic")),
-        (*rise("eps_adjusted", "The same, as Rogers adjusts it", "actual_eps_adjusted", "[Accretion!eps_alone@2024E]"),
+        (*rise("eps_adjusted", "The same, as Rogers adjusts it", "actual_eps_adjusted", "[Accretion!eps_alone@2024E]", MET_OWN),
          rogers_cite("adjusted_eps_basic") + '&". Rogers leaves out restructuring, other one-off items and the extra '
              'depreciation that comes from the price of Shaw. The forecast for Rogers alone has none of these"'),
         ("eps_adjusted_with_depreciation", "The same, with that extra depreciation put back", "change, 2022 to 2024",
          ("significant rise", None), ("=[eps_adjusted_with_depreciation@=F]/[Forecast!actual_eps_adjusted@=D]-1", RISE),
          (f"={rogers('adjusted_eps_basic', 2024)}+{UPLIFT}*(1-{RATE})/{rogers('weighted_shares_basic', 2024)}", DOLLARS),
-         ("=[Accretion!eps_alone@2024E]", DOLLARS), (LATER, None),
+         ("=[Accretion!eps_alone@2024E]", DOLLARS), beats("eps_adjusted_with_depreciation", WOULD, WOULD_NOT),
          rogers_cite("shaw_fair_value_depreciation") + f'&": $"&TEXT(-{UPLIFT},"#,##0")&" million of depreciation and amortization, '
-                                                       f'after tax at "&TEXT({RATE},"0.0%")'),
+                                                       f'after tax at "&TEXT({RATE},"0.0%")&". And 2022 is a low start: it carried about $"'
+         f'&TEXT({EARLY_INTEREST},"0.00")&" a share of interest on money borrowed early for Shaw"'),
         (*rise("cash_flow_per_share", "Much higher operating cash flow per share from the first year",
-               "actual_cash_flow_per_share"), rogers_cite("operating_cash_flow")),
-        ("leverage", "Debt just over 5 times yearly adjusted EBITDA at closing", "multiple, June 2023",
+               "actual_cash_flow_per_share", "[Accretion!cash_flow_alone@2024E]"), rogers_cite("operating_cash_flow")),
+        ("leverage", "Debt just over 5 times yearly adjusted EBITDA (profit before interest, tax, depreciation and one-off costs) at closing", "multiple, June 2023",
          (f"={promised['leverage_at_close']}", '"just over "0.0"x"'), (f"={LEVERAGE}", MULTIPLE), None, None,
          either("ROUND([leverage@=E],0)<=[leverage@=D]"),
          "=" + cite(LEVERAGE[7:-1]) + f'&". Met below 5.5x. This counts 12 months of Shaw; with only the 3 since closing it was "'
@@ -330,7 +350,9 @@ def promise_rows():
          (f"={promised['payout_ratio']}", '"below "0%'),
          (f'=TEXT({PAYOUTS[0]},"0.0%")&" and "&TEXT({PAYOUTS[1]},"0.0%")', None), None, None,
          either(f"MAX({PAYOUTS[0]},{PAYOUTS[1]})<[payout@=D]"),
-         rogers_cite("payout_free_cash_flow") + '&". The release doesn\'t say which measure it means"'),
+         rogers_cite("payout_free_cash_flow") + '&". The release doesn\'t say which measure it means. The printed "'
+         f'&"ratios count dividends paid in shares. The "&TEXT(-{DIVIDENDS},"#,##0")&" paid in cash was "&TEXT(-{DIVIDENDS}'
+         f'/{rogers("free_cash_flow", 2024)},"0%")&" and "&TEXT(-{DIVIDENDS}/{rogers("net_income", 2024)},"0%")'),
         ("rating", "An investment-grade credit rating kept", "agencies, end of 2024",
          ("investment grade", None), (f"={agencies}", '"investment grade at "0'), None, None,
          either(f"AND([rating@=E]>0,[rating@=E]>={rogers('investment_grade_agencies', 2023)})"),
@@ -352,6 +374,12 @@ def colour_words(ws, cells, colours):
 def saving_word(cost, margin):
     target = PROMISE.format("promise_synergies")
     return (f'=IF(MIN({cost},{margin})>={target},"{VISIBLE}",IF(MIN({cost},{margin})>0,"{PARTLY}","{HIDDEN}"))')
+
+
+def against(row, column="F"):
+    """Where a return stands against the cost of capital, in words."""
+    low, high = "[cost_of_capital_low@=D]", "[cost_of_capital_high@=D]"
+    return f'IF([{row}@={column}]<{low},"below",IF([{row}@={column}]>{high},"above","inside the range"))'
 
 
 def write_receipt(book):
@@ -393,16 +421,23 @@ def write_receipt(book):
     # ---- what was promised
     at = 2
     bar(["Row id", "What was promised", "", "promised", "got", "figure_2024", "rogers_alone", "verdict", "source"])
+    ws.row_dimensions[4].hidden = True  # the ids of the columns; row 3 says the same in plain words
+    book.header(ws, 3, ["", "What was promised", "", "Promised", "Got", "2024 figure", "Our forecast without Shaw", "Verdict", "Source"])
+    ws["H3"].alignment = Alignment(horizontal="center", vertical="top")
+    ws["I3"].alignment = Alignment(horizontal="left", vertical="top", indent=1)
+    ws.row_dimensions[3].height = 25
+    for column in "ABCDEFGHI":
+        ws[f"{column}3"].border = Border(top=DASHES, bottom=THIN)
     verdicts = at + 1
     for id, label, unit, promised, got, figure, alone, verdict, source in promise_rows():
         cells = {"D": promised, "E": got, "F": figure, "G": alone, "H": verdict}
-        add(id, label, unit, {c: v for c, v in cells.items() if v}, note=source, lines={"synergies": 3, "leverage": 3, "eps_adjusted": 4, "eps_adjusted_with_depreciation": 3}.get(id, 2))
-        ws[f"H{at}"].font = Font(name="Arial", size=9, bold=verdict[0] != LATER)
+        add(id, label, unit, {c: v for c, v in cells.items() if v}, note=source, lines={"synergies": 3, "leverage": 3, "eps_adjusted": 4, "eps_adjusted_with_depreciation": 4, "payout": 4}.get(id, 2))
+        ws[f"H{at}"].font = Font(name="Arial", size=9, bold=id != "eps_adjusted_with_depreciation")
         ws[f"H{at}"].alignment = Alignment(wrap_text=True, horizontal="center", vertical="top")
-    ws[f"H{verdicts - 1}"].alignment = Alignment(horizontal="center", vertical="top")
-    colour_words(ws, f"H{verdicts}:H{at}", {MET: GOOD, NOT_MET: BAD, CLAIMED: UNSURE})
-    words_only('="The release gives no number for a significant rise. Earnings per share count as met if 2024 beats both 2022 and '
-               'rogers_alone, our 2021 forecast of 2024 without Shaw. Against that forecast, 2024 came out at "&TEXT([Forecast!alone_eps@=H],"+0%;-0%")&" for reported earnings per share, "'
+    colour_words(ws, f"H{verdicts}:H{at}", {MET: GOOD, MET_OWN: UNSURE, NOT_MET: BAD, CLAIMED: UNSURE})
+    words_only('="The release gives no number for a significant rise. A promise per share counts as met if 2024 beats both 2022 and our '
+               '2021 forecast for Rogers without Shaw. Against that forecast, 2024 came out at "'
+               '&TEXT([Forecast!alone_eps@=H],"+0%;-0%")&" for reported earnings per share, "'
                '&TEXT([Forecast!alone_eps_adjusted@=H],"+0%;-0%")&" adjusted, and "'
                '&TEXT([Forecast!alone_cash_flow_per_share@=H],"+0%;-0%")&" for cash flow per share."', 2)
 
@@ -411,9 +446,10 @@ def write_receipt(book):
     everywhere = [*by_peer, "G"]
     bar(["", "Did the saving show up in 2024?", "If costs had moved as at:", "BCE", "TELUS", "Average", "No peers", ""])
     costs = f"-{rogers('operating_costs', 2022)}+{shaw('revenue_wireline')}-{shaw(EBITDA + '_wireline')}"
-    add("combined_costs_2022", "Costs in 2022: Rogers plus Shaw's cable business", M, {c: f"={costs}" for c in everywhere})
+    add("combined_costs_2022", "Costs in 2022: Rogers plus Shaw's cable business", M, {c: f"={costs}" for c in everywhere},
+        lines=2, note="Leaves out all of Shaw's wireless. Shaw Mobile stayed, so 2024 carries some costs that 2022 doesn't")
     add("cost_growth", "Cost growth from 2022 to 2024", "ratio",
-        {**{c: f"=[Peers!cost_growth@={c}]" for c in by_peer}, "G": (0, '0.0%')}, PERCENT,
+        {**{c: f"=[Peers!cost_growth@={c}]" for c in by_peer}, "G": (0, '0.0%')}, PERCENT, lines=2,
         note="TELUS's costs include LifeWorks, bought in September 2022")
     add("expected_costs", "What those costs would have been in 2024", M,
         {c: "=[combined_costs_2022]*(1+[cost_growth])" for c in everywhere})
@@ -437,15 +473,18 @@ def write_receipt(book):
     bar(["", "What was paid", "", "Total", "", "", "", ""])
     owed = f"-({bought('short_term_borrowings')}+{bought('long_term_debt_current')}+{bought('long_term_debt')})"
     add("net_cash_paid", "Cash for the shares, less the cash from selling Freedom Mobile", M, {"D": f"={bought('net_cash_paid')}"},
-        note=f'="Freedom Mobile, Shaw\'s wireless business, went for "&TEXT({bought("freedom_proceeds")},"#,##0")')
+        lines=3, note=f'="Freedom Mobile, most of Shaw\'s wireless business, was sold for $"&TEXT({FREEDOM_PRICE}/1000,"0.00")'
+                      f'&" billion including debt: "&TEXT({bought("freedom_proceeds")},"#,##0")&" in cash. Shaw Mobile, about "'
+                      f'&TEXT({KEPT},"#,##0")&" customers, stayed with Rogers"')
     add("share_consideration", "Rogers shares given to the Shaw family", M, {"D": f"={bought('share_consideration')}"})
     add("shaw_borrowings", "Shaw's borrowings, taken on", M, {"D": f"={owed}"})
     add("shaw_leases", "Shaw's leases, taken on", M,
         {"D": f"=-({bought('lease_liabilities_current')}+{bought('lease_liabilities')})"})
-    add("shaw_costs", "Costs of buying and joining the companies, 2022 to 2024", M,
-        {"D": "=-(" + "+".join(rogers("shaw_costs", y) for y in (2022, 2023, 2024)) + ")"},
+    add("shaw_costs", "Costs of buying and joining the companies, 2021 to 2024", M,
+        {"D": f"=-({'+'.join(COSTS)})"},
         note="Before tax, while the profit below is after tax")
-    add("price_paid", "Total paid", M, {"D": "=SUM([net_cash_paid]:[shaw_costs])"}, total=True)
+    add("price_paid", "Total paid", M, {"D": "=SUM([net_cash_paid]:[shaw_costs])"}, total=True, lines=2,
+        note=f'="Leaves out "&TEXT(-{CONSENT},"#,##0")&" of fees Rogers paid to keep the Shaw financing when closing slipped"')
 
     # ---- was it earned back
     bar(["", "Was the price earned back in 2024?", "If profit had grown as at:", "BCE", "TELUS", "Average", "", ""])
@@ -462,14 +501,24 @@ def write_receipt(book):
         {c: f"=([extra_ebitda]-[shaw_depreciation]+{UPLIFT})*(1-{RATE})/[price]" for c in by_peer}, PERCENT, True, lines=2,
         note=f'="Added later. Takes off "&TEXT(-{UPLIFT},"#,##0")&" more depreciation, on the extra value '
              'Rogers gave Shaw\'s assets"')
+    add("deal_return_outage", "The first, without the July 2022 outage credits", "ratio",
+        {c: f"=({rogers(EBITDA, 2024)}-({rogers(EBITDA, 2022)}+{OUTAGE})*(1+[Peers!ebitda_growth@={c}])-[shaw_depreciation])*(1-{RATE})/[price]"
+         for c in by_peer}, PERCENT, lines=2,
+        note=f'="Added later. Adds "&TEXT({OUTAGE},"#,##0")&" of credits back to 2022, which lifts Rogers without the deal"')
+    add("deal_return_consent_fees", "The first, with the financing fees in the price", "ratio",
+        {c: f"=[extra_profit]/([price]-{CONSENT})" for c in by_peer}, PERCENT, note=f'="Added later. Adds "&TEXT(-{CONSENT},"#,##0")&" to the price"')
     low, high = "[fact:CIBC.wacc_low.2021-03-12]", "[fact:CIBC.wacc_high.2021-03-12]"
-    add("return_against_capital", "Return on the deal, against the cost of capital", "",
-        {c: ('=IF([deal_return]<[cost_of_capital_low@=D],"below",IF([deal_return]>[cost_of_capital_high@=D],"above","inside the range"))', None) for c in by_peer},
-        note="Judged on the first of the two returns, as planned")
+    verdict_note = (f'=IF({against("deal_return_outage")}=[return_against_capital@=F],"The planned verdict. Holds","The planned verdict, but '
+                    'only just")&": "&TEXT([deal_return@=F],"0.0%")&" becomes "&TEXT([deal_return_outage@=F],"0.0%")&" without the 2022 '
+                    f'outage credits, "&{against("deal_return_outage")}&IF({against("deal_return_outage")}="inside the range",""," the range")')
+    add("return_against_capital", "First return, against the cost of capital", "",
+        {c: (f"={against('deal_return', c)}", None) for c in by_peer}, total=True, lines=2, note=verdict_note)
+    add("full_return_against_capital", "The same after all the depreciation", "",
+        {c: (f"={against('deal_return_full_depreciation', c)}", None) for c in by_peer}, total=True, note="Added later")
     add("cost_of_capital_low", "Cost of capital, low end", "ratio", {"D": f"={low}"}, PERCENT, note="CIBC's range at the announcement")
     add("cost_of_capital_high", "Cost of capital, high end", "ratio", {"D": f"={high}"}, PERCENT)
     add("model_return_on_deal", "To compare: the return our 2021 model gave for 2024", "ratio",
-        {"D": "=[Returns!return_on_deal@2024E]"}, PERCENT, note="With Shaw's wireless business, and before its sale")
+        {"D": "=[Returns!return_on_deal@2024E]"}, PERCENT, note="With all of Shaw's wireless business")
     add("borrowing_rate_2024", "To compare: what Rogers paid on its debt in 2024", "ratio",
         {"D": f"={rogers('average_borrowing_rate', 2024)}"}, PERCENT, note="Before tax")
 
@@ -484,18 +533,19 @@ def write_receipt(book):
     add("cable_margin_test", "Margin test on the cable business alone", M,
         {c: f"=({cable_2024}-{cable_2022}-[Peers!margin_change@={c}])*{rogers('revenue_cable', 2024)}" for c in by_peer},
         note="The peers' figures cover all of telecom, not cable alone")
-    outage = rogers("outage_credits", 2022)
-    with_outage = (f"({rogers(EBITDA, 2022)}+{shaw(EBITDA + '_wireline')}+{outage})"
-                   f"/({rogers('revenue', 2022)}+{shaw('revenue_wireline')}+{outage})")
+    with_outage = (f"({rogers(EBITDA, 2022)}+{shaw(EBITDA + '_wireline')}+{OUTAGE})"
+                   f"/({rogers('revenue', 2022)}+{shaw('revenue_wireline')}+{OUTAGE})")
     add("margin_test_outage", "Margin test without the July 2022 outage credits", M,
         {c: f"=({margin_2024}-{with_outage}-[Peers!margin_change@={c}])*{rogers('revenue', 2024)}" for c in by_peer},
-        note=f'="Adds back "&TEXT({outage},"#,##0")&" of credits that lowered 2022 revenue"')
+        note=f'="Adds back "&TEXT({OUTAGE},"#,##0")&" of credits that lowered 2022 revenue"')
     media = f"[later:Rogers.{EBITDA}_media.FY{{}}.RCI_AR25]"
     ebitda_2025 = f"{rogers(EBITDA, 2025)}-({media.format(2025)}-{media.format(2024)})"
     add("deal_return_2025", "Return on the deal in 2025, with Rogers alone held at 2024", "ratio",
         {c: f"=({ebitda_2025}-[rogers_alone_ebitda]-[shaw_depreciation])*(1-{RATE})/([price]-{rogers('shaw_costs', 2025)})"
-         for c in by_peer}, PERCENT, lines=2,
-        note="Holding Rogers alone at 2024 flatters this. Leaves out the change in Media, which took in MLSE in July 2025")
+         for c in by_peer}, PERCENT, lines=3,
+        note=f'="Rogers alone is held at 2024. In 2025 the peers grew "&TEXT({GREW_2025},"0.0%")&" on average, so this "'
+             f'&IF({GREW_2025}>0,"is a little too high","isn\'t too high for that")&". Leaves out the change in Media, which took in '
+             'MLSE in July 2025"')
 
     months = f"(1+INT([later:{CLOSED}])-[later:{CLOSED}])"  # the part of 2023 left after closing: 9 months of 12
     add("deal_return_new_depreciation", "Return on the deal in 2024, with Shaw's property at its closing-date value", "ratio",
@@ -507,8 +557,8 @@ def write_receipt(book):
     bar(["", "What this can't show", "", "", "", "", "", ""])
     words_only("One deal and two peers isn't an experiment. We can say what the accounts show and whether it fits the claim, not what "
                "would have happened without the merger.")
-    words_only("The two peers disagree. TELUS bought LifeWorks in 2022, which lifts its costs and makes Rogers look better on the cost "
-               "test, so read BCE alone too.")
+    words_only("The two peers disagree. TELUS bought LifeWorks in September 2022, which lifts its costs and makes Rogers look better on the "
+               "cost test, so read BCE alone too.")
     words_only("A saving can be real and still be hidden by inflation, new spending or lost revenue. We can't see what the company "
                "counted as a saving, or whether customers paid for it.")
 
@@ -518,7 +568,7 @@ def write_receipt(book):
     for id, label, formula in receipt_check_rows():
         add(id, label, "", {"D": (formula, "0.0000"), "E": ("=1/1000", "0.000"),
                             "F": (f"=IF(ISNUMBER([{id}@=D]),IF(ABS([{id}@=D])<=[{id}@=E],1,0),0)", "0")},
-            lines=2 if len(label) > 92 else 1)
+            lines=2 if len(label) > 96 else 1)
         ws.merge_cells(f"B{at}:C{at}")
     add("receipt_checks", "Every check passes", "", {"F": (f"=IF(SUM(F{first}:F{at})=ROWS(F{first}:F{at}),1,0)", "0")}, total=True)
     colour_words(ws, f"F{first}:F{at}", {1: GOOD, 0: BAD})
@@ -528,27 +578,38 @@ def write_receipt(book):
 
 def write_answer(book, ws):
     """The first thing a reader sees. Every word that depends on a figure is chosen by a formula."""
-    promise = 'TEXT([synergies@=D]/1000,"0.0")&" billion a year"'
-    shown = '"$"&TEXT({0}([cost_test@=F],[margin_test@=F])/1000,"0.0")'
-    said = f'IF([synergies@=E]>=[synergies@=D],"Rogers reported the $"&{promise}&" of savings it promised. ",' \
-           f'"Rogers reported less than the $"&{promise}&" of savings it promised. ")'
-    seen = (f'IF([saving_verdict@=F]="{VISIBLE}","Its 2024 accounts show a gain that size. ",IF([saving_verdict@=F]="{PARTLY}",'
-            f'"Its 2024 accounts show part of that, about "&{shown.format("MIN")}&" to "&{shown.format("MAX")}&" billion. ",'
-            '"Its 2024 accounts don\'t show it. "))')
-    paid = ('"The deal earned "&TEXT([deal_return@=F],"0.0%")&" on its price in 2024, or "&TEXT([deal_return_full_depreciation@=F],"0.0%")'
-            '&" after all the depreciation on what it bought. The money cost "&TEXT([cost_of_capital_low@=D],"0%")&" to "'
-            '&TEXT([cost_of_capital_high@=D],"0%")&"."')
+    def billions(value):
+        return f'TEXT({value}/1000,"$0.0;-$0.0")&" billion"'
+
+    def place(row):
+        """Where a return stands. "Well" is further out than the range is wide; "near" is within a quarter of an end."""
+        r, low, high = f"[{row}@=F]", "[cost_of_capital_low@=D]", "[cost_of_capital_high@=D]"
+        inside = (f'CHOOSE(1+ROUND(({r}-{low}+{r}-{low})/({high}-{low}),0),"near the low end of ","in the middle of ","near the high end of ")')
+        return (f'IF({r}<{low}-({high}-{low}),"well below ",IF({r}<{low},"just below ",IF({r}<={high},{inside},'
+                f'IF({r}>{high}+({high}-{low}),"well above ","just above "))))')
+
+    results = "[cost_test@=D],[cost_test@=E],[margin_test@=D],[margin_test@=E]"
+    least, most = f"ROUND(MIN({results})/1000,1)", f"ROUND(MAX({results})/1000,1)"
+    promised, got = (f'"$"&ROUND([synergies@={c}]/1000,1)&" billion a year of savings"' for c in "DE")
+    said = (f'IF([synergies@=E]>=[synergies@=D],"Rogers says it reached the "&{promised}&" it promised, but no filing lets us check. ",'
+            f'"Rogers reported "&{got}&", less than it promised. ")')
+    seen = (f'"Compared with two rivals, its 2024 accounts show "&IF({most}<=0,"no saving on either test. ","between "&IF({least}<=0,'
+            f'"nothing",TEXT({least},"$0.0"))&" and "&TEXT({most},"$0.0")&" billion, depending on the rival and the test. ")')
+    cost = ('ROUND([cost_of_capital_low@=D]*100,1)&"% to "&ROUND([cost_of_capital_high@=D]*100,1)&"% that investors\' money cost. "')
+    paid = (f'"The deal earned about "&TEXT([deal_return@=F],"0.0%")&" on its price in 2024, "&{place("deal_return")}&"the "&{cost}'
+            f'&"After all the depreciation on what it bought, it earned about "&TEXT([deal_return_full_depreciation@=F],"0.0%")&", "'
+            f'&{place("deal_return_full_depreciation")}&"that range."')
+    averages = (f'"The averages are "&{billions("[cost_test@=F]")}&" on costs and "&{billions("[margin_test@=F]")}&" on margin. Against BCE '
+                'alone, the cost test shows $"&TEXT([cost_test@=D],"#,##0")&" million and the return is "&TEXT([deal_return@=D],"0.0%")'
+                '&". Against TELUS alone, $"&TEXT([cost_test@=E],"#,##0")&" million and "&TEXT([deal_return@=E],"0.0%")&"."')
     warning = 'IF([receipt_checks@=F]=1,"","CHECKS FAIL: don\'t use these figures. ")'
-    book.put(ws, "B2", f"={warning}&{said}&{seen}&{paid}", wrap=True)
-    ws["B2"].font = Font(name="Arial", size=12, bold=True)
+    # The averages are a second line in the same cell, because row 3 holds the plain headers.
+    book.put(ws, "B2", f"={warning}&{said}&{seen}&{paid}&CHAR(10)&{averages}", wrap=True)
+    ws["B2"].font = Font(name="Arial", size=11, bold=True)
     ws.merge_cells("B2:I2")
-    ws.row_dimensions[2].height = 34
-    spread = ('="It depends on the peer. Against BCE alone, the cost saving that shows is $"&TEXT([cost_test@=D],"#,##0")&" million and the return "'
-              '&TEXT([deal_return@=D],"0.0%")&"; against TELUS alone, $"&TEXT([cost_test@=E],"#,##0")&" million and "'
-              '&TEXT([deal_return@=E],"0.0%")&". Not investment advice. Not connected to Rogers or Shaw."')
-    book.put(ws, "B3", spread, wrap=True)
-    ws.merge_cells("B3:I3")
-    ws.row_dimensions[3].height = 20
+    ws.row_dimensions[2].height = 64
+    book.put(ws, "F1", "Not investment advice. Not connected to Rogers or Shaw.", color=GREY_TEXT, align="right")
+    ws.merge_cells("F1:I1")
 
 
 def receipt_check_rows():
@@ -559,12 +620,12 @@ def receipt_check_rows():
     parts = "-".join(bought(i) for i in ("short_term_borrowings", "long_term_debt_current", "long_term_debt",
                                          "lease_liabilities_current", "lease_liabilities", "bank_advances"))
     years = tuple(RCI)
-    costs = "-".join(rogers("shaw_costs", y) for y in years[:3])
+    costs = "-".join(COSTS)
     wireline = f"{shaw(EBITDA + '_wireline')}"
     return [
         ("check_averages", "Averages less the mean of BCE and TELUS, in every table",
          "=" + mean_gap("", "cost_test", "margin_test", "rogers_alone_ebitda", "extra_ebitda", "extra_profit", "deal_return",
-                        "deal_return_full_depreciation", "deal_return_new_depreciation",
+                        "deal_return_full_depreciation", "deal_return_outage", "deal_return_consent_fees", "deal_return_new_depreciation",
                         "cable_cost_test", "cable_margin_test", "margin_test_outage", "deal_return_2025")
          + "+" + mean_gap("Peers!", "cost_growth", "ebitda_growth", "margin_change")),
         ("check_price", "Total paid less the purchase note: price and debt, less Freedom Mobile, plus costs",
@@ -585,6 +646,11 @@ def receipt_check_rows():
         ("check_full_return", "Return after all depreciation, less the return and what the extra depreciation costs it",
          "=" + "+".join(f"ABS([price_paid@=D]*([deal_return_full_depreciation@={c}]-[deal_return@={c}])-{UPLIFT}*(1-{RATE}))"
                         for c in "DEF")),
+        ("check_outage", "Return without the outage credits, less the return and what the credits cost it",
+         "=" + "+".join(f"ABS([price_paid@=D]*([deal_return_outage@={c}]-[deal_return@={c}])+{OUTAGE}*(1+[Peers!ebitda_growth@={c}])*(1-{RATE}))"
+                        for c in "DEF")),
+        ("check_consent_fees", "Return with the financing fees times its price, less the return times the price",
+         "=" + "+".join(f"ABS([deal_return_consent_fees@={c}]*([price_paid@=D]-{CONSENT})-[deal_return@={c}]*[price_paid@=D])" for c in "DEF")),
         ("check_eps", "Adjusted earnings per share less Rogers' own, times shares, against the extra depreciation",
          (f"=ABS({rogers('weighted_shares_basic', 2024)}*([eps_adjusted_with_depreciation@=F]-[eps_adjusted@=F])-{UPLIFT}*(1-{RATE}))"
          f"+ABS([eps_adjusted_with_depreciation@=F]-{rogers('adjusted_eps_basic', 2022)}*(1+[eps_adjusted_with_depreciation@=E]))")),
@@ -600,6 +666,28 @@ def receipt_check_rows():
          ("=ABS([Forecast!ebitda@=E]-[Rogers!ebitda@2024E]-[Shaw!ebitda_wireline@2024E]-[ProForma!synergies@2024E])"
          "+ABS([Forecast!revenue@=E]-[Rogers!revenue@2024E]-[Shaw!revenue_wireline@2024E]-[Shaw!revenue_eliminations@2024E])"
          "+ABS([Forecast!operating_costs@=E]-[Forecast!revenue@=E]+[Forecast!ebitda@=E])")),
+        ("check_bce", "BCE's revenue less its costs, less its adjusted EBITDA, all as printed, in every year used",
+         "=" + "+".join(f"ABS([Peers!revenue_{y}_in_{n}_report@=D]+[later:BCE.operating_costs.FY{y}.BCE_AR{n}]-[Peers!{EBITDA}_{y}_in_{n}_report@=D])"
+                        f"+ABS([Peers!revenue_{y}_in_{n}_report@=D]-[Peers!costs_{y}_in_{n}_report@=D]-[later:BCE.{EBITDA}.FY{y}.BCE_AR{n}])"
+                        for y, n in ((2022, 23), (2023, 23), (2023, 24), (2024, 24)))),
+        ("check_earnings", "Rogers' earnings per share less income over shares, to the cent, reported and adjusted, 2022 to 2024",
+         "=" + "+".join(f"ABS([Forecast!{row}@={c}]-ROUND(100*{rogers(income, y)}/{rogers('weighted_shares_basic', y)},0)/100)"
+                        for row, income in (("actual_eps", "net_income"), ("actual_eps_adjusted", "adjusted_net_income"))
+                        for c, y in zip("DEF", years, strict=False))),
+        ("check_cash_flow", "Rogers' cash flow per share times shares, less its operating cash flow, 2022 to 2025",
+         "=" + "+".join(f"ABS([Forecast!actual_cash_flow_per_share@={c}]*{rogers('weighted_shares_basic', y)}-{rogers('operating_cash_flow', y)})"
+                        for c, y in zip("DEFG", years, strict=True))),
+        ("check_alone", "Our forecasts without Shaw times Rogers' shares, less its forecast net income and cash flow for 2024",
+         "=" + "+".join(f"ABS([{row}@=G]*[Rogers!shares@2024E]-[Rogers!{total}@2024E])" for row, total in (
+             ("eps_reported", "net_income"), ("eps_adjusted", "net_income"), ("eps_adjusted_with_depreciation", "net_income"),
+             ("cash_flow_per_share", "cfo")))),
+        ("check_2024", "The two tables on Forecast show the same 2024",
+         "=" + "+".join(f"ABS([Forecast!{row}@=F]-[Forecast!actual_{row}@=F])" for row in (
+             "revenue", "ebitda", "margin", "eps", "eps_adjusted", "leverage", "return_on_capital"))),
+        ("check_results", "The figures on Results less their total when this file was built",
+         "=SUM([Results!$first_figure]:[Results!$last_figure])-[Results!$control_total]"),
+        *((f"check_formulas_{name.lower()}", f"Cells on {name} that should hold a formula and don't", f"=<formulas on {name}>")
+          for name in FORMULA_SHEETS),
         ("check_scenario", "The live scenario less 1, as announced", "=[Scenarios!$selector]-1"),
         ("check_frozen", "The announcement-day sheets' own checks, less 1", "=[Checks!all_checks@=E]-1"),
     ]
@@ -656,6 +744,39 @@ def write_results(book):
         ws.row_dimensions[at].height = 12.5 * (1 + len(fact["note"]) // 72)
         for kind, column in (("later", "D"), ("title", "I"), ("page", "F"), ("period", "E")):
             book.inputs[f"{kind}:{id}"] = f"Results!${column}${at}"
+    book.at["Results", "first_figure"], book.at["Results", "last_figure"] = 5, at
+    at += 2
+    book.at["Results", "control_total"] = at
+    book.put(ws, f"A{at}", "control_total", color="808080")
+    book.put(ws, f"B{at}", "Total of the figures above, stored when this file was built", bold=True)
+    book.put(ws, f"D{at}", sum(number(f["value"]) for f in facts), "#,##0.000;(#,##0.000)", True, BLUE)
+
+
+def count_typed_over(book, name):
+    """A formula that counts the cells on a sheet that should hold a formula and don't.
+
+    Left out: its own row, and the two cells that depend on it, the total of the checks and the top line."""
+    ws, cells = book.wb[name], {}
+    own = book.at["Receipt", f"check_formulas_{name.lower()}"], book.at["Receipt", "receipt_checks"]
+    for sheet, ref, _, _ in book.pending:
+        cell = ws[ref]
+        if sheet is ws and not (name == "Receipt" and (cell.row in own or ref == "B2")):
+            cells.setdefault(cell.column_letter, set()).add(cell.row)
+    runs = {}
+    for column in sorted(cells):
+        for start in sorted(r for r in cells[column] if r - 1 not in cells[column]):
+            end = start
+            while end + 1 in cells[column]:
+                end += 1
+            runs.setdefault((start, end), []).append(column)
+    blocks = []
+    for (start, end), columns in runs.items():
+        for column in columns:
+            if blocks and blocks[-1][1:] == [chr(ord(column) - 1), start, end]:
+                blocks[-1][1] = column
+            else:
+                blocks.append([column, column, start, end])
+    return "+".join(f"SUMPRODUCT(1-_xlfn.ISFORMULA({name}!${a}${start}:${b}${end}))" for a, b, start, end in blocks)
 
 
 def build():
@@ -664,6 +785,8 @@ def build():
     write_forecast(book)
     write_peers(book)
     write_results(book)
+    counts = {f"<formulas on {name}>": count_typed_over(book, name) for name in FORMULA_SHEETS}
+    book.pending = [(ws, ref, re.sub("<formulas on .*>", lambda m: counts[m[0]], text), color) for ws, ref, text, color in book.pending]
     book.finish()
     for position, name in enumerate(NEW_SHEETS):
         sheet = book.wb[name]

@@ -6,13 +6,14 @@ For the owner. Practise aloud with `model/final/deal_receipt.xlsx` open. Amounts
 
 **1. What did you find, in one sentence?**
 Rogers reported the $1 billion a year of savings it promised, the 2024 accounts show part of that, and the price hasn't clearly been
-earned back: 5.3% on our planned measure, 2.5% after all the depreciation on what it bought, against a 5% to 6% cost of capital.
+earned back: 5.2% on our planned measure, 2.4% after all the depreciation on what it bought, against a 5% to 6% cost of capital.
 `Receipt`
 
-**2. Which number should I trust, 5.3% or 2.5%?**
+**2. Which number should I trust, 5.2% or 2.4%?**
 They answer different questions. The first charges Shaw's own old depreciation, 915. The second adds the 917 Rogers records each year
 on the extra value it gave Shaw's assets when it bought them. If you ask what the buyer earned on what it paid, the second is stricter
 and I'd lead with both. The first was in the plan. The second was added after I saw the results, and says so.
+The first also sits on the edge: add back the July 2022 outage credits and it drops to 4.7%, below the range.
 `Receipt` `deal_return`, `deal_return_full_depreciation`
 
 **3. So was it a bad deal?**
@@ -86,19 +87,19 @@ The rules and the 2021 model were committed before the later figures were loaded
 Some facts were already known, and the plan lists them. Changes made afterwards are dated in `docs/RECEIPT_PLAN.md`. None changed a
 test or a threshold.
 
-**17. Why is adjusted earnings per share "met" when you also show $3.82?**
+**17. Why is adjusted earnings per share "met, on Rogers' own measure only"?**
 The rule compares Rogers' own adjusted figure with 2022 and with our forecast for Rogers alone, $4.67. $5.09 passes. Rogers leaves 917
-of depreciation out of that figure. With it, $3.82 would fail the second test. The verdict follows the rule, and the row under it shows
-the problem.
+of depreciation out of that figure. With it, $3.82 would fail the second test. So the verdict follows the rule and names whose
+measure it is. 2022 is also a low starting point: Rogers was already paying interest on money it had borrowed early for Shaw.
 
 ## The checks
 
 **18. How do you know the workbook is right?**
-A separate Python program, written by a different agent from the written rules, agrees on 1,568 cells. New agents rebuilt the results without
+A separate Python program, written by a different agent from the written rules, agrees on 1,599 cells. New agents rebuilt the results without
 seeing the formulas. The balance sheet balances in every period and scenario. That shows the sums are right, not that the assumptions are.
 
 **19. Can your checks fail?**
-Yes. Tests break the workbook on purpose, for example with a typed-over formula or the wrong year, and expect the checks to notice.
+Yes. A reviewer made 36 careless edits, and the workbook's own checks first caught 11. They were made stricter after that. Tests break the workbook on purpose, for example with a typed-over formula or the wrong year, and expect the checks to notice.
 `tests/test_receipt.py`, `tests/test_checker.py`
 
 **20. What did you do, and what did the agents do?**

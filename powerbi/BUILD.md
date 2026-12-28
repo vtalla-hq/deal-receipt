@@ -21,6 +21,6 @@ If the import fails, load the CSV files in this folder with **Get data > Text/CS
 8. **Text box:** "One deal and two peers isn't an experiment. Not investment advice. Not connected to Rogers or Shaw."
 
 ## Check it
-Pick BCE, then TELUS. `Cost Test` must read 82, then 1,242, and 662 with nothing picked. `Deal Return After All Depreciation` must read 3.5%, 1.4% and 2.5%.
+Pick BCE, then TELUS. `Cost Test` must read 82, then 1,242, and 662 with nothing picked. `Deal Return After All Depreciation` must read 3.5%, 1.4% and 2.4%.
 
 Save as `powerbi/deal_receipt.pbix`, take a screenshot, and record 30 seconds of switching the slicer. Power BI stays off the resume until that file exists.

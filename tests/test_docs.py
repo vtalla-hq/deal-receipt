@@ -19,7 +19,8 @@ def one(style, *keys):
 
 
 TESTS = {row: peers("Receipt", row, "{:,.0f}") for row in ("cost_test", "margin_test")}
-RETURNS = {row: peers("Receipt", row, "{:.1%}") for row in ("deal_return", "deal_return_full_depreciation")}
+RETURNS = {row: peers("Receipt", row, "{:.1%}") for row in (
+    "deal_return", "deal_return_full_depreciation", "deal_return_outage")}
 FIGURES = [
     *((README, " | ".join(f"${text} million" for text in row)) for row in TESTS.values()),
     *((name, " | ".join(row)) for name in (README, RESULTS) for row in RETURNS.values()),

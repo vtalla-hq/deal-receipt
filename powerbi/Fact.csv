@@ -1134,3 +1134,9 @@ Rogers,key_figures,shaw_fair_value_depreciation,FY2024,-917.0,CAD millions,RCI_A
 Rogers,key_figures,shaw_fair_value_depreciation,FY2023,-764.0,CAD millions,RCI_AR24,52.0
 Rogers,key_figures,shaw_fair_value_depreciation,FY2025,-829.0,CAD millions,RCI_AR25,52.0
 Rogers,key_figures,shaw_fair_value_depreciation,FY2024,-917.0,CAD millions,RCI_AR25,52.0
+Rogers,integration,shaw_costs,FY2021,-137.0,CAD millions,RCI_AR22,116.0
+Rogers,integration,consent_fees,FY2023,-819.0,CAD millions,RCI_AR23,41.0
+Rogers,notes,shaw_financing_interest,FY2022,-447.0,CAD millions,RCI_AR22,37.0
+Rogers,notes,restricted_cash_interest,FY2022,235.0,CAD millions,RCI_AR22,37.0
+Rogers,notes,freedom_price,2023-04-03,2850.0,CAD millions,RCI_AR23,102.0
+Rogers,notes,shaw_mobile_customers_kept,2023-04-03,501000.0,customers,RCI_AR23,18.0

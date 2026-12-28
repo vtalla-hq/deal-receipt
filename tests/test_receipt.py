@@ -1,6 +1,7 @@
 """The final workbook. The first part reads saved values and runs anywhere. The last part changes inputs in real Excel."""
 import faulthandler
 import io
+import re
 import subprocess
 import sys
 
@@ -18,6 +19,7 @@ MACRO = OUTPUT.with_suffix(".xlsm")
 FROZEN = "announcement-day:model/announcement/deal_receipt_2021.xlsx"
 CLOSE = 1e-6
 MET, NOT_MET, CLAIMED = "met", "not met", "company says met, filings can't confirm"
+MET_OWN, WOULD, WOULD_NOT = "met, on Rogers' own measure only", "would be met (added later)", "would not be met (added later)"
 VISIBLE, PARTLY, HIDDEN = "visible in the accounts", "partly visible", "not visible"
 
 
@@ -84,6 +86,10 @@ def test_sheet_order(formulas):
     assert formulas.sheetnames == NEW_SHEETS + SHEETS
     assert load(False, MACRO).sheetnames == [*NEW_SHEETS, *SHEETS, "Summary"]
     assert formulas.active.title == "Receipt"
+    # Row 4 holds the column ids for the scripts that read this sheet. Row 3 says the same for people.
+    receipt = formulas["Receipt"]
+    assert receipt.row_dimensions[4].hidden and receipt["F4"].value == "figure_2024" and receipt["F3"].value == "2024 figure"
+    assert [bool(c.value) for c in receipt[3]][3:] == [bool(c.value) for c in receipt[4]][3:]
 
 
 def test_no_errors_no_empty_formulas_no_typed_numbers(formulas, values):
@@ -112,6 +118,8 @@ def results_differences(formulas):
 
 def test_results_match_the_csv(formulas):
     assert results_differences(formulas) == []
+    figures = [line[3].value for i, line in lines(formulas["Results"]).items() if line[0].row > 4 and "." in i]
+    assert lines(formulas["Results"])["control_total"][3].value == pytest.approx(sum(figures), abs=CLOSE)
 
 
 def test_a_changed_result_is_caught():
@@ -159,8 +167,9 @@ def worked_out():
     cable_costs = -rogers("operating_costs_cable", 2022) + shaw("revenue_wireline") - shaw("adjusted_ebitda_wireline")
     owed = sum(bought(i) for i in ("short_term_borrowings", "long_term_debt_current", "long_term_debt",
                                    "lease_liabilities_current", "lease_liabilities"))
-    price = bought("net_cash_paid") + bought("share_consideration") - owed \
-        - sum(rogers("shaw_costs", y) for y in (2022, 2023, 2024))
+    deal_costs = -later["Rogers", "shaw_costs", "FY2021", "RCI_AR22"] - sum(rogers("shaw_costs", y) for y in (2022, 2023, 2024))
+    price = bought("net_cash_paid") + bought("share_consideration") - owed + deal_costs
+    low, high = (fact["CIBC", f"wacc_{end}", "2021-03-12"] for end in ("low", "high"))
     wireline = shaw("revenue_wireline") / (shaw("revenue_wireline") + shaw("revenue_wireless"))
     old = -shaw("depreciation_amortization") * wireline
     uplift = -rogers("shaw_fair_value_depreciation", 2024)
@@ -200,11 +209,18 @@ def worked_out():
                 ("extra_profit", name): (ebitda_now - alone - old) * keep,
                 ("deal_return", name): (ebitda_now - alone - old) * keep / price,
                 ("deal_return_full_depreciation", name): (ebitda_now - alone - old - uplift) * keep / price,
+                ("deal_return_outage", name): (
+                    ebitda_now - (rogers("adjusted_ebitda", 2022) + outage) * (1 + by["ebitda_growth"]) - old) * keep / price,
+                ("deal_return_consent_fees", name): (ebitda_now - alone - old) * keep / (price - rogers("consent_fees", 2023)),
                 ("deal_return_new_depreciation", name): (ebitda_now - alone - new) * keep / price}
         media = later["Rogers", "adjusted_ebitda_media", "FY2025", "RCI_AR25"] \
             - later["Rogers", "adjusted_ebitda_media", "FY2024", "RCI_AR25"]
         out["deal_return_2025", name] = (rogers("adjusted_ebitda", 2025) - media - alone - old) * keep \
             / (price - rogers("shaw_costs", 2025))
+        for row, judged in (("return_against_capital", "deal_return"),
+                            ("full_return_against_capital", "deal_return_full_depreciation")):
+            made = out[judged, name]
+            out[row, name] = "below" if made < low else "above" if made > high else "inside the range"
         tests = out["cost_test", name], out["margin_test", name]
         target = fact["Deal", "promise_synergies", "2021-03-15"]
         out["saving_verdict", name] = VISIBLE if min(tests) >= target else PARTLY if min(tests) > 0 else HIDDEN
@@ -213,9 +229,9 @@ def worked_out():
             ("shaw_borrowings", "BCE"): -bought("short_term_borrowings") - bought("long_term_debt_current")
             - bought("long_term_debt"),
             ("shaw_leases", "BCE"): -bought("lease_liabilities_current") - bought("lease_liabilities"),
-            ("shaw_costs", "BCE"): -sum(rogers("shaw_costs", y) for y in (2022, 2023, 2024)),
-            ("cost_of_capital_low", "BCE"): fact["CIBC", "wacc_low", "2021-03-12"],
-            ("cost_of_capital_high", "BCE"): fact["CIBC", "wacc_high", "2021-03-12"],
+            ("shaw_costs", "BCE"): deal_costs, ("price_paid", "BCE"): price,
+            ("cost_of_capital_low", "BCE"): low,
+            ("cost_of_capital_high", "BCE"): high,
             ("borrowing_rate_2024", "BCE"): rogers("average_borrowing_rate", 2024)}
     eps_after = rogers("adjusted_eps_basic", 2024) - uplift * keep / rogers("weighted_shares_basic", 2024)
     promises = {
@@ -235,8 +251,8 @@ def worked_out():
     return out, promises
 
 
-VERDICTS = {"synergies": CLAIMED, "eps_reported": NOT_MET, "eps_adjusted": MET,
-            "eps_adjusted_with_depreciation": "added later, not a verdict", "cash_flow_per_share": MET, "leverage": MET,
+VERDICTS = {"synergies": CLAIMED, "eps_reported": NOT_MET, "eps_adjusted": MET_OWN,
+            "eps_adjusted_with_depreciation": WOULD_NOT, "cash_flow_per_share": MET, "leverage": MET,
             "payout": NOT_MET, "rating": MET, "closing": NOT_MET}
 
 
@@ -254,6 +270,7 @@ def receipt_differences(values):
     promises |= {(i, "verdict"): word for i, word in VERDICTS.items()}
     alone = lines(values["Accretion"])["eps_alone"][8].value
     promises |= {(i, "rogers_alone"): alone for i in ("eps_reported", "eps_adjusted", "eps_adjusted_with_depreciation")}
+    promises["cash_flow_per_share", "rogers_alone"] = lines(values["Accretion"])["cash_flow_alone"][8].value
     return differences(table(sheet, 4), promises) + differences(table(sheet, peers), figures)
 
 
@@ -263,7 +280,9 @@ def test_receipt_figures_and_verdicts_worked_out_again(values):
 
 @pytest.mark.parametrize(("id", "column"), [("cost_test", 3), ("deal_return", 5), ("deal_return_new_depreciation", 4),
                                             ("shaw_leases", 3), ("eps_reported", 7), ("eps_adjusted", 6),
-                                            ("deal_return_full_depreciation", 5), ("eps_adjusted_with_depreciation", 5)])
+                                            ("deal_return_full_depreciation", 5), ("eps_adjusted_with_depreciation", 5),
+                                            ("deal_return_outage", 5), ("deal_return_consent_fees", 3),
+                                            ("full_return_against_capital", 5), ("cash_flow_per_share", 6)])
 def test_a_wrong_figure_on_the_receipt_is_caught(id, column):
     broken = load(True)
     cell = lines(broken["Receipt"])[id][column]
@@ -311,16 +330,23 @@ def test_receipt_checks_pass_and_the_answer_leads(values):
     receipt = lines(values["Receipt"])
     checks = {i: line[5].value for i, line in receipt.items() if i.startswith(("check_", "receipt_checks"))}
     assert list(checks)[-1] == "receipt_checks" and len(checks) > 10 and set(checks.values()) == {1}
-    answer, spread = values["Receipt"]["B2"].value, values["Receipt"]["B3"].value
-    assert answer.startswith("Rogers reported the $1.0 billion a year of savings it promised.")
+    answer, spread = values["Receipt"]["B2"].value.split("\n")
+    assert answer == (
+        "Rogers says it reached the $1 billion a year of savings it promised, but no filing lets us check. Compared with two "
+        "rivals, its 2024 accounts show between $0.1 and $1.2 billion, depending on the rival and the test. The deal earned about "
+        "5.2% on its price in 2024, near the low end of the 5% to 6% that investors' money cost. After all the depreciation on "
+        "what it bought, it earned about 2.4%, well below that range.")
+    assert spread.startswith("The averages are $0.7 billion on costs and $0.5 billion on margin. Against BCE alone")
     order = list(receipt)
-    assert order.index("deal_return_full_depreciation") == order.index("deal_return") + 1
+    first = order.index("deal_return")
+    assert order[first:first + 6] == ["deal_return", "deal_return_full_depreciation", "deal_return_outage",
+                                      "deal_return_consent_fees", "return_against_capital", "full_return_against_capital"]
     assert order.index("eps_adjusted_with_depreciation") == order.index("eps_adjusted") + 1
     assert order.index("deal_return_new_depreciation") > order.index("cable_cost_test")
     assert f"{receipt['deal_return_full_depreciation'][5].value:.1%}" in answer
     for column, text in ((3, spread), (4, spread), (5, answer)):
         assert f"{receipt['deal_return'][column].value:.1%}" in text
-    assert "Not investment advice. Not connected to Rogers or Shaw." in spread
+    assert "Not investment advice. Not connected to Rogers or Shaw." in values["Receipt"]["F1"].value
 
 
 # ---- real Excel: change an input, read the verdict, put the input back
@@ -335,11 +361,17 @@ class Live:
     def cell(self, sheet, id, column):
         return self.book.Worksheets(sheet).Range(f"{column}{self.rows[sheet][id]}")
 
+    def address(self, match):
+        sheet, id, column = match[1], *(match[2].rsplit("@", 1) if "@" in match[2] else (match[2], "D"))
+        return f"{sheet}!${column}${self.rows[sheet][id]}"
+
     def after(self, changes, *wanted):
         """The wanted cells, as (sheet, id, column), while the changed cells hold other values."""
         before = [(self.cell(*where), self.cell(*where).Formula) for where, _ in changes]
         try:
             for where, value in changes:
+                if isinstance(value, str):  # "=-{Results:some.id}" points a formula at another cell
+                    value = re.sub(r"\{(\w+):([^}]+)\}", self.address, value)
                 self.cell(*where).Value = value
             self.book.Application.Calculate()
             return [self.cell(*where).Value for where in wanted]
@@ -386,6 +418,9 @@ UPLIFT = result("shaw_fair_value_depreciation", 2024)
     ("eps_reported", [(result(EPS, 2024), 4.68), (result(EPS, 2022), 4.69)], NOT_MET),  # above rogers_alone, below 2022
     ("eps_adjusted", [(result(ADJUSTED, 2024), 4.60)], NOT_MET),
     ("eps_adjusted", [(result(ADJUSTED, 2022), 5.10)], NOT_MET),
+    ("eps_adjusted_with_depreciation", [(result(ADJUSTED, 2024), 6.00)], WOULD),
+    ("eps_adjusted_with_depreciation", [(result(ADJUSTED, 2024), 6.00), (result(ADJUSTED, 2022), 4.80)], WOULD_NOT),
+    ("cash_flow_per_share", [(result("operating_cash_flow", 2024), 5000)], NOT_MET),  # above 2022, below our forecast
     ("cash_flow_per_share", [(result("operating_cash_flow", 2024), 4700)], NOT_MET),
     ("leverage", [(LEVERAGE, 5.4)], MET),
     ("leverage", [(LEVERAGE, 5.5)], NOT_MET),
@@ -402,13 +437,13 @@ def test_promise_verdicts_flip(live, row, changes, verdict):
 
 
 def test_the_extra_depreciation_moves_only_the_added_rows(live):
-    """With none of it, both added rows fall back to the figures above them, and no verdict changes."""
+    """With none of it, both added rows fall back to the figures above them, and no planned verdict changes."""
     pairs = [("eps_adjusted_with_depreciation", "eps_adjusted", "F"), ("deal_return_full_depreciation", "deal_return", "F")]
     wanted = [("Receipt", row, column) for *rows, column in pairs for row in rows]
-    verdicts = [("Receipt", row, "H") for row in VERDICTS]
+    verdicts = [("Receipt", row, "H") for row in VERDICTS if row != "eps_adjusted_with_depreciation"]
     shown = live.after([(UPLIFT, 0)], *wanted, *verdicts)
     assert abs(shown[0] - shown[1]) < CLOSE and abs(shown[2] - shown[3]) < CLOSE
-    assert shown[4:] == list(VERDICTS.values())
+    assert shown[4:] == [word for row, word in VERDICTS.items() if row != "eps_adjusted_with_depreciation"]
 
 
 def test_the_notes_follow_the_figures(live):
@@ -423,19 +458,43 @@ COSTS, EBITDA = result("operating_costs", 2024), result("adjusted_ebitda", 2024)
 
 
 @pytest.mark.parametrize(("changes", "verdict", "words"), [
-    ([(COSTS, -10600), (EBITDA, 10150)], VISIBLE, "show a gain that size"),
-    ([(COSTS, -10600)], PARTLY, "show part of that"),  # the cost test alone reaches the promise
-    ([(COSTS, -11700)], HIDDEN, "don't show it"),
-    ([(EBITDA, 9000)], HIDDEN, "don't show it"),
+    ([(COSTS, -10600), (EBITDA, 10150)], VISIBLE, "show between $0.5 and $1.6 billion"),
+    ([(COSTS, -10600)], PARTLY, "show between $0.5 and $1.6 billion"),  # the cost test alone reaches the promise
+    ([(COSTS, -11700)], HIDDEN, "show between nothing and $0.5 billion"),
+    ([(COSTS, -13000), (EBITDA, 8000)], HIDDEN, "show no saving on either test"),
 ])
 def test_the_saving_verdict_flips(live, changes, verdict, words):
     shown, answer = live.after(changes, ("Receipt", "saving_verdict", "F"), ("Receipt", "answer", "B"))
     assert shown == verdict and words in answer
 
 
-@pytest.mark.parametrize(("ebitda", "place"), [(9000, "below"), (9617, "inside the range"), (10500, "above")])
-def test_the_return_moves_against_the_cost_of_capital(live, ebitda, place):
-    assert live.after([(EBITDA, ebitda)], ("Receipt", "return_against_capital", "F")) == [place]
+def test_a_smaller_claim_changes_the_first_sentence(live):
+    answer = live.after([(SAID, 600)], ("Receipt", "answer", "B"))[0]
+    assert "Rogers reported $0.6 billion a year of savings, less than it promised." in answer
+
+
+@pytest.mark.parametrize(("ebitda", "place", "first", "second"), [
+    (9047, "below", "well below the 5% to 6%", "well below that range"),
+    (9375, "below", "just below the 5% to 6%", "well below that range"),
+    (9617, "inside the range", "near the low end of the 5% to 6%", "well below that range"),
+    (9703, "inside the range", "in the middle of the 5% to 6%", "well below that range"),
+    (9834, "inside the range", "near the high end of the 5% to 6%", "well below that range"),
+    (10031, "above", "just above the 5% to 6%", "well below that range"),
+    (10359, "above", "well above the 5% to 6%", "just below that range"),
+    (10620, "above", "well above the 5% to 6%", "in the middle of that range"),
+])
+def test_the_returns_move_against_the_cost_of_capital(live, ebitda, place, first, second):
+    word, full, answer = live.after([(EBITDA, ebitda)], *(("Receipt", row, "F") for row in (
+        "return_against_capital", "full_return_against_capital")), ("Receipt", "answer", "B"))
+    assert word == place and first in answer and second in answer
+    assert full == ("inside the range" if "middle" in second else "below")
+
+
+def test_the_warning_beside_the_verdict_follows_the_outage_view(live):
+    where = "Receipt", "return_against_capital", "I"
+    assert live.after([], where) == [
+        "The planned verdict, but only just: 5.2% becomes 4.7% without the 2022 outage credits, below the range"]
+    assert live.after([(EBITDA, 9750)], where)[0].startswith("The planned verdict. Holds: ")
 
 
 @pytest.mark.parametrize(("change", "check"), [
@@ -456,6 +515,10 @@ def test_the_return_moves_against_the_cost_of_capital(live, ebitda, place):
     ((("Receipt", "deal_return_full_depreciation", "F"), 0.04), "check_averages"),
     ((("Receipt", "eps_adjusted_with_depreciation", "F"), 5.09), "check_eps"),
     ((("Receipt", "eps_adjusted_with_depreciation", "E"), 0.343), "check_eps"),
+    ((("Receipt", "deal_return_outage", "D"), 0.06), "check_outage"),
+    ((("Receipt", "deal_return_consent_fees", "E"), 0.06), "check_consent_fees"),
+    ((("Receipt", "full_return_against_capital", "F"), "inside the range"), "check_formulas_receipt"),
+    ((("Results", "Rogers.shaw_costs.FY2021.RCI_AR22", "D"), 0), "check_results"),
     ((("Peers", "cost_growth", "D"), 0.05), "check_peers"),
     ((("Peers", "adjusted_ebitda_growth_2024", "E"), 0), "check_peers"),
     ((("Forecast", "ebitda", "E"), 9000), "check_forecast"),
@@ -469,4 +532,74 @@ def test_breaks_fail_the_receipt_checks(live, change, check):
     own, every, answer = live.after([change], *wanted)
     assert (own, every) == (0, 0)
     assert isinstance(answer, int) or answer.startswith("CHECKS FAIL")
+    assert live.after([], ("Receipt", "receipt_checks", "F")) == [1]
+
+
+def typed(id, value):
+    return [(("Results", id, "D"), value)]
+
+
+def on_receipt(id, value, columns):
+    return [(("Receipt", id, c), value) for c in columns]
+
+
+PEER_ROWS = [f"{name}_{step}_report" for name in ("revenue", "costs", "adjusted_ebitda")
+             for step in ("2022_in_23", "2023_in_23", "2023_in_24", "2024_in_24")]
+
+# The 36 careless edits a reviewer tried on December 28, 2026. The checks then caught 11 of them.
+REVIEWED = {
+    "return typed over": on_receipt("deal_return", 0.07, "D"),
+    "margin test typed over": on_receipt("margin_test", 900, "E"),
+    "actual costs from 2023": on_receipt("actual_costs", "=-{Results:Rogers.operating_costs.FY2023.RCI_AR23}", "DEFG"),
+    "cost growth swapped between the peers": [
+        (("Peers", "cost_growth", c), f"=(1+{{Peers:costs_growth_2023@{o}}})*(1+{{Peers:costs_growth_2024@{o}}})-1") for c, o in ("DE", "ED")],
+    "average replaced by TELUS": [(("Peers", "cost_growth", "F"), "={Peers:cost_growth@E}")],
+    "a deal cost dropped": on_receipt(
+        "shaw_costs", "=-({Results:Rogers.shaw_costs.FY2022.RCI_AR23}+{Results:Rogers.shaw_costs.FY2024.RCI_AR24})", "D"),
+    "Freedom's cash forgotten": typed("Shaw.net_cash_paid.2023-04-03.RCI_AR23", 19033),
+    "Rogers' 2024 costs mistyped": typed("Rogers.operating_costs.FY2024.RCI_AR24", -10897),
+    "scenario left on 3": [(("Scenarios", "selector", "D"), 3)],
+    "Shaw revenue mistyped": typed("Shaw.revenue_wireline.FY2022.SHAW_AR22", 4710),
+    "917 with the wrong sign": typed("Rogers.shaw_fair_value_depreciation.FY2024.RCI_AR24", 917),
+    "917 typed 719": typed("Rogers.shaw_fair_value_depreciation.FY2024.RCI_AR24", -719),
+    "TELUS 2022 EBITDA mistyped": typed("TELUS.adjusted_ebitda.FY2022.T_AR23", 5784),
+    "BCE 2024 costs mistyped": typed("BCE.operating_costs.FY2024.BCE_AR24", -12788),
+    "Shaw's whole EBITDA used for cable": typed("Shaw.adjusted_ebitda_wireline.FY2022.SHAW_AR22", 2534),
+    "Shaw depreciation typed over": on_receipt("shaw_depreciation", 500, "DEF"),
+    "Shaw depreciation mistyped": typed("Shaw.depreciation_amortization.FY2022.SHAW_AR22", -1918),
+    "Shaw long-term debt mistyped": typed("Shaw.long_term_debt.2023-04-03.RCI_AR23", -526),
+    "two deal costs with the wrong sign": typed("Rogers.shaw_costs.FY2023.RCI_AR23", 320)
+        + typed("Rogers.shaw_costs.FY2022.RCI_AR23", 192),
+    "adjusted EPS taken from 2023": typed("Rogers.adjusted_eps_basic.FY2024.RCI_AR24", 4.6),
+    "leverage 6.2 for 5.1": typed("Rogers.pro_forma_leverage_ratio.2023-06-30.RCI_Q223", 6.2),
+    "claim typed 600": typed("Rogers.synergies_reported.2024-03-31.RCI_Q124", 600),
+    "closing year mistyped": typed("Deal.closing_date.2023-04-03.RCI_AR23", 2022.25),
+    "savings verdict typed over": on_receipt("saving_verdict", VISIBLE, "F"),
+    "EPS verdict typed over": on_receipt("eps_reported", MET, "H"),
+    "cost of capital typed": on_receipt("cost_of_capital_low", 0.07, "D") + on_receipt("cost_of_capital_high", 0.08, "D"),
+    "BCE 2024 revenue row pointing at 2023": [(("Peers", "revenue_2024_in_24_report", "D"), "={Results:BCE.revenue.FY2023.BCE_AR24}")],
+    "peers swapped at source": [(("Peers", row, c), ("formula of", ("Peers", row, o))) for row in PEER_ROWS for c, o in ("DE", "ED")],
+    "reported EPS from 2023": [(("Forecast", "actual_eps", "F"), "={Results:Rogers.eps_basic.FY2023.RCI_AR23}")],
+    "forecast without Shaw from 2022": on_receipt("eps_adjusted", "={Accretion:eps_alone@G}", "G"),
+    "cash flow over the wrong share count": [(
+        ("Forecast", "actual_cash_flow_per_share", "F"),
+        "={Results:Rogers.operating_cash_flow.FY2024.RCI_AR24}/{Results:Rogers.weighted_shares_basic.FY2022.RCI_AR23}")],
+    "payout mistyped": typed("Rogers.payout_free_cash_flow.FY2024.RCI_AR24", 0.252)
+        + typed("Rogers.payout_net_income.FY2024.RCI_AR24", 0.28),
+    "total paid typed over": on_receipt("price_paid", 20000, "D"),
+    "pass cells typed as 1": on_receipt("deal_return", 0.07, "D")
+        + [(("Receipt", f"check_{i}", "F"), 1) for i in ("averages", "return", "full_return", "new_return", "outage", "consent_fees")],
+    "Forecast revenue from 2023": [(("Forecast", "revenue", "F"), "={Results:Rogers.revenue.FY2023.RCI_AR23}")],
+    "Forecast leverage typed": [(("Forecast", "leverage", "F"), 3.5)],
+}
+
+
+@pytest.mark.parametrize("name", REVIEWED)
+def test_the_reviewers_breaks_are_caught(live, name):
+    changes = [(where, live.cell(*value[1]).Formula if isinstance(value, tuple) else value) for where, value in REVIEWED[name]]
+    assert live.after(changes, ("Receipt", "receipt_checks", "F")) == [0]
+
+
+def test_there_are_36_reviewed_breaks_and_everything_is_put_back(live):
+    assert len(REVIEWED) == 36
     assert live.after([], ("Receipt", "receipt_checks", "F")) == [1]

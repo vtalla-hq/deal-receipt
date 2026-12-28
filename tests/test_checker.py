@@ -12,6 +12,10 @@ def inp():
     return recompute.Inputs()
 
 
+GRIDS = [("growth", "cost of capital", (0.005, 0.005)), ("cost of capital", "synergy", (0.005, 500)),
+         ("deal debt", "synergy", (0.01, 500))]
+
+
 def write_workbook(path, inp):
     """A plain workbook in the contract's layout, holding the recomputation of these inputs."""
     book = openpyxl.Workbook()
@@ -41,6 +45,23 @@ def write_workbook(path, inp):
         sheet.cell(4, 3 + place, title)
     for number, values in table.items():
         sheet.append([number, inp.scenarios[number]["name"], *values.values()])
+    sheet = book.create_sheet("Sensitivity")
+    base = recompute.base_levels(inp)
+    for across, down, steps in GRIDS:
+        sheet.append(["", f"Across: {across}", "Level", *(base[compare.AXES[across]] + steps[0] * n for n in (-1, 0, 1))])
+        sheet.append(["", f"Down: {down}"])
+        for n in (-1, 0, 1):
+            level = base[compare.AXES[down]] + steps[1] * n
+            values = [recompute.grid(inp, **{compare.AXES[across]: steps[0] * m, compare.AXES[down]: steps[1] * n})[1]
+                      for m in (-1, 0, 1)]
+            sheet.append([f"{across} {n}", level, "", *values])
+        sheet.append([])
+    for headers, table in compare.TABLES.items():
+        sheet.append(["", "", "", *headers])
+        sheet.append(["", "Live scenario"])
+        for rate, values in table(inp).items():
+            sheet.append([f"{headers[0]} {rate:.4f}", rate, "", *values.values()])
+        sheet.append([])
     book.create_sheet("Checks").append(["all_checks", "Every check passes", 1, 0, 1])
     book.save(path)
 
@@ -86,9 +107,59 @@ def test_figures_worked_out_by_hand(inp):
     deal = m["Deal"]["value"]
     assert deal["cash_to_shareholders"] == pytest.approx(17898.706850 + 917.990415)
     assert deal["preferred_redemption"] == pytest.approx(300)
+    # 14,395,443 shares fewer than in August 2020, at $40.50 / 1.7
+    assert m["Shaw"]["2021E"]["buybacks"] == pytest.approx(-342.950260, abs=1e-5)
+    assert [m["Shaw"][y]["buybacks"] for y in recompute.MERGED] == [0] * 6
+    # Shaw FY2020: 4,748 of debt + 1,270 of leases + 300 of preferred shares - 763 of cash + the buybacks
+    assert m["Comps"]["value"]["net_debt_at_announcement"] == pytest.approx(5555 + 342.950260)
+    assert deal["ev_paid"] == pytest.approx(20193.683254 + 104.043958 + 5897.950260, abs=0.01)
+    # (5,613 - 4,548) x 73.7%
+    assert deal["goodwill_debt_at_fair_value"] - deal["goodwill"] == pytest.approx(784.905)
+    # Net debt of 18,773 and 5,255, the buybacks and the new debt, less 1,101, over 5,857 + 2,391
+    assert m["ProForma"]["value"]["leverage_2020"] == pytest.approx(
+        (18773 + 5255 + 342.950260 + deal["new_debt"] - 1101) / 8248)
+    # Dividends of $2.00 on 528.64 million shares
+    assert m["ProForma"]["2024E"]["payout"] == pytest.approx(1057.282941 / m["ProForma"]["2024E"]["net_income"])
     # 2022E and 2023E: 25% and 75% of $1,000m saved, 60% and 40% of $1,000m spent
     assert [m["ProForma"][y]["synergies"] for y in recompute.MERGED[:3]] == [250, 750, 1000]
     assert [m["ProForma"][y]["integration"] for y in recompute.MERGED[:3]] == [-600, -400, 0]
+
+
+def test_valuation_worked_out_by_hand(inp):
+    m = recompute.model(inp)
+    one, last = m["DCF"]["value"], m["Shaw"]["2027E"]
+    rate = (0.05381 + 0.05414645) / 2
+    assert one["wacc"] == pytest.approx(rate)
+    # The first flow is half a year after closing; 2021E isn't valued
+    assert "pv_fcf" not in m["DCF"]["2021E"]
+    assert [m["DCF"][y]["discount_factor"] for y in recompute.MERGED] == pytest.approx(
+        [1 / (1 + rate) ** n for n in (0.5, 1.5, 2.5, 3.5, 4.5, 5.5)])
+    # Revenue of 6,136.00 with depreciation of 1,217 on 5,407 of it, taxed at 26.3%
+    assert one["terminal_fcf"] == pytest.approx(
+        (last["ebitda"] - last["revenue"] * 1217 / 5407) * 0.737 + last["change_working_capital"])
+    assert one["pv_terminal_growth"] == pytest.approx(one["terminal_fcf"] * 1.01 / (rate - 0.01) / (1 + rate) ** 5.5)
+    assert one["pv_terminal_multiple"] == pytest.approx(9 * last["ebitda"] / (1 + rate) ** 6)
+    # $4bn over five years
+    assert m["Returns"]["value"]["extra_investment_cost"] == pytest.approx(
+        800 * sum(1 / (1 + rate) ** n for n in (0.5, 1.5, 2.5, 3.5, 4.5)))
+
+
+def test_implied_growth_gives_the_multiple_method_its_value(inp):
+    one = recompute.model(inp)["DCF"]["value"]
+    at_implied = recompute.model(inp, growth_add=one["implied_growth"] - one["growth"])["DCF"]["value"]
+    assert at_implied["ev_growth"] == pytest.approx(one["ev_multiple"])
+
+
+def test_growth_lever_reaches_growth_after_2027(inp):
+    assert recompute.model(inp, 6)["DCF"]["value"]["growth"] == pytest.approx(0)
+    assert recompute.model(inp, growth_add=-0.01)["Shaw"] == recompute.model(inp)["Shaw"]
+
+
+def test_options_out_of_the_money_cost_nothing(inp):
+    inp.facts["Shaw.options_exercise_price.FY2020"] = 50
+    m = recompute.model(inp)
+    assert m["Deal"]["value"]["options_cost"] == 0
+    assert m["DCF"]["value"]["diluted_shares"] == pytest.approx(498.609454)
 
 
 def test_a_year_late_moves_synergies_and_costs(inp):
@@ -97,17 +168,20 @@ def test_a_year_late_moves_synergies_and_costs(inp):
     assert [late[y]["integration"] for y in recompute.MERGED[:4]] == [0, -600, -400, 0]
 
 
-def test_needed_synergies_bring_net_value_to_zero(inp):
-    needed = recompute.model(inp)["Returns"]["value"]["synergies_needed"]
-    assert recompute.grid_net_value(inp, needed - 1000, 0) == pytest.approx(0, abs=1e-6)
+@pytest.mark.parametrize("method", ["", "_multiple"])
+def test_needed_synergies_bring_net_value_to_zero(inp, method):
+    needed = recompute.model(inp)["Returns"]["value"][f"synergies_needed{method}"]
+    at_needed = recompute.model(inp, synergy_add=needed - 1000)["Returns"]["value"]
+    assert at_needed[f"net_value{method}"] == pytest.approx(0, abs=1e-6)
 
 
 def test_grids_at_rest_equal_the_base_case(inp):
     m = recompute.model(inp)
-    assert recompute.grid_value_per_share(inp, 0, 0) == m["DCF"]["value"]["value_per_share"]
-    assert recompute.grid_net_value(inp, 0, 0) == m["Returns"]["value"]["net_value"]
-    assert recompute.grid_accretion_2024(inp, 0, 0) == m["Accretion"]["2024E"]["accretion"]
-    assert recompute.grid_value_per_share(inp, 0.01, 0) < recompute.grid_value_per_share(inp, 0, 0.005)
+    assert recompute.grid(inp, wacc_add=0, growth_add=0)[1] == m["DCF"]["value"]["value_per_share"]
+    assert recompute.grid(inp, synergy_add=0, wacc_add=0)[1] == m["Returns"]["value"]["net_value"]
+    assert recompute.grid(inp, synergy_add=0, debt_rate_add=0)[1] == m["Accretion"]["2024E"]["accretion"]
+    middle = list(recompute.cost_of_capital_table(inp).values())[1]
+    assert middle["synergies_needed"] == m["Returns"]["value"]["synergies_needed"]
 
 
 def test_spare_cash_repays_deal_debt_then_rogers_debt_then_builds_up(inp):
@@ -153,6 +227,46 @@ def test_wrong_goodwill_is_caught(inp, monkeypatch):
     assert any("ProForma Closing balance sheet" in p for p in recompute.problems(inp))
 
 
+def test_buybacks_left_out_of_equity_are_caught(inp, monkeypatch):
+    right = recompute.standalone
+
+    def wrong(*args):
+        years = right(*args)
+        for year in recompute.FORECAST if "buybacks" in years["2021E"] else []:
+            years[year]["equity"] += recompute.buybacks(inp)
+            recompute.add_totals(years[year])
+        return years
+
+    monkeypatch.setattr(recompute, "standalone", wrong)
+    assert any("Shaw 2021E balance sheet" in p for p in recompute.problems(inp))
+
+
+def test_a_rate_too_close_to_growth_is_caught(inp):
+    inp.assumptions["dcf.terminal_growth", "all"]["value"] = "0.035"
+    assert any("too close to growth" in p for p in recompute.problems(inp))
+
+
+@pytest.mark.parametrize("rule, broken, missed, untouched", [
+    # The old rule: 2027's own free cash flow runs for ever.
+    ("terminal_cash_flow", lambda inp, last: (
+        last["ebitda"] - 0.263 * (last["ebitda"] + last["depreciation"]) + last["capex"] + last["lease_principal"]
+        + last["change_working_capital"]), "DCF terminal_fcf value", "DCF pv_fcf 2027E"),
+    ("buybacks", lambda inp: 0.0, "Shaw buybacks 2021E", "Rogers debt 2021E"),
+    # The old valuation date, a year before closing.
+    ("years_from_closing", lambda year: recompute.MERGED.index(year) + 1.5, "DCF discount_factor 2022E",
+     "DCF fcf 2022E"),
+    ("growth_after_2027", lambda inp, lever: inp.assumption("dcf.terminal_growth"), "Scenarios 6 net_value",
+     "Scenarios 1 net_value"),
+])
+def test_a_workbook_that_breaks_a_rule_is_caught(tmp_path, inp, monkeypatch, rule, broken, missed, untouched):
+    with monkeypatch.context() as patch:
+        patch.setattr(recompute, rule, broken)
+        write_workbook(tmp_path / "wrong.xlsx", inp)
+    misses = compare.compare(tmp_path / "wrong.xlsx").misses
+    assert any(miss.startswith(missed) for miss in misses)
+    assert not any(miss.startswith(untouched) for miss in misses)
+
+
 # --- The comparison ---
 
 def test_a_matching_workbook_passes(workbook):
@@ -160,7 +274,7 @@ def test_a_matching_workbook_passes(workbook):
     assert result.misses == []
     m = recompute.model(recompute.Inputs())
     cells = sum(len(values) for columns in m.values() for values in columns.values())
-    assert result.compared == cells + 7 * 8 + 1
+    assert result.compared == cells + 7 * 9 + 3 * 9 + 3 * 5 + 2 * 3 + 1
 
 
 @pytest.mark.parametrize("sheet, row, column, value, caught", [
@@ -171,13 +285,27 @@ def test_a_matching_workbook_passes(workbook):
     ("Scenarios", 7, 7, lambda v: v + 0.002, True),
     ("Deal", "goodwill", 3, lambda v: "#REF!", True),
     ("Deal", "goodwill", 3, lambda v: None, True),
+    ("Sensitivity", "cost of capital 0", 3, lambda v: v + 0.002, True),
+    ("Sensitivity", "Net value, growth 0.0600", 6, lambda v: v + 0.002, True),
+    ("Sensitivity", "With synergies 0.0409", 1, lambda v: 0.041, True),
     ("Checks", "all_checks", 4, lambda v: 0, True),
 ])
 def test_a_changed_cell_is_caught(workbook, sheet, row, column, value, caught):
     change(workbook, sheet, row, column, value)
     misses = compare.compare(workbook).misses
     assert len(misses) == caught
-    assert all(miss.startswith(f"{sheet} {row}") for miss in misses)
+    assert all(miss.startswith(sheet if sheet == "Sensitivity" else f"{sheet} {row}") for miss in misses)
+
+
+@pytest.mark.parametrize("header, miss", [
+    ("Across: deal debt", "Sensitivity grid of debt_rate_add and synergy_add: found 0 times"),
+    ("Without synergies", "Sensitivity table of With synergies: found 0 times"),
+])
+def test_a_missing_table_is_caught(workbook, header, miss):
+    book = openpyxl.load_workbook(workbook)
+    next(cell for row in book["Sensitivity"].iter_rows() for cell in row if cell.value == header).value = ""
+    book.save(workbook)
+    assert compare.compare(workbook).misses == [miss]
 
 
 def test_a_missing_row_and_a_repeated_row_are_caught(workbook):

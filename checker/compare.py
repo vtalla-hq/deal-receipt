@@ -3,6 +3,7 @@
 Usage: uv run python checker/compare.py [path]
 """
 import sys
+from itertools import dropwhile, pairwise, takewhile
 from pathlib import Path
 
 import openpyxl
@@ -23,7 +24,15 @@ RATIOS = {
     "value_per_share_high", "deal_multiple", "new_shares", "issue_price", "leverage", "leverage_closing", "eps_alone",
     "eps_merged", "accretion", "eps_cash_merged", "accretion_cash", "eps_no_synergies", "accretion_no_synergies",
     "return_on_deal", "cost_of_capital", "accretion_2022E", "accretion_2023E", "accretion_2024E", "leverage_2024E",
-    "return_2024E",
+    "return_2024E", "leverage_2020", "payout",
+}
+# Words in a grid's printed "Across:" and "Down:" headers, and the adder that axis moves.
+AXES = {"cost of capital": "wacc_add", "growth": "growth_add", "synergy": "synergy_add", "deal debt": "debt_rate_add"}
+# The printed column headers of the two one-way tables, in the order recompute returns the figures.
+TABLES = {
+    ("Net value, growth", "Net value, multiple", "Synergies needed, growth", "Synergies needed, multiple"):
+        recompute.cost_of_capital_table,
+    ("With synergies", "Without synergies"): recompute.debt_rate_table,
 }
 
 
@@ -38,7 +47,7 @@ class Comparison:
         self.misses = []
 
     def number(self, where, row, found, expected):
-        if isinstance(found, bool) or not isinstance(found, int | float):
+        if not is_number(found):
             self.misses.append(f"{where}: found {found!r}, expected {expected:.6f}")
             return
         self.compared += 1
@@ -98,6 +107,60 @@ def compare_scenarios(result, rows, inp):
                 result.misses.append(f"{where}: missing column")
 
 
+def is_number(cell):
+    return isinstance(cell, int | float) and not isinstance(cell, bool)
+
+
+def axis(header, start):
+    found = [adder for words, adder in AXES.items() if words in header.lower()]
+    return found[0] if header.startswith(start) and len(found) == 1 else None
+
+
+def compare_grids(result, rows, inp):
+    """Find each grid by its printed headers: "Across: ..." with its levels to the right, and "Down: ..." just below
+    it with its levels underneath. Each level is turned back into an adder, and the model is run again."""
+    base = recompute.base_levels(inp)
+    seen = []
+    for top, (row, below) in enumerate(pairwise(rows)):
+        for place, cell in enumerate(row):
+            across, down = axis(text(cell), "Across:"), axis(text(below[place]), "Down:")
+            if frozenset({across, down}) not in recompute.GRIDS:
+                continue
+            seen.append(frozenset({across, down}))
+            columns = [n for n in range(place + 1, len(row)) if is_number(row[n])]
+            levels = list(takewhile(lambda r, n=place: is_number(r[n]), rows[top + 2:]))
+            if len(columns) < 2 or len(levels) < 2:
+                result.misses.append(f"Sensitivity {text(cell)}: no levels")
+            for line in levels:
+                for n in columns:
+                    adders = {across: row[n] - base[across], down: line[place] - base[down]}
+                    name, value = recompute.grid(inp, **adders)
+                    result.number(f"Sensitivity {name} at {across} {row[n]:g}, {down} {line[place]:g}", name, line[n],
+                                  value)
+    for wanted in recompute.GRIDS:
+        if seen.count(wanted) != 1:
+            result.misses.append(f"Sensitivity grid of {' and '.join(sorted(wanted))}: found {seen.count(wanted)} times")
+
+
+def compare_tables(result, rows, inp):
+    """Find each one-way table by its column headers. The rates are in column B, one row each."""
+    for headers, table in TABLES.items():
+        found = [n for n, row in enumerate(rows) if set(headers) <= set(map(text, row))]
+        if len(found) != 1:
+            result.misses.append(f"Sensitivity table of {headers[0]}: found {len(found)} times")
+            continue
+        header = [text(cell) for cell in rows[found[0]]]
+        below = dropwhile(lambda r: not is_number(r[1]), rows[found[0] + 1:])
+        lines = list(takewhile(lambda r: is_number(r[1]), below))
+        expected = table(inp)
+        if len(lines) != len(expected):
+            result.misses.append(f"Sensitivity table of {headers[0]}: {len(lines)} rows, expected {len(expected)}")
+        for line, (rate, values) in zip(lines, expected.items(), strict=False):
+            result.number(f"Sensitivity rate {rate:.4f}", "cost_of_capital", line[1], rate)
+            for title, (name, value) in zip(headers, values.items(), strict=True):
+                result.number(f"Sensitivity {name} at a rate of {rate:.4f}", name, line[header.index(title)], value)
+
+
 def compare(path=WORKBOOK, inp=None):
     inp = inp or recompute.Inputs()
     result = Comparison()
@@ -112,6 +175,11 @@ def compare(path=WORKBOOK, inp=None):
         compare_scenarios(result, sheets["Scenarios"], inp)
     else:
         result.misses.append("Scenarios: missing sheet")
+    if "Sensitivity" in sheets:
+        compare_grids(result, sheets["Sensitivity"], inp)
+        compare_tables(result, sheets["Sensitivity"], inp)
+    else:
+        result.misses.append("Sensitivity: missing sheet")
     checks = [row for row in sheets.get("Checks", []) if text(row[0]) == "all_checks"]
     if len(checks) == 1:
         result.number("Checks all_checks", "all_checks", checks[0][4], 1)

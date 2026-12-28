@@ -101,6 +101,54 @@ def balance_gaps(values):
     return found
 
 
+def failed_checks(values):
+    line = lines(values["Checks"])
+    assert list(line)[-1] == "all_checks" and len(line) > 25
+    return [i for i, cell in line.items() if cell[0].row > 4 and cell[4].value != 1]
+
+
+def broken_rules(values):
+    """The rules the balance checks can't see, worked out again from the figures around them."""
+    rogers, shaw, dcf, merged = (lines(values[s]) for s in ("Rogers", "Shaw", "DCF", "ProForma"))
+    single = {s: {i: line[3].value for i, line in lines(values[s]).items()} for s in ("DCF", "Deal", "Comps", "Returns")}
+    fact = {fact_id(f): float(f["value"]) for f in rows_of("facts_announcement.csv")}
+    assumed = {a["id"]: float(a["value"]) for a in rows_of("assumptions.csv") if a["value"] and a["period"] == "all"}
+    keep, at_2021, at_2027 = 1 - assumed["general.tax_rate"], 5, 11
+    deal, d = single["Deal"], single["DCF"]
+
+    def shaw_at(id, column):
+        return shaw[id][column].value
+
+    steady = (shaw_at("ebitda", at_2027) + shaw_at("depreciation", at_2027)) * keep \
+        + shaw_at("change_working_capital", at_2027)
+    years = range(at_2021 + 1, at_2027 + 1)
+    wacc = d["wacc"]
+    value = sum(dcf["fcf"][c].value / (1 + wacc) ** (c - at_2021 - 0.5) for c in years)
+    value += steady * (1 + d["growth"]) / (wacc - d["growth"]) / (1 + wacc) ** 5.5
+    bought = sum(fact[f"Shaw.class_{c}_shares.FY2020"] - fact[f"Shaw.class_{c}_shares.2021-03-12"] for c in "ab") / 1e6
+    paid = -bought * fact["Deal.offer_price.2021-03-15"] / (1 + fact["Deal.premium_class_b.2021-03-15"])
+    equity = shaw_at("equity", 4) + sum(shaw_at(i, at_2021) for i in ("net_income", "dividends", "buybacks"))
+    preferred = deal["preferred_redemption"]
+    net_debt = {c: shaw_at("debt", c) + shaw_at("leases", c) - shaw_at("cash", c) + preferred for c in (4, at_2021)}
+    price = deal["equity_price"] + deal["options_cost"]
+    pairs = {
+        "terminal_fcf": (d["terminal_fcf"], steady),
+        "ev_growth": (d["ev_growth"], value),
+        "buybacks": (shaw_at("buybacks", at_2021), paid),
+        "shaw_equity": (shaw_at("equity", at_2021), equity),
+        "net_debt_at_announcement": (single["Comps"]["net_debt_at_announcement"], net_debt[4] - paid),
+        "ev_paid": (deal["ev_paid"], price + net_debt[4] - paid),
+        "ev_paid_closing": (deal["ev_paid_closing"], price + net_debt[at_2021]),
+        "net_value": (single["Returns"]["net_value"], value + single["Returns"]["value_synergies"] - price
+                      - net_debt[at_2021] - deal["fees"]),
+    }
+    for id in ("revenue", "ebitda", "capex", "depreciation"):
+        gaps = [merged[id][c].value - (merged["synergies"][c].value if id == "ebitda" else 0)
+                - rogers[id][c].value - shaw_at(id, c) for c in years]
+        pairs[f"merged_{id}"] = (sum(map(abs, gaps)), 0)
+    return [name for name, (shown, expected) in pairs.items() if abs(shown - expected) > TOLERANCE]
+
+
 def formula_differences(formulas, built):
     def content(book):
         result = {}
@@ -176,15 +224,18 @@ def test_every_balance_sheet_balances(values):
 
 
 def test_all_checks_pass(values):
-    line = lines(values["Checks"])
-    assert list(line)[-1] == "all_checks" and len(line) > 15
-    assert [i for i, cell in line.items() if i not in ("Checks", "id") and i[:4] != "Each" and cell[4].value != 1] == []
+    assert failed_checks(values) == []
+
+
+def test_rules_the_balance_checks_cannot_see(values):
+    assert broken_rules(values) == []
 
 
 def test_every_scenario_balances(values):
     sheet, scenarios = values["Scenarios"], rows_of("scenarios.csv")
     header = [c.value for c in sheet[8]]
-    table = {line[0].value: dict(zip(header, (c.value for c in line))) for line in sheet.iter_rows(min_row=10)}
+    table = {line[0].value: dict(zip(header, (c.value for c in line))) for line in sheet.iter_rows(min_row=10)
+             if line[0].value}
     assert {number: line["name"] for number, line in table.items()} == {int(s["number"]): s["name"] for s in scenarios}
     assert all(abs(line["largest_balance_error"]) <= TOLERANCE for line in table.values())
     # The no-synergies scenario is the same deal as the no-synergies lines of the base case.
@@ -238,3 +289,22 @@ def test_a_balance_that_is_off_is_caught():
     broken = load(True)
     lines(broken["ProForma"])["goodwill"][8].value += 1
     assert [gap[:3] for gap in balance_gaps(broken)] == [("ProForma", "", 8)]
+
+
+def test_the_old_terminal_year_is_caught():
+    broken = load(True)
+    dcf = lines(broken["DCF"])
+    dcf["terminal_fcf"][3].value = dcf["fcf"][11].value  # the year as forecast, with depreciation above spending
+    assert broken_rules(broken) == ["terminal_fcf"]
+
+
+def test_missing_buybacks_are_caught():
+    broken = load(True)
+    lines(broken["Shaw"])["buybacks"][5].value = 0
+    assert broken_rules(broken) == ["buybacks", "shaw_equity"]
+
+
+def test_a_merged_line_that_is_off_is_caught():
+    broken = load(True)
+    lines(broken["ProForma"])["revenue"][8].value += 1
+    assert broken_rules(broken) == ["merged_revenue"]

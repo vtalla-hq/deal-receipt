@@ -159,6 +159,13 @@ def shaw_operations(inp, lever, prior, year):
     return y
 
 
+def buybacks(inp):
+    """What Shaw paid for the shares it bought back between August 2020 and March 2021, at the price before the offer."""
+    before = (inp.fact("Shaw.class_a_shares.FY2020") + inp.fact("Shaw.class_b_shares.FY2020")) / 1e6
+    price = inp.fact("Deal.offer_price.2021-03-15") / (1 + inp.fact("Deal.premium_class_b.2021-03-15"))
+    return (before - shaw_shares(inp)) * price
+
+
 def standalone(inp, company, lever):
     def rate(name):
         return inp.assumption(f"{company.lower()}.{name}")
@@ -194,7 +201,11 @@ def standalone(inp, company, lever):
         y["capex"] = -rate("capex_share") * y["revenue"]
         y["lease_principal"] = -rate("lease_principal_share") * prior["leases"]
         y["dividends"] = -dividends
-        before_financing = prior["cash"] + y["cfo"] + y["capex"] + y["lease_principal"] + y["dividends"]
+        if company == "Shaw":
+            y["buybacks"] = -buybacks(inp) if year == "2021E" else 0.0
+        bought_back = y.get("buybacks", 0.0)
+        before_financing = (prior["cash"] + y["cfo"] + y["capex"] + y["lease_principal"] + y["dividends"]
+                            + bought_back)
         y["debt_change"] = max(rate("minimum_cash") - before_financing, -prior["debt"])
         y["cash_change"] = before_financing + y["debt_change"] - prior["cash"]
 
@@ -202,7 +213,7 @@ def standalone(inp, company, lever):
         new_leases = -y["lease_principal"]
         y["fixed_assets"] = prior["fixed_assets"] - y["capex"] + new_leases + y["depreciation"]
         y["debt"] = prior["debt"] + y["debt_change"]
-        y["equity"] = prior["equity"] + y["net_income"] + y["dividends"]
+        y["equity"] = prior["equity"] + y["net_income"] + y["dividends"] + bought_back
         add_totals(y)
     return years
 
@@ -215,7 +226,7 @@ def shaw_shares(inp):
 
 def options_cost(inp):
     gain = inp.fact("Deal.offer_price.2021-03-15") - inp.fact("Shaw.options_exercise_price.FY2020")
-    return inp.fact("Shaw.options_outstanding.FY2020") / 1e6 * gain
+    return inp.fact("Shaw.options_outstanding.FY2020") / 1e6 * max(gain, 0.0)
 
 
 def preferred_redemption(inp):
@@ -223,11 +234,33 @@ def preferred_redemption(inp):
     return shares / 1e6 * inp.assumption("deal.preferred_redemption_price")
 
 
+def net_debt_and_preferred(inp, b):
+    return b["debt"] + b["leases"] + preferred_redemption(inp) - b["cash"]
+
+
+def net_debt_at_announcement(inp, shaw):
+    return net_debt_and_preferred(inp, shaw["2020A"]) + buybacks(inp)
+
+
+def years_from_closing(year):
+    return MERGED.index(year) + 0.5
+
+
+def terminal_cash_flow(inp, last):
+    """2027's free cash flow with capital spending and new leases equal to depreciation and amortization."""
+    keep = 1 - inp.assumption("general.tax_rate")
+    return (last["ebitda"] + last["depreciation"]) * keep + last["change_working_capital"]
+
+
+def growth_after_2027(inp, lever):
+    return inp.assumption("dcf.terminal_growth") + lever["growth_add"]
+
+
 def dcf(inp, lever, shaw, wacc_add=0.0, growth_add=0.0):
     t = inp.assumption("general.tax_rate")
     one = {}
-    for bank, name in (("CIBC", "cibc"), ("TD", "td")):
-        b = {line: inp.fact(f"{bank}.{line}.2021-03-12") for line in (
+    for bank, name, date in (("CIBC", "cibc", "2021-03-12"), ("TD", "td", "2021-03-13")):
+        b = {line: inp.fact(f"{bank}.{line}.{date}") for line in (
             "risk_free_rate", "levered_beta", "equity_risk_premium", "size_premium", "debt_weight",
             "cost_of_debt_pretax", "tax_rate", "terminal_multiple_low", "terminal_multiple_high")}
         equity = b["risk_free_rate"] + b["levered_beta"] * b["equity_risk_premium"] + b["size_premium"]
@@ -236,30 +269,30 @@ def dcf(inp, lever, shaw, wacc_add=0.0, growth_add=0.0):
                                + b["debt_weight"] * b["cost_of_debt_pretax"] * (1 - b["tax_rate"]))
         one[f"multiple_{name}"] = (b["terminal_multiple_low"] + b["terminal_multiple_high"]) / 2
     rate = one["wacc"] = (one["wacc_cibc"] + one["wacc_td"]) / 2 + lever["cost_of_capital_add"] + wacc_add
-    growth = one["growth"] = inp.assumption("dcf.terminal_growth") + growth_add
+    growth = one["growth"] = growth_after_2027(inp, lever) + growth_add
 
     out = {"value": one}
-    for n, year in enumerate(FORECAST):
+    for year in FORECAST:
         y = shaw[year]
-        fcf = (y["ebitda"] - t * (y["ebitda"] + y["depreciation"]) + y["capex"] + y["lease_principal"]
-               + y["change_working_capital"])
-        factor = (1 + rate) ** -(n + 0.5)
-        out[year] = {"fcf": fcf, "discount_factor": factor, "pv_fcf": fcf * factor}
-    pv = sum(out[year]["pv_fcf"] for year in FORECAST)
-    last = out[FORECAST[-1]]["fcf"]
+        out[year] = {"fcf": y["ebitda"] - t * (y["ebitda"] + y["depreciation"]) + y["capex"] + y["lease_principal"]
+                     + y["change_working_capital"]}
+    for year in MERGED:
+        factor = (1 + rate) ** -years_from_closing(year)
+        out[year] |= {"discount_factor": factor, "pv_fcf": out[year]["fcf"] * factor}
+    pv = sum(out[year]["pv_fcf"] for year in MERGED)
+    last = one["terminal_fcf"] = terminal_cash_flow(inp, shaw["2027E"])
 
-    one["pv_terminal_growth"] = last * (1 + growth) / (rate - growth) * (1 + rate) ** 0.5 / (1 + rate) ** 7
+    one["pv_terminal_growth"] = last * (1 + growth) / (rate - growth) * (1 + rate) ** 0.5 / (1 + rate) ** 6
     one["ev_growth"] = pv + one["pv_terminal_growth"]
     multiple = (one.pop("multiple_cibc") + one.pop("multiple_td")) / 2
-    terminal = multiple * shaw[FORECAST[-1]]["ebitda"]
-    one["pv_terminal_multiple"] = terminal / (1 + rate) ** 7
+    terminal = multiple * shaw["2027E"]["ebitda"]
+    one["pv_terminal_multiple"] = terminal / (1 + rate) ** 6
     one["ev_multiple"] = pv + one["pv_terminal_multiple"]
     # The growth that makes the growth method, with its mid-year adjustment, give the same terminal value.
     unadjusted = terminal / (1 + rate) ** 0.5
     one["implied_growth"] = (unadjusted * rate - last) / (unadjusted + last)
 
-    b = shaw["2020A"]
-    one["net_debt_and_preferred"] = b["debt"] + b["leases"] + preferred_redemption(inp) - b["cash"]
+    one["net_debt_and_preferred"] = net_debt_and_preferred(inp, shaw["2021E"])
     one["equity_value"] = one["ev_growth"] - one["net_debt_and_preferred"]
     one["diluted_shares"] = shaw_shares(inp) + options_cost(inp) / inp.fact("Deal.offer_price.2021-03-15")
     one["value_per_share"] = one["equity_value"] / one["diluted_shares"]
@@ -295,9 +328,11 @@ def deal_terms(inp, shaw):
     d["net_assets_acquired"] = (shaw["2021E"]["equity"] - d["preferred_redemption"] - shaw["2021E"]["goodwill"]
                                 + d["uplift"] - d["uplift_deferred_tax"])
     d["goodwill"] = d["purchase_price"] - d["net_assets_acquired"]
-    b = shaw["2020A"]
-    d["ev_paid"] = (d["equity_price"] + d["options_cost"] + d["preferred_redemption"] + b["debt"] + b["leases"]
-                    - b["cash"])
+    book = inp.fact("Shaw.long_term_debt_current.FY2020") + inp.fact("Shaw.long_term_debt.FY2020")
+    d["goodwill_debt_at_fair_value"] = (
+        d["goodwill"] + (inp.fact("Shaw.long_term_debt_fair_value.FY2020") - book) * (1 - t))
+    d["ev_paid"] = d["equity_price"] + d["options_cost"] + net_debt_at_announcement(inp, shaw)
+    d["ev_paid_closing"] = d["equity_price"] + d["options_cost"] + net_debt_and_preferred(inp, shaw["2021E"])
     return {"value": d}
 
 
@@ -306,11 +341,11 @@ def comps(inp, shaw, value, deal):
         ("dery", "2020-10-21"), ("mts", "2016-05-02"), ("bell_aliant", "2014-07-23"),
         ("mountain_cable", "2013-01-14"), ("bce_2007", "2007-06-30"))]
     ebitda = shaw["2020A"]["ebitda"]
-    c = {"multiple_low": min(multiples), "multiple_median": statistics.median(multiples),
+    c = {"net_debt_at_announcement": net_debt_at_announcement(inp, shaw), "multiple_low": min(multiples), "multiple_median": statistics.median(multiples),
          "multiple_average": statistics.mean(multiples), "multiple_high": max(multiples),
          "ebitda_base": ebitda, "deal_multiple": deal["ev_paid"] / ebitda}
     for point in ("low", "median", "high"):
-        equity = c[f"multiple_{point}"] * ebitda - value["net_debt_and_preferred"]
+        equity = c[f"multiple_{point}"] * ebitda - c["net_debt_at_announcement"]
         c[f"value_per_share_{point}"] = equity / value["diluted_shares"]
     return {"value": c}
 
@@ -345,7 +380,11 @@ def proforma(inp, lever, rogers, shaw, deal, run_rate, deal_rate):
     out = {name: {f"closing_{line}": column[line]
                   for line in [*BALANCE, "total_assets", "total_liabilities_equity", "balance_check"]}
            for name, column in columns.items()}
-    out["value"] = {"leverage_closing": leverage(inp, closing, r["ebitda"] + s["ebitda"])}
+    r20, s20 = rogers["2020A"], shaw["2020A"]
+    both = {line: r20[line] + s20[line] for line in ("debt", "leases", "cash", "ebitda")}
+    both["debt"] += buybacks(inp) + deal["new_debt"]
+    out["value"] = {"leverage_closing": leverage(inp, closing, r["ebitda"] + s["ebitda"]),
+                    "leverage_2020": leverage(inp, both, both["ebitda"])}
 
     shares = r["shares"] + deal["new_shares"]
     minimum_cash = inp.assumption("rogers.minimum_cash") + inp.assumption("shaw.minimum_cash")
@@ -396,6 +435,7 @@ def proforma(inp, lever, rogers, shaw, deal, run_rate, deal_rate):
         y["equity"] = prior["equity"] + y["net_income"] + y["dividends"]
         add_totals(y)
         y["leverage"] = leverage(inp, y, y["ebitda"])
+        y["payout"] = -y["dividends"] / y["net_income"]
         prior = y
     return out
 
@@ -426,10 +466,14 @@ def returns(inp, lever, shaw, value, deal, merged, run_rate):
     for year in MERGED:
         phase, integration_share = synergy_shares(inp, lever, year)
         per_dollar += (phase - integration_share) * keep * value[year]["discount_factor"]
-    paid = deal["ev_paid"] + deal["fees"]
+    paid = deal["ev_paid_closing"] + deal["fees"]
     one = {"value_synergies": run_rate * per_dollar, "shaw_value": value["value"]["ev_growth"]}
-    one["net_value"] = one["shaw_value"] + one["value_synergies"] - paid
-    one["synergies_needed"] = (paid - one["shaw_value"]) / per_dollar
+    for suffix, worth in (("", one["shaw_value"]), ("_multiple", value["value"]["ev_multiple"])):
+        one[f"net_value{suffix}"] = worth + one["value_synergies"] - paid
+        one[f"synergies_needed{suffix}"] = (paid - worth) / per_dollar
+    promised = inp.fact("Deal.promise_rural_fund.2021-03-15") + inp.fact("Deal.promise_extra_investment.2021-03-15")
+    years = int(inp.assumption("deal.extra_investment_years"))
+    one["extra_investment_cost"] = sum(promised / years * value[year]["discount_factor"] for year in MERGED[:years])
     out = {"value": one}
     invested = paid
     for year in MERGED:
@@ -443,7 +487,7 @@ def returns(inp, lever, shaw, value, deal, merged, run_rate):
 # --- Everything -------------------------------------------------------------------------------------------------
 
 def model(inp, scenario=1, *, wacc_add=0.0, growth_add=0.0, synergy_add=0.0, debt_rate_add=0.0, **levers):
-    """All sheets for one scenario. The four adders are the ones on Sensitivity: growth is Shaw's terminal growth
+    """All sheets for one scenario. The four adders are the ones on Sensitivity: growth is growth after 2027 only,
     and synergies are CAD millions a year. Any scenario lever can be replaced by name."""
     lever = inp.scenarios[scenario] | levers
     run_rate = inp.assumption("synergy.run_rate") * lever["synergy_multiple"] + synergy_add
@@ -473,23 +517,49 @@ def scenario_table(inp):
             "leverage_2024E": m["ProForma"]["2024E"]["leverage"],
             "net_value": m["Returns"]["value"]["net_value"],
             "return_2024E": m["Returns"]["2024E"]["return_on_deal"],
+            "cost_of_capital": m["DCF"]["value"]["wacc"],
             "largest_balance_error": largest_balance_error(m),
         }
     return table
 
 
-# The three grids on Sensitivity, each as a function of its two adders.
-def grid_value_per_share(inp, wacc_add, growth_add, scenario=1):
-    return model(inp, scenario, wacc_add=wacc_add, growth_add=growth_add)["DCF"]["value"]["value_per_share"]
+# The three grids on Sensitivity: the two adders each moves, and the figure it shows.
+GRIDS = {
+    frozenset({"wacc_add", "growth_add"}): lambda m: ("value_per_share", m["DCF"]["value"]["value_per_share"]),
+    frozenset({"synergy_add", "wacc_add"}): lambda m: ("net_value", m["Returns"]["value"]["net_value"]),
+    frozenset({"synergy_add", "debt_rate_add"}): lambda m: ("accretion", m["Accretion"]["2024E"]["accretion"]),
+}
 
 
-def grid_net_value(inp, synergy_add, wacc_add, scenario=1):
-    return model(inp, scenario, synergy_add=synergy_add, wacc_add=wacc_add)["Returns"]["value"]["net_value"]
+def grid(inp, **adders):
+    return GRIDS[frozenset(adders)](model(inp, **adders))
 
 
-def grid_accretion_2024(inp, synergy_add, debt_rate_add, scenario=1):
-    m = model(inp, scenario, synergy_add=synergy_add, debt_rate_add=debt_rate_add)
-    return m["Accretion"]["2024E"]["accretion"]
+def base_levels(inp):
+    """What each adder is added to in the base case, so a grid's printed level can be turned back into an adder."""
+    one = model(inp)["DCF"]["value"]
+    return {"wacc_add": one["wacc"], "growth_add": one["growth"], "synergy_add": inp.assumption("synergy.run_rate"),
+            "debt_rate_add": inp.assumption("deal.debt_rate")}
+
+
+def cost_of_capital_table(inp):
+    base = base_levels(inp)["wacc_add"]
+    low, high = (inp.fact(f"CIBC.wacc_{end}.2021-03-12") for end in ("low", "high"))
+    names = ("net_value", "net_value_multiple", "synergies_needed", "synergies_needed_multiple")
+    table = {}
+    for rate in (low, base, high):
+        one = model(inp, wacc_add=rate - base)["Returns"]["value"]
+        table[rate] = {name: one[name] for name in names}
+    return table
+
+
+def debt_rate_table(inp):
+    base = base_levels(inp)["debt_rate_add"]
+    table = {}
+    for rate in (base, inp.fact("Rogers.average_borrowing_rate.FY2020")):
+        year = model(inp, debt_rate_add=rate - base)["Accretion"]["2024E"]
+        table[rate] = {name: year[name] for name in ("accretion", "accretion_no_synergies")}
+    return table
 
 
 def problems(inp):
@@ -510,16 +580,22 @@ def problems(inp):
         for sheet, years in (("Rogers", ["2020A", *FORECAST]), ("Shaw", ["2020A", *FORECAST]), ("ProForma", MERGED)):
             for before, year in pairwise(years):
                 y = m[sheet][year]
-                moved = sum(y[line] for line in ("cfo", "capex", "lease_principal", "dividends", "debt_change"))
+                moved = sum(y.get(line, 0.0) for line in (
+                    "cfo", "capex", "lease_principal", "dividends", "buybacks", "debt_change"))
                 same(f"scenario {number} {sheet} {year} cash", y["cash"], m[sheet][before]["cash"] + moved)
         d = m["Deal"]["value"]
         same(f"scenario {number} sources and uses", d["total_sources"], d["total_uses"])
+        one = m["DCF"]["value"]
+        if one["wacc"] - one["growth"] < inp.assumption("check.rate_growth_gap"):
+            found.append(f"scenario {number} cost of capital {one['wacc']:.4f} is too close to growth {one['growth']:.4f}")
         without = model(inp, number, synergy_multiple=0.0)
         for year in MERGED:
             same(f"scenario {number} {year} no-synergy path", m["Accretion"][year]["eps_no_synergies"],
                  without["Accretion"][year]["eps_merged"])
 
     base = model(inp)
+    same("ev_paid as announced", base["Deal"]["value"]["ev_paid"],
+         inp.fact("Deal.transaction_value_approx.2021-03-15"), inp.assumption("check.transaction_value_tolerance"))
     for company in ("Rogers", "Shaw"):
         for year, period in HISTORY.items():
             y = base[company][year]
@@ -541,6 +617,9 @@ def main():
             print(sheet, column, " ".join(f"{row}={value:.6g}" for row, value in rows.items()))
     for number, row in scenario_table(inp).items():
         print("Scenario", number, " ".join(f"{name}={value:.6g}" for name, value in row.items()))
+    for table in (cost_of_capital_table(inp), debt_rate_table(inp)):
+        for rate, row in table.items():
+            print(f"At {rate:.4%}", " ".join(f"{name}={value:.6g}" for name, value in row.items()))
     found = problems(inp)
     print("\n".join(found) or "no broken rules in any scenario")
     return 1 if found else 0

@@ -20,10 +20,13 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - E2 blind review, round 1 (new Opus agent, sources and finished file only): its rebuild matched to 2e-11 and all 469 facts were right. It found 14 method, control and wording problems. The ones accepted are in `docs/CONTRACT.md` (commit 8730eaa): value at closing, spending equal to depreciation in the last year, buybacks after August 2020, the growth lever carried past 2027, new checks, and the company's claims next to ours on the cover.
 - Peer reports (TELUS and BCE, 2023 to 2025) downloaded, not opened.
 
+- Second source check (Neon, all 469 facts against the pages): no wrong figure; 17 wrong labels and 7 loose reasons, fixed in commit 1607125.
+- Round 1 fixes in the workbook (agent A) and checker (agent B, without seeing the workbook's code), commit 440ca4d. `uv run python checker/compare.py`: 1,234 cells, 0 misses. `uv run pytest`: 65 passed. 28 of 28 workbook checks pass in real Excel.
+- Base case now: net value 9,714 (growth) or 10,207 (multiple); -2,891 without synergies; Shaw 35.13 or 36.12 a share against 40.50; 2022E/23E/24E accretion -12.6% / +10.6% / +30.6%.
+
 ## In progress
-- Agent A updates the workbook to the amended contract. Agent B updates the checker after that, from the contract alone.
-- Neon agent checks the facts against the pages (second check).
-- `scripts/download.py` in the background for the later Rogers reports. No later report is opened before the tag.
+- Fresh re-check of the workbook by a new Opus agent (round 2), from the finished file and sources only.
+- `scripts/download.py` in the background for the last two Rogers documents. No later report is opened before the tag.
 
 ## Next
-- Compare, fresh re-check by a new agent, tag `announcement-day`. Then later results, final workbook, deck, memo, Power BI files, site, P1.
+- Fix round 2 findings, tag `announcement-day`. Then later results, final workbook, deck, memo, Power BI files, site, P1.

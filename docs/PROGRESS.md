@@ -41,8 +41,12 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - Two less flattering views added after the results were known, and marked so: the return after all depreciation on what was bought (2.5%, against 5.3% as planned) and adjusted earnings per share with the 917 million Rogers leaves out (3.82, against 5.09).
 - Power BI: tables, measures and build steps in `powerbi/`. 23 measure values tested in Excel's Data Model, 0 wrong. No `.pbix`, because Desktop isn't installed.
 
+- Final workbook built and compared: 1,568 cells, 0 misses. `.xlsm` with the macro runs in real Excel.
+- Site, second version: `site/`, 74 figures tied to workbook cells, browser checks pass at 360, 390, 768 and 1440.
+- README, results log, questions and answers, and walkthrough, with a test that ties their figures to the workbook.
+
 ## In progress
-- Workbook author: last rows and notes in the final workbook. Site agent: second version of `site/`.
+- Blind review of the final sheets by a new agent. Deck and memo by another agent (`deck/`, `scripts/build_deck.py`, `scripts/build_memo.py`).
 
 ## Next
-- Compare again, commit the final workbook, blind review of the final sheets by a new agent, deck and memo, review of the site by someone new, README and the other docs, P1.
+- Fix the review's findings (workbook author for the workbook, head for the checker), check again, review of site, deck and memo by someone new, remove the "provisional" line from the site, P1.

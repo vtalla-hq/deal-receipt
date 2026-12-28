@@ -334,8 +334,8 @@ def test_receipt_checks_pass_and_the_answer_leads(values):
     assert answer == (
         "Rogers says it reached the $1 billion a year of savings it promised, but no filing lets us check. Compared with two "
         "rivals, its 2024 accounts show between $0.1 and $1.2 billion, depending on the rival and the test. The deal earned about "
-        "5.2% on its price in 2024, near the low end of the 5% to 6% that investors' money cost. After all the depreciation on "
-        "what it bought, it earned about 2.4%, well below that range.")
+        "5.2% on its price in 2024, near the low end of the 5% to 6% that Shaw's bank CIBC put on investors' money in 2021. "
+        "After all the depreciation on what it bought, it earned about 2.4%, well below that range.")
     assert spread.startswith("The averages are $0.7 billion on costs and $0.5 billion on margin. Against BCE alone")
     order = list(receipt)
     first = order.index("deal_return")
@@ -365,7 +365,7 @@ class Live:
         sheet, id, column = match[1], *(match[2].rsplit("@", 1) if "@" in match[2] else (match[2], "D"))
         return f"{sheet}!${column}${self.rows[sheet][id]}"
 
-    def after(self, changes, *wanted):
+    def after(self, changes, *wanted, read="Value"):
         """The wanted cells, as (sheet, id, column), while the changed cells hold other values."""
         before = [(self.cell(*where), self.cell(*where).Formula) for where, _ in changes]
         try:
@@ -374,7 +374,7 @@ class Live:
                     value = re.sub(r"\{(\w+):([^}]+)\}", self.address, value)
                 self.cell(*where).Value = value
             self.book.Application.Calculate()
-            return [self.cell(*where).Value for where in wanted]
+            return [getattr(self.cell(*where), read) for where in wanted]
         finally:
             for cell, formula in before:
                 cell.Formula = formula
@@ -399,6 +399,11 @@ def live():
     faulthandler.enable()
 
 
+def shown(live, changes, sheet, id, column):
+    """What a person sees in one cell while other cells hold other values."""
+    return live.after(changes, (sheet, id, column), read="Text")[0]
+
+
 def result(line, year, doc=None, entity="Rogers"):
     return "Results", f"{entity}.{line}.FY{year}.{doc or f'RCI_AR{max(year, 2023) - 2000}'}", "D"
 
@@ -408,6 +413,7 @@ LEVERAGE = "Results", "Rogers.pro_forma_leverage_ratio.2023-06-30.RCI_Q223", "D"
 CLOSED = "Results", "Deal.closing_date.2023-04-03.RCI_AR23", "D"
 EPS, ADJUSTED = "eps_basic", "adjusted_eps_basic"
 UPLIFT = result("shaw_fair_value_depreciation", 2024)
+COSTS, EBITDA = result("operating_costs", 2024), result("adjusted_ebitda", 2024)
 
 
 @pytest.mark.parametrize(("row", "changes", "verdict"), [
@@ -437,16 +443,24 @@ def test_promise_verdicts_flip(live, row, changes, verdict):
 
 
 def test_the_extra_depreciation_moves_only_the_added_rows(live):
-    """With none of it, both added rows fall back to the figures above them, and no planned verdict changes."""
+    """With none of it, both added rows fall back to the figures above them, and only the word "only" leaves the verdicts."""
     pairs = [("eps_adjusted_with_depreciation", "eps_adjusted", "F"), ("deal_return_full_depreciation", "deal_return", "F")]
     wanted = [("Receipt", row, column) for *rows, column in pairs for row in rows]
     verdicts = [("Receipt", row, "H") for row in VERDICTS if row != "eps_adjusted_with_depreciation"]
     shown = live.after([(UPLIFT, 0)], *wanted, *verdicts)
     assert abs(shown[0] - shown[1]) < CLOSE and abs(shown[2] - shown[3]) < CLOSE
-    assert shown[4:] == [word for row, word in VERDICTS.items() if row != "eps_adjusted_with_depreciation"]
+    assert shown[4:] == ["met, on Rogers' own measure" if row == "eps_adjusted" else word
+                         for row, word in VERDICTS.items() if row != "eps_adjusted_with_depreciation"]
 
 
 def test_the_notes_follow_the_figures(live):
+    interest, payout = live.after([], ("Receipt", "eps_adjusted_with_depreciation", "I"), ("Receipt", "payout", "I"))
+    assert interest.endswith(
+        "Money borrowed early for Shaw cost about $0.31 a share in 2022, after tax and after the interest it earned")
+    assert payout.endswith("so met needs both below 30%. The printed ratios count dividends paid in shares. "
+                           "Cash dividends alone were 24% of free cash flow")
+    earned_more = [(("Results", "Rogers.restricted_cash_interest.FY2022.RCI_AR22", "D"), 500)]
+    assert "Money borrowed" not in live.after(earned_more, ("Receipt", "eps_adjusted_with_depreciation", "I"))[0]
     where = ("Receipt", "synergies", "I"), ("Receipt", "cost_test", "I")
     exact, nothing = live.after([], *where)
     assert "more than $1 billion; Rogers reported exactly that" in exact and nothing.endswith("gives 82, almost nothing")
@@ -454,7 +468,78 @@ def test_the_notes_follow_the_figures(live):
     assert "exactly" not in more and "almost nothing" not in some
 
 
-COSTS, EBITDA = result("operating_costs", 2024), result("adjusted_ebitda", 2024)
+RETURN_AT = ("Receipt", "deal_return", "F"), ("Receipt", "return_against_capital", "F")
+
+
+def ebitda_for(live, wanted):
+    """The 2024 adjusted EBITDA that gives this average return: it moves in a straight line."""
+    base, low = live.cell(*EBITDA).Value, 9000
+    at_low = live.after([(EBITDA, low)], RETURN_AT[0])[0]
+    slope = (live.cell(*RETURN_AT[0]).Value - at_low) / (base - low)
+    return low + (wanted - at_low) / slope
+
+
+@pytest.mark.parametrize(("wanted", "text", "word", "cell"), [
+    (0.0494, "4.9%", "below", "4.9%"), (0.04962, "4.96%", "below", "4.962%"), (0.04999, "4.99%", "below", "4.999%"),
+    (0.0504, "5.0%", "inside the range", "5.0%"), (0.0597, "6.0%", "inside the range", "6.0%"),
+    (0.06018, "6.02%", "above", "6.018%"), (0.0606, "6.1%", "above", "6.1%"),
+])
+def test_a_return_near_an_edge_is_not_rounded_over_it(live, wanted, text, word, cell):
+    changes = [(EBITDA, ebitda_for(live, wanted))]
+    answer, verdict, note = live.after(changes, ("Receipt", "answer", "B"), RETURN_AT[1], ("Receipt", "return_against_capital", "I"))
+    assert verdict == word and shown(live, changes, *RETURN_AT[0]) == cell
+    assert f"earned about {text} on its price" in answer and f"{text} becomes" in note
+    assert ("just below" in answer, "just above" in answer) == (word == "below", word == "above")
+
+
+def costs_for(wanted):
+    """2024 operating costs that give BCE's cost test this value."""
+    return lambda live: -(live.cell("Receipt", "expected_costs", "D").Value - wanted)
+
+
+@pytest.mark.parametrize(("bce", "note", "sentence", "low_end", "cell"), [
+    (-318, "gives -318", "shows -$318 million", "between nothing and", "(318)"),
+    (0.3, "gives 0.30, almost nothing", "shows $0.30 million", "between $0.01 and", "0.30"),
+    (40, "gives 40, almost nothing", "shows $40 million", "between $0.04 and", "40"),
+    (400, "gives 400", "shows $400 million", "between $0.4 and", "400"),
+    (999.7, "gives 999.70", "shows $999.70 million", "between $0.5 and", "999.70"),
+])
+def test_amounts_are_written_properly(live, bce, note, sentence, low_end, cell):
+    changes = [(COSTS, costs_for(bce)(live))]
+    beside, answer = live.after(changes, ("Receipt", "cost_test", "I"), ("Receipt", "answer", "B"))
+    assert beside.endswith(note) and sentence in answer and low_end in answer
+    assert "$-" not in answer
+    assert shown(live, changes, "Receipt", "cost_test", "D").strip() == cell
+
+
+def test_an_average_just_below_the_promise_does_not_read_as_the_promise(live):
+    average = live.cell("Receipt", "expected_costs", "F").Value
+    answer = live.after([(COSTS, -(average - 972))], ("Receipt", "answer", "B"))[0]
+    assert "The averages are $0.97 billion on costs" in answer
+    answer = live.after([(COSTS, -(average + 30))], ("Receipt", "answer", "B"))[0]
+    assert "The averages are -$0.03 billion on costs" in answer
+
+
+@pytest.mark.parametrize("claim", [960, 999])
+def test_a_claim_just_below_the_promise_does_not_read_as_the_promise(live, claim):
+    answer, word = live.after([(SAID, claim)], ("Receipt", "answer", "B"), ("Receipt", "synergies", "H"))
+    assert f"Rogers reported ${claim / 1000} billion a year of savings, less than it promised." in answer and word == NOT_MET
+
+
+def test_only_goes_when_the_row_below_passes_too(live):
+    where = ("Receipt", "eps_adjusted", "H"), ("Receipt", "eps_adjusted_with_depreciation", "H")
+    assert live.after([(UPLIFT, -100)], *where) == ["met, on Rogers' own measure", WOULD]
+    assert live.after([], *where) == [MET_OWN, WOULD_NOT]
+    assert live.after([(result(ADJUSTED, 2024), 4.60)], *where) == [NOT_MET, WOULD_NOT]
+
+
+def test_earnings_that_look_equal_get_more_decimals(live):
+    changes = [(result(EPS, 2024), 4.67)]  # our forecast without Shaw is 4.6673
+    assert live.after(changes, ("Receipt", "eps_reported", "H")) == [MET]
+    assert [shown(live, changes, "Receipt", "eps_reported", c) for c in "FG"] == ["$4.6700", "$4.6673"]
+    assert [shown(live, [], "Receipt", "eps_reported", c) for c in "FG"] == ["$3.25", "$4.67"]
+
+
 
 
 @pytest.mark.parametrize(("changes", "verdict", "words"), [
@@ -519,6 +604,11 @@ def test_the_warning_beside_the_verdict_follows_the_outage_view(live):
     ((("Receipt", "deal_return_consent_fees", "E"), 0.06), "check_consent_fees"),
     ((("Receipt", "full_return_against_capital", "F"), "inside the range"), "check_formulas_receipt"),
     ((("Results", "Rogers.shaw_costs.FY2021.RCI_AR22", "D"), 0), "check_results"),
+    ((("Results", "control_total", "D"), "=SUM(Results!D6:D170)"), "check_results"),
+    ((("Results", "Rogers.revenue.FY2024.RCI_AR24", "D"), "=20604"), "check_results"),
+    ((("Inputs", "general.tax_rate", "D"), 0.163), "check_frozen"),
+    ((("Inputs", "Deal.promise_synergies.2021-03-15", "D"), 500), "check_frozen"),
+    ((("Inputs", "CIBC.wacc_low.2021-03-12", "D"), 0.07), "check_frozen"),
     ((("Peers", "cost_growth", "D"), 0.05), "check_peers"),
     ((("Peers", "adjusted_ebitda_growth_2024", "E"), 0), "check_peers"),
     ((("Forecast", "ebitda", "E"), 9000), "check_forecast"),

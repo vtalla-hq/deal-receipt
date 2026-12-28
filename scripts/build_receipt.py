@@ -26,8 +26,10 @@ from build_model import (
     read,
     words,
 )
-from openpyxl.formatting.rule import FormulaRule
+from openpyxl.formatting.rule import FormulaRule, Rule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.styles.differential import DifferentialStyle
+from openpyxl.styles.numbers import NumberFormat
 
 OUTPUT = ROOT / "model" / "final" / "deal_receipt.xlsx"
 NEW_SHEETS = ["Receipt", "Forecast", "Peers", "Results"]
@@ -290,7 +292,10 @@ OUTAGE = rogers("outage_credits", 2022)
 GREW_2025 = "(AVERAGE({}/{},{}/{})-1)".format(*(f"[later:{p}.{EBITDA}.FY{y}.{d}]" for p, y, d in (
     ("BCE", 2025, "BCE_AR25"), ("BCE", 2024, "BCE_AR24"), ("TELUS", 2025, "T_AR25"), ("TELUS", 2024, "T_AR25"))))
 MET, NOT_MET, CLAIMED = "met", "not met", "company says met, filings can't confirm"
+# True where rounding to a whole number would move a result onto 0 or onto the promise
+EDGE = "OR(AND({0}<>0,ROUND({0},0)=0),AND({0}<[synergies@=D],ROUND({0},0)>=[synergies@=D]))"
 MET_OWN = "met, on Rogers' own measure only"
+MET_BOTH = MET_OWN.removesuffix(" only")
 WOULD, WOULD_NOT = "would be met (added later)", "would not be met (added later)"
 VISIBLE, PARTLY, HIDDEN = "visible in the accounts", "partly visible", "not visible"
 
@@ -315,7 +320,10 @@ def promise_rows():
                 (f"=[{id}@=F]/{before}-1", RISE), (f"={after}", DOLLARS), (f"={alone}", DOLLARS), beats(id, yes))
 
     def beats(id, yes, no=NOT_MET):
-        return either(f"AND([{id}@=E]>0,[{id}@=F]>[{id}@=G])", yes, no)
+        test = f"AND([{id}@=E]>0,[{id}@=F]>[{id}@=G])"
+        if yes == MET_OWN:  # "only" while the row below, with the depreciation put back, fails
+            return f'=IF({test},IF([eps_adjusted_with_depreciation@=H]="{WOULD}","{MET_BOTH}","{MET_OWN}"),"{no}")', None
+        return either(test, yes, no)
 
     def rogers_cite(name):
         return "=" + cite(f"Rogers.{name}.FY2024.RCI_AR24")
@@ -324,7 +332,7 @@ def promise_rows():
         ("synergies", "Savings of more than $1 billion a year, within two years of closing", "CAD millions per year",
          (f"={promised['synergies']}", '"more than "#,##0'), (f"={SYNERGIES}", '"Rogers reported "#,##0'),
          None, None, either("[synergies@=E]>=[synergies@=D]", CLAIMED),
-         "=" + cite(SYNERGIES[7:-1]) + '&IF([synergies@=E]=[synergies@=D],". The promise was more than $"&TEXT([synergies@=D]/1000,"0")&" billion; '
+         "=" + cite(SYNERGIES[7:-1]) + '&IF([synergies@=E]=[synergies@=D],". The promise was more than $"&[synergies@=D]/1000&" billion; '
                                      'Rogers reported exactly that","")'),
         (*rise("eps_reported", "Much higher earnings per share from the first year, as reported", "actual_eps",
                "[Accretion!eps_alone@2024E]"),
@@ -337,8 +345,8 @@ def promise_rows():
          (f"={rogers('adjusted_eps_basic', 2024)}+{UPLIFT}*(1-{RATE})/{rogers('weighted_shares_basic', 2024)}", DOLLARS),
          ("=[Accretion!eps_alone@2024E]", DOLLARS), beats("eps_adjusted_with_depreciation", WOULD, WOULD_NOT),
          rogers_cite("shaw_fair_value_depreciation") + f'&": $"&TEXT(-{UPLIFT},"#,##0")&" million of depreciation and amortization, '
-                                                       f'after tax at "&TEXT({RATE},"0.0%")&". And 2022 is a low start: it carried about $"'
-         f'&TEXT({EARLY_INTEREST},"0.00")&" a share of interest on money borrowed early for Shaw"'),
+                                                       f'after tax at "&TEXT({RATE},"0.0%")&IF({EARLY_INTEREST}>0,". Money borrowed early for Shaw cost about $"'
+         f'&TEXT({EARLY_INTEREST},"0.00")&" a share in 2022, after tax and after the interest it earned","")'),
         (*rise("cash_flow_per_share", "Much higher operating cash flow per share from the first year",
                "actual_cash_flow_per_share", "[Accretion!cash_flow_alone@2024E]"), rogers_cite("operating_cash_flow")),
         ("leverage", "Debt just over 5 times yearly adjusted EBITDA (profit before interest, tax, depreciation and one-off costs) at closing", "multiple, June 2023",
@@ -348,11 +356,11 @@ def promise_rows():
          f'&TEXT([later:Rogers.debt_leverage_ratio.{Q2}],"0.0")&"x"'),
         ("payout", "Dividends below 30% within 24 months: of free cash flow, and of net income", "ratio, 2024",
          (f"={promised['payout_ratio']}", '"below "0%'),
-         (f'=TEXT({PAYOUTS[0]},"0.0%")&" and "&TEXT({PAYOUTS[1]},"0.0%")', None), None, None,
+         (f'=TEXT({PAYOUTS[0]},"0.0##%")&" and "&TEXT({PAYOUTS[1]},"0.0##%")', None), None, None,
          either(f"MAX({PAYOUTS[0]},{PAYOUTS[1]})<[payout@=D]"),
-         rogers_cite("payout_free_cash_flow") + '&". The release doesn\'t say which measure it means. The printed "'
-         f'&"ratios count dividends paid in shares. The "&TEXT(-{DIVIDENDS},"#,##0")&" paid in cash was "&TEXT(-{DIVIDENDS}'
-         f'/{rogers("free_cash_flow", 2024)},"0%")&" and "&TEXT(-{DIVIDENDS}/{rogers("net_income", 2024)},"0%")'),
+         rogers_cite("payout_free_cash_flow") + '&". The release doesn\'t say which it means, so met needs both below "&TEXT([payout@=D],"0%")'
+         f'&". The printed ratios count dividends paid in shares. Cash dividends alone were "&TEXT(-{DIVIDENDS}'
+         f'/{rogers("free_cash_flow", 2024)},"0%")&" of free cash flow"'),
         ("rating", "An investment-grade credit rating kept", "agencies, end of 2024",
          ("investment grade", None), (f"={agencies}", '"investment grade at "0'), None, None,
          either(f"AND([rating@=E]>0,[rating@=E]>={rogers('investment_grade_agencies', 2023)})"),
@@ -380,6 +388,25 @@ def against(row, column="F"):
     """Where a return stands against the cost of capital, in words."""
     low, high = "[cost_of_capital_low@=D]", "[cost_of_capital_high@=D]"
     return f'IF([{row}@={column}]<{low},"below",IF([{row}@={column}]>{high},"above","inside the range"))'
+
+
+def percent(row, column="F"):
+    """A return to one decimal, or two where one would put it at an end of the cost of capital when it's outside."""
+    r, low, high = f"[{row}@={column}]", "[cost_of_capital_low@=D]", "[cost_of_capital_high@=D]"
+    shown = f"ROUND({r}*1000,0)/1000"
+    return (f'IF(AND({r}<{low},{shown}>={low}),TEXT(INT({r}*100*100)/100/100,"0.00%"),'
+            f'IF(AND({r}>{high},{shown}<={high}),TEXT(-INT(-{r}*100*100)/100/100,"0.00%"),TEXT({r},"0.0%")))')
+
+
+def millions(value, sign=""):
+    """A whole number, or with cents where that would put it at 0 or at the promise when it isn't there."""
+    return (f'TEXT({value},IF({EDGE.format(value)},"{sign}#,##0.00;-{sign}#,##0.00","{sign}#,##0;-{sign}#,##0"))')
+
+
+def more_decimals(ws, cells, test, fmt):
+    """Show more decimals where the rounded figure would contradict the verdict beside it."""
+    ws.conditional_formatting.add(cells, Rule(type="expression", formula=[test], dxf=DifferentialStyle(
+        numFmt=NumberFormat(numFmtId=200 + len(ws.conditional_formatting), formatCode=fmt))))
 
 
 def write_receipt(book):
@@ -434,7 +461,7 @@ def write_receipt(book):
         add(id, label, unit, {c: v for c, v in cells.items() if v}, note=source, lines={"synergies": 3, "leverage": 3, "eps_adjusted": 4, "eps_adjusted_with_depreciation": 4, "payout": 4}.get(id, 2))
         ws[f"H{at}"].font = Font(name="Arial", size=9, bold=id != "eps_adjusted_with_depreciation")
         ws[f"H{at}"].alignment = Alignment(wrap_text=True, horizontal="center", vertical="top")
-    colour_words(ws, f"H{verdicts}:H{at}", {MET: GOOD, MET_OWN: UNSURE, NOT_MET: BAD, CLAIMED: UNSURE})
+    colour_words(ws, f"H{verdicts}:H{at}", {MET: GOOD, MET_OWN: UNSURE, MET_BOTH: GOOD, NOT_MET: BAD, CLAIMED: UNSURE})
     words_only('="The release gives no number for a significant rise. A promise per share counts as met if 2024 beats both 2022 and our '
                '2021 forecast for Rogers without Shaw. Against that forecast, 2024 came out at "'
                '&TEXT([Forecast!alone_eps@=H],"+0%;-0%")&" for reported earnings per share, "'
@@ -457,8 +484,8 @@ def write_receipt(book):
     add("cost_test", "Cost test: costs that didn't show up", M, {c: "=[expected_costs]-[actual_costs]" for c in everywhere},
         total=True, lines=2,
         # one digit of percent: below a tenth of what Rogers reported
-        note=f'="Rogers reported "&TEXT({SYNERGIES},"#,##0")&". With BCE alone the test gives "&TEXT([cost_test@=D],"#,##0")'
-             f'&IF(LEN(INT(100*MAX([cost_test@=D],0)/{SYNERGIES}))=1,", almost nothing","")')
+        note=f'="Rogers reported "&TEXT({SYNERGIES},"#,##0")&". With BCE alone the test gives "&{millions("[cost_test@=D]")}'
+             f'&IF(AND([cost_test@=D]>=0,LEN(INT(100*[cost_test@=D]/{SYNERGIES}))=1),", almost nothing","")')
     margin_2022 = (f"({rogers(EBITDA, 2022)}+{shaw(EBITDA + '_wireline')})/({rogers('revenue', 2022)}+{shaw('revenue_wireline')})")
     margin_2024 = f"{rogers(EBITDA, 2024)}/{rogers('revenue', 2024)}"
     add("margin_test", "Margin test: profit margin gained beyond the peers, in dollars", M,
@@ -509,7 +536,7 @@ def write_receipt(book):
         {c: f"=[extra_profit]/([price]-{CONSENT})" for c in by_peer}, PERCENT, note=f'="Added later. Adds "&TEXT(-{CONSENT},"#,##0")&" to the price"')
     low, high = "[fact:CIBC.wacc_low.2021-03-12]", "[fact:CIBC.wacc_high.2021-03-12]"
     verdict_note = (f'=IF({against("deal_return_outage")}=[return_against_capital@=F],"The planned verdict. Holds","The planned verdict, but '
-                    'only just")&": "&TEXT([deal_return@=F],"0.0%")&" becomes "&TEXT([deal_return_outage@=F],"0.0%")&" without the 2022 '
+                    f'only just")&": "&{percent("deal_return")}&" becomes "&{percent("deal_return_outage")}&" without the 2022 '
                     f'outage credits, "&{against("deal_return_outage")}&IF({against("deal_return_outage")}="inside the range",""," the range")')
     add("return_against_capital", "First return, against the cost of capital", "",
         {c: (f"={against('deal_return', c)}", None) for c in by_peer}, total=True, lines=2, note=verdict_note)
@@ -553,6 +580,24 @@ def write_receipt(book):
         lines=2, note=f'="Property only: depreciation of "&TEXT(-{bought("depreciation_since_closing_2023")}'
                       f'/{months},"#,##0")&" a year. Amortization of the customer relationships isn\'t in it"')
 
+    # ---- more decimals where a rounded figure would contradict its verdict
+    def at_row(id, column):
+        return f"{column}{book.at['Receipt', id]}"
+
+    for id in ("eps_reported", "eps_adjusted", "eps_adjusted_with_depreciation", "cash_flow_per_share"):
+        change, figure, alone = (at_row(id, c) for c in "EFG")
+        more_decimals(ws, change, f"AND({change}<>0,ROUND({change}*1000,0)=0)", "+0.000%;-0.000%")
+        more_decimals(ws, f"{figure}:{alone}", f"AND(${figure}<>${alone},ROUND(${figure}*100,0)=ROUND(${alone}*100,0))", '"$"0.0000')
+    low, high = (f"${c[0]}${c[1:]}" for c in (at_row("cost_of_capital_low", "D"), at_row("cost_of_capital_high", "D")))
+    for id in ("deal_return", "deal_return_full_depreciation", "deal_return_outage"):
+        cell = at_row(id, "D")
+        more_decimals(ws, f"{cell}:{at_row(id, 'F')}", f"OR(AND({cell}<{low},ROUND({cell}*1000,0)/1000>={low}),"
+                      f"AND({cell}>{high},ROUND({cell}*1000,0)/1000<={high}))", "0.000%")
+    promise = f"$D${book.at['Receipt', 'synergies']}"
+    for id in ("cost_test", "margin_test"):
+        cell = at_row(id, "D")
+        more_decimals(ws, f"{cell}:{at_row(id, 'F')}", EDGE.format(cell).replace("[synergies@=D]", promise), "#,##0.00;(#,##0.00)")
+
     # ---- limits
     bar(["", "What this can't show", "", "", "", "", "", ""])
     words_only("One deal and two peers isn't an experiment. We can say what the accounts show and whether it fits the claim, not what "
@@ -578,9 +623,6 @@ def write_receipt(book):
 
 def write_answer(book, ws):
     """The first thing a reader sees. Every word that depends on a figure is chosen by a formula."""
-    def billions(value):
-        return f'TEXT({value}/1000,"$0.0;-$0.0")&" billion"'
-
     def place(row):
         """Where a return stands. "Well" is further out than the range is wide; "near" is within a quarter of an end."""
         r, low, high = f"[{row}@=F]", "[cost_of_capital_low@=D]", "[cost_of_capital_high@=D]"
@@ -588,20 +630,28 @@ def write_answer(book, ws):
         return (f'IF({r}<{low}-({high}-{low}),"well below ",IF({r}<{low},"just below ",IF({r}<={high},{inside},'
                 f'IF({r}>{high}+({high}-{low}),"well above ","just above "))))')
 
+    def billions(value):
+        """One decimal, or two where one would put a figure at 0 or at the promise when it isn't there."""
+        v, promise = f"{value}/1000", "[synergies@=D]/1000"
+        away, inward = f"IF(ROUND({v},1+1)=0,SIGN({v})/100,{v})", f"INT(100*{v})/100"
+        return (f'IF(AND({v}<>0,ROUND({v},1)=0),TEXT({away},"$0.00;-$0.00"),IF(AND({v}<{promise},ROUND({v},1)>={promise}),'
+                f'TEXT({inward},"$0.00"),TEXT({v},"$0.0;-$0.0")))')
+
     results = "[cost_test@=D],[cost_test@=E],[margin_test@=D],[margin_test@=E]"
-    least, most = f"ROUND(MIN({results})/1000,1)", f"ROUND(MAX({results})/1000,1)"
-    promised, got = (f'"$"&ROUND([synergies@={c}]/1000,1)&" billion a year of savings"' for c in "DE")
+    least, most = f"MIN({results})", f"MAX({results})"
+    promised, got = (f'"$"&[synergies@={c}]/1000&" billion a year of savings"' for c in "DE")
     said = (f'IF([synergies@=E]>=[synergies@=D],"Rogers says it reached the "&{promised}&" it promised, but no filing lets us check. ",'
             f'"Rogers reported "&{got}&", less than it promised. ")')
     seen = (f'"Compared with two rivals, its 2024 accounts show "&IF({most}<=0,"no saving on either test. ","between "&IF({least}<=0,'
-            f'"nothing",TEXT({least},"$0.0"))&" and "&TEXT({most},"$0.0")&" billion, depending on the rival and the test. ")')
-    cost = ('ROUND([cost_of_capital_low@=D]*100,1)&"% to "&ROUND([cost_of_capital_high@=D]*100,1)&"% that investors\' money cost. "')
-    paid = (f'"The deal earned about "&TEXT([deal_return@=F],"0.0%")&" on its price in 2024, "&{place("deal_return")}&"the "&{cost}'
-            f'&"After all the depreciation on what it bought, it earned about "&TEXT([deal_return_full_depreciation@=F],"0.0%")&", "'
+            f'"nothing",{billions(least)})&" and "&{billions(most)}&" billion, depending on the rival and the test. ")')
+    cost = ('[cost_of_capital_low@=D]*100&"% to "&[cost_of_capital_high@=D]*100&"% that Shaw\'s bank CIBC put on investors\' money in 2021. "')
+    paid = (f'"The deal earned about "&{percent("deal_return")}&" on its price in 2024, "&{place("deal_return")}&"the "&{cost}'
+            f'&"After all the depreciation on what it bought, it earned about "&{percent("deal_return_full_depreciation")}&", "'
             f'&{place("deal_return_full_depreciation")}&"that range."')
-    averages = (f'"The averages are "&{billions("[cost_test@=F]")}&" on costs and "&{billions("[margin_test@=F]")}&" on margin. Against BCE '
-                'alone, the cost test shows $"&TEXT([cost_test@=D],"#,##0")&" million and the return is "&TEXT([deal_return@=D],"0.0%")'
-                '&". Against TELUS alone, $"&TEXT([cost_test@=E],"#,##0")&" million and "&TEXT([deal_return@=E],"0.0%")&"."')
+    averages = (f'"The averages are "&{billions("[cost_test@=F]")}&" billion on costs and "&{billions("[margin_test@=F]")}&" billion on '
+                f'margin. Against BCE alone, the cost test shows "&{millions("[cost_test@=D]", "$")}&" million and the return is "'
+                f'&{percent("deal_return", "D")}&". Against TELUS alone, "&{millions("[cost_test@=E]", "$")}&" million and "'
+                f'&{percent("deal_return", "E")}&"."')
     warning = 'IF([receipt_checks@=F]=1,"","CHECKS FAIL: don\'t use these figures. ")'
     # The averages are a second line in the same cell, because row 3 holds the plain headers.
     book.put(ws, "B2", f"={warning}&{said}&{seen}&{paid}&CHAR(10)&{averages}", wrap=True)
@@ -684,12 +734,18 @@ def receipt_check_rows():
         ("check_2024", "The two tables on Forecast show the same 2024",
          "=" + "+".join(f"ABS([Forecast!{row}@=F]-[Forecast!actual_{row}@=F])" for row in (
              "revenue", "ebitda", "margin", "eps", "eps_adjusted", "leverage", "return_on_capital"))),
-        ("check_results", "The figures on Results less their total when this file was built",
-         "=SUM([Results!$first_figure]:[Results!$last_figure])-[Results!$control_total]"),
+        # Both have to be typed: a live sum in place of the total would always agree.
+        ("check_results", "The figures on Results less their total when this file was built, both typed",
+         "=ABS(SUM([Results!$first_figure]:[Results!$last_figure])-[Results!$control_total])"
+         + "+SUMPRODUCT(_xlfn.ISFORMULA([Results!$first_figure]:[Results!$control_total])*1)"),
         *((f"check_formulas_{name.lower()}", f"Cells on {name} that should hold a formula and don't", f"=<formulas on {name}>")
           for name in FORMULA_SHEETS),
         ("check_scenario", "The live scenario less 1, as announced", "=[Scenarios!$selector]-1"),
-        ("check_frozen", "The announcement-day sheets' own checks, less 1", "=[Checks!all_checks@=E]-1"),
+        ("check_frozen", "The announcement-day checks pass; tax rate, promise and cost of capital agree with other 2021 inputs",
+         f"=ABS([Checks!all_checks@=E]-1)+ABS({RATE}-[fact:CIBC.tax_rate.2021-03-12])"
+         + f"+ABS({PROMISE.format('promise_synergies')}-[as:synergy.run_rate])"
+         + "+MAX([fact:CIBC.wacc_low.2021-03-12]-[fact:CIBC.wacc.2021-03-12],0)"
+         + "+MAX([fact:CIBC.wacc.2021-03-12]-[fact:CIBC.wacc_high.2021-03-12],0)"),
     ]
 
 

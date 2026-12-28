@@ -48,4 +48,6 @@ The $1 billion counts as **visible in the accounts** only if the first two are b
 One deal, two peers, no experiment. We can say what the accounts show and whether that fits the claim. We can't say what would have happened without the merger, what the company counted as a synergy, or whether customers paid for it.
 
 ## Amendments
-None.
+Made December 27, 2026, before any later report was opened:
+- **Peer growth is chained.** 2022 to 2023 comes from each peer's 2023 report and 2023 to 2024 from its 2024 report, so each step compares two years stated the same way. Reason: BCE and TELUS both changed how they report segments in these years.
+- **More that we had seen.** Search results shown while looking for the reports gave BCE's adjusted EBITDA (10,199 for 2022 and 10,417 for 2023) and TELUS's revenue (18,412 for 2022 and 20,116 for 2023). Neither changed the tests above.

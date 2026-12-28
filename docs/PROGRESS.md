@@ -16,13 +16,14 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - E2 workbook built (Opus agent A) and E4 checker built (Opus agent B), apart from each other. `uv run python checker/compare.py`: 1,112 cells, 0 misses, first real comparison (after one header-matching fix in the checker).
 - `docs/RECEIPT_PLAN.md`: how the deal will be judged, committed before any later figure was loaded.
 
-## In progress
-- E2 review by a new Opus agent, from the sources and the finished file only.
-- Neon agent checks all 469 facts against the pages.
-- `scripts/download.py` in the background for the later Rogers reports. Not to be opened before the tag.
+- Macro: `vba/Scenarios.bas`, packed and run in real Excel by `scripts/add_macro.py`. The final `.xlsm` is made after the last workbook change.
+- E2 blind review, round 1 (new Opus agent, sources and finished file only): its rebuild matched to 2e-11 and all 469 facts were right. It found 14 method, control and wording problems. The ones accepted are in `docs/CONTRACT.md` (commit 8730eaa): value at closing, spending equal to depreciation in the last year, buybacks after August 2020, the growth lever carried past 2027, new checks, and the company's claims next to ours on the cover.
+- Peer reports (TELUS and BCE, 2023 to 2025) downloaded, not opened.
 
-## Known issue to fix in the same batch as the review
-- Terminal value: in 2027 depreciation is above capital spending plus new leases, which overstates the tax shield forever.
+## In progress
+- Agent A updates the workbook to the amended contract. Agent B updates the checker after that, from the contract alone.
+- Neon agent checks the facts against the pages (second check).
+- `scripts/download.py` in the background for the later Rogers reports. No later report is opened before the tag.
 
 ## Next
-- Fix findings in both the workbook (agent A) and the checker (agent B), fresh re-check, tag `announcement-day`. Then later results, final workbook with `vba/`, deck, memo, Power BI files, site, P1.
+- Compare, fresh re-check by a new agent, tag `announcement-day`. Then later results, final workbook, deck, memo, Power BI files, site, P1.

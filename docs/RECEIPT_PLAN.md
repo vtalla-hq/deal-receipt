@@ -59,3 +59,4 @@ Made December 28, 2026, after the later reports were opened. None changes a test
 - **Earnings per share** gets two rows, reported and adjusted, because they point in opposite directions.
 - **Shaw's 2022** is its fiscal year to August 2022, the last full year it reported.
 - **Three extra views**, marked as added later and not used for any verdict: the same tests on the cable business alone; the margin test with the $150 million of July 2022 outage credits added back to 2022; and the deal's return after 2025. TELUS bought LifeWorks in September 2022, which lifts its cost growth, so the BCE-only figures are always shown too.
+- **A fourth extra view**, not used for a verdict: the deal's return with depreciation on Shaw's property at its closing-date value, from the 1,053 Rogers printed for the nine months after closing. It is lower than the planned figure, so the two are always shown together.

@@ -33,7 +33,8 @@ RATIOS = {
     "return_on_capital", "difference_share", "actual_margin", "actual_eps", "actual_eps_adjusted",
     "actual_cash_flow_per_share", "actual_leverage", "actual_return_on_capital", "actual_borrowing_rate",
     "eps_reported", "eps_adjusted", "cash_flow_per_share", "rating", "deal_return", "deal_return_2025",
-    "deal_return_full_depreciation", "deal_return_new_depreciation", "eps_adjusted_with_depreciation",
+    "deal_return_full_depreciation", "deal_return_outage", "deal_return_consent_fees",
+    "deal_return_new_depreciation", "eps_adjusted_with_depreciation",
     "cost_of_capital_low", "cost_of_capital_high", "model_return_on_deal",
     "borrowing_rate_2024",
 }

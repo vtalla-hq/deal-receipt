@@ -160,3 +160,12 @@ Added after the finished workbook was compared, December 28, 2026. These win ove
 - **`eps_adjusted_with_depreciation`**, a row under `eps_adjusted`, not used for a verdict: 2024 adjusted earnings per share with that 917 put back, after tax at the model's rate, over 2024's basic weighted shares. Columns: `promised` as for `eps_adjusted`, `got` the change from 2022's adjusted figure, `rogers_alone`, and the figure itself under `figure_2024`. Its `verdict` cell says "added later, not a verdict".
 - `closing`: `promised` and `got` are text ("by June 2022", "April 3, 2023"). `saving_verdict` is under `Average`; the same words under `BCE` and `TELUS` show each peer alone.
 - `Results` lists every later figure the workbook uses. Each row must match the CSV.
+
+Added after the blind review of the final sheets, December 28, 2026. These win over the lines above:
+- **`shaw_costs`** covers 2021 to 2024. 2021 is `Rogers.shaw_costs.FY2021.RCI_AR22` (137). The plan says "costs reported to date", and the first version left 2021 out. The price is 24,185.
+- **Two more rows directly under `deal_return_full_depreciation`**, added later, not used for a verdict: `deal_return_outage` (`deal_return` with the 150 of outage credits added to Rogers' 2022 adjusted EBITDA before it grows at the peers' rate) and `deal_return_consent_fees` (`deal_return` with `Rogers.consent_fees.FY2023.RCI_AR23`, 819, added to the price).
+- **`return_against_capital`** and, new, **`full_return_against_capital`** (for `deal_return_full_depreciation`) say "above", "inside the range" or "below" for each peer and the average.
+- **`cash_flow_per_share`** gets `rogers_alone` too: operating cash flow over shares for 2024E in the frozen model. "met" needs both, as for earnings.
+- **Verdict words.** `eps_adjusted`: "met, on Rogers' own measure only" or "not met". `eps_adjusted_with_depreciation`: "would be met (added later)" or "would not be met (added later)", by the same two tests as `eps_adjusted`.
+- **Headers.** Row 4 keeps the row and column ids and is hidden. The row above it says the same in plain words, such as "2024 figure" and "Our forecast without Shaw".
+- **Checks** must also catch a typed-over formula or a mistyped input: every cell on `Receipt`, `Forecast` and `Peers` that should hold a formula does (`ISFORMULA`); the figures on `Results` add up to a control total stored there when the file was built; BCE's revenue less costs equals its adjusted EBITDA in every year used.

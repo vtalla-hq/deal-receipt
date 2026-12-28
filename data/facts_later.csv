@@ -659,3 +659,9 @@ Rogers,key_figures,shaw_fair_value_depreciation,FY2024,-917,CAD millions,RCI_AR2
 Rogers,key_figures,shaw_fair_value_depreciation,FY2023,-764,CAD millions,RCI_AR24,52,51,764,"Depreciation and amortization on fair value increment of Shaw Transaction-related assets; left out of Rogers' adjusted net income"
 Rogers,key_figures,shaw_fair_value_depreciation,FY2025,-829,CAD millions,RCI_AR25,52,51,829,"Depreciation and amortization on fair value increment of Shaw Transaction-related assets; left out of Rogers' adjusted net income"
 Rogers,key_figures,shaw_fair_value_depreciation,FY2024,-917,CAD millions,RCI_AR25,52,51,917,"Depreciation and amortization on fair value increment of Shaw Transaction-related assets; left out of Rogers' adjusted net income"
+Rogers,integration,shaw_costs,FY2021,-137,CAD millions,RCI_AR22,116,116,137,Costs supporting the Shaw purchase and joining the companies
+Rogers,integration,consent_fees,FY2023,-819,CAD millions,RCI_AR23,41,40,$819 million,"Paid in September 2022 and January 2023 to keep the Shaw notes when closing slipped; spread over finance costs, not in the purchase price"
+Rogers,notes,shaw_financing_interest,FY2022,-447,CAD millions,RCI_AR22,37,37,447,Interest in 2022 on money borrowed early for Shaw
+Rogers,notes,restricted_cash_interest,FY2022,235,CAD millions,RCI_AR22,37,37,(235),Interest earned in 2022 on that money while it waited
+Rogers,notes,freedom_price,2023-04-03,2850,CAD millions,RCI_AR23,102,101,$2.85 billion,"Price of Freedom Mobile, debt taken on by Quebecor included"
+Rogers,notes,shaw_mobile_customers_kept,2023-04-03,501000,customers,RCI_AR23,18,17,"501,000",Shaw Mobile wasn't part of the Freedom Mobile sale

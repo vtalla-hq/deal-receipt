@@ -19,7 +19,8 @@ PURCHASE = "2023-04-03.RCI_AR23"
 
 MET, NOT_MET = "met", "not met"
 COMPANY_SAYS = "company says met, filings can't confirm"
-NOT_A_VERDICT = "added later, not a verdict"
+OWN_MEASURE = "met, on Rogers' own measure only"
+WOULD, WOULD_NOT = "would be met (added later)", "would not be met (added later)"
 
 
 class Later:
@@ -174,10 +175,13 @@ def promise_rows(inp, later, m):
         change = after[name] / before[name] - 1
         return {"promised": WORDS, "got": change, "verdict": MET if change > 0 else NOT_MET}
 
-    def accretion(name):
-        """Earnings per share have to beat both 2022 and what the frozen model gave Rogers alone."""
-        row, alone = rise(name), m["Accretion"]["2024E"]["eps_alone"]
-        return row | {"rogers_alone": alone, "verdict": MET if row["got"] > 0 and after[name] > alone else NOT_MET}
+    eps_alone = m["Accretion"]["2024E"]["eps_alone"]
+    rogers_2024 = m["Rogers"]["2024E"]
+
+    def accretion(name, alone=eps_alone, met=MET):
+        """A figure per share has to beat both 2022 and what the frozen model gave Rogers alone."""
+        row = rise(name)
+        return row | {"rogers_alone": alone, "verdict": met if row["got"] > 0 and after[name] > alone else NOT_MET}
 
     def promise(line):
         return inp.fact(f"Deal.{line}.2021-03-15")
@@ -196,11 +200,12 @@ def promise_rows(inp, later, m):
         "synergies": {"promised": promise("promise_synergies"), "got": synergies,
                       "verdict": COMPANY_SAYS if synergies >= promise("promise_synergies") else NOT_MET},
         "eps_reported": accretion("eps"),
-        "eps_adjusted": accretion("eps_adjusted"),
+        "eps_adjusted": accretion("eps_adjusted", met=OWN_MEASURE),
         "eps_adjusted_with_depreciation": {
-            "promised": WORDS, "got": with_depreciation / before["eps_adjusted"] - 1, "verdict": NOT_A_VERDICT,
-            "rogers_alone": m["Accretion"]["2024E"]["eps_alone"], "figure_2024": with_depreciation},
-        "cash_flow_per_share": rise("cash_flow_per_share"),
+            "promised": WORDS, "got": with_depreciation / before["eps_adjusted"] - 1,
+            "verdict": WOULD if with_depreciation > max(before["eps_adjusted"], eps_alone) else WOULD_NOT,
+            "rogers_alone": eps_alone, "figure_2024": with_depreciation},
+        "cash_flow_per_share": accretion("cash_flow_per_share", alone=rogers_2024["cfo"] / rogers_2024["shares"]),
         "leverage": {"promised": promise("promise_leverage_at_close"), "got": leverage,
                      "verdict": MET if leverage < promise("promise_leverage_at_close") + 0.5 else NOT_MET},
         "payout": {"promised": promise("promise_payout_ratio"), "got": WORDS,
@@ -223,6 +228,10 @@ def saving_verdict(cost_test, margin_test, promised):
     return "visible in the accounts" if lower >= promised else "partly visible" if lower > 0 else "not visible"
 
 
+def against_capital(value, low, high):
+    return "above" if value > high else "below" if value < low else "inside the range"
+
+
 def cost_test(costs_2022, growth, costs_2024):
     return {peer: costs_2022 * (1 + growth[peer]) - costs_2024 for peer in growth}
 
@@ -239,7 +248,8 @@ def price_parts(later):
         "share_consideration": later.purchase("share_consideration"),
         "shaw_borrowings": -sum(later.purchase(line) for line in recompute.DEBT),
         "shaw_leases": -sum(later.purchase(line) for line in recompute.LEASES),
-        "shaw_costs": -sum(later.rogers("shaw_costs", year) for year in ("FY2022", "FY2023", "FY2024")),
+        "shaw_costs": -later.fact("Rogers.shaw_costs.FY2021.RCI_AR22") - sum(
+            later.rogers("shaw_costs", year) for year in ("FY2022", "FY2023", "FY2024")),
     }
 
 
@@ -284,25 +294,34 @@ def money_rows(inp, later, m, peers):
              for peer, growth in peers["ebitda_growth"].items()}
     extra = {peer: after["ebitda"] - alone[peer] for peer in alone}
     profit = {peer: (extra[peer] - depreciation) * keep for peer in alone}
+    outage = later.fact("Rogers.outage_credits.FY2022.RCI_AR23")
+    consent_fees = -later.fact("Rogers.consent_fees.FY2023.RCI_AR23")
     rows |= {
         "rogers_alone_ebitda": alone, "extra_ebitda": extra, "shaw_depreciation": dict.fromkeys(alone, depreciation),
         "extra_profit": profit, "price": dict.fromkeys(alone, price),
         "deal_return": {peer: profit[peer] / price for peer in alone},
         "deal_return_full_depreciation": {
             peer: (extra[peer] - depreciation - left_out_depreciation(later)) * keep / price for peer in alone},
+        "deal_return_outage": {
+            peer: (extra[peer] - outage * (1 + growth) - depreciation) * keep / price
+            for peer, growth in peers["ebitda_growth"].items()},
+        "deal_return_consent_fees": {peer: profit[peer] / (price + consent_fees) for peer in alone},
         "deal_return_new_depreciation": {
             peer: (extra[peer] - new_depreciation(later)) * keep / price for peer in alone},
     }
+    low, high = inp.fact("CIBC.wacc_low.2021-03-12"), inp.fact("CIBC.wacc_high.2021-03-12")
+    for name, judged in (("return_against_capital", "deal_return"),
+                         ("full_return_against_capital", "deal_return_full_depreciation")):
+        rows[name] = {column: against_capital(value, low, high) for column, value in rows[judged].items()}
     beside = parts | {
-        "cost_of_capital_low": inp.fact("CIBC.wacc_low.2021-03-12"),
-        "cost_of_capital_high": inp.fact("CIBC.wacc_high.2021-03-12"),
+        "cost_of_capital_low": low,
+        "cost_of_capital_high": high,
         "model_return_on_deal": m["Returns"]["2024E"]["return_on_deal"],
         "borrowing_rate_2024": later.rogers("average_borrowing_rate", "FY2024"),
     }
     rows |= {name: {FIRST: value} for name, value in beside.items()}
 
     cable_before, cable_after = plus_shaw(rogers("FY2022", "_cable")), rogers("FY2024", "_cable")
-    outage = later.fact("Rogers.outage_credits.FY2022.RCI_AR23")
     with_credits = {"revenue": before["revenue"] + outage, "ebitda": before["ebitda"] + outage}
     media = (later.fact("Rogers.adjusted_ebitda_media.FY2025.RCI_AR25")
              - later.fact("Rogers.adjusted_ebitda_media.FY2024.RCI_AR25"))
@@ -342,7 +361,7 @@ def problems(later, sheets):
             same(f"{name} {row} average", value, (sheets[name]["BCE"][row] + sheets[name]["TELUS"][row]) / 2, 1e-6)
     note = (later.purchase("cash_consideration") + later.purchase("share_consideration")
             - sum(later.purchase(line) for line in [*recompute.DEBT, *recompute.LEASES, "bank_advances"])
-            - later.purchase("freedom_proceeds")
+            - later.purchase("freedom_proceeds") - later.fact("Rogers.shaw_costs.FY2021.RCI_AR22")
             - sum(later.rogers("shaw_costs", year) for year in ("FY2022", "FY2023", "FY2024")))
     same("price against the purchase note", sheets["Receipt"]["Average"]["price"], note, 0.001)
     for year in YEARS:

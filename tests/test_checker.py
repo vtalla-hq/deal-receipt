@@ -419,14 +419,20 @@ def test_the_plan_worked_out_by_hand(inp, later):
     gained = 9617 / 20604 - 8442 / 19566
     peers = (9831 / 21619 - 9454 / 21301 + 6724 / 17583 - 5874 / 15752) / 2
     assert got["Average"]["margin_test"] == pytest.approx((gained - peers) * 20604)
-    # Net cash, shares, borrowings, leases and three years of costs
-    price = 16903 + 1450 + (200 + 1000 + 3526) + (59 + 268) + (192 + 320 + 130)
-    assert got["TELUS"]["price"] == price == 24048
+    # Net cash, shares, borrowings, leases and four years of costs
+    price = 16903 + 1450 + (200 + 1000 + 3526) + (59 + 268) + (137 + 192 + 320 + 130)
+    assert got["TELUS"]["price"] == price == 24185
     profit = (9617 - 6393 * 6724 / 5874 - 1198 * 4170 / 5461) * 0.737
     assert got["TELUS"]["deal_return"] == pytest.approx(profit / price)
     # 1,053 of depreciation in nine months is 1,404 a year
     assert got["TELUS"]["deal_return_new_depreciation"] == pytest.approx(
         (9617 - 6393 * 6724 / 5874 - 1404) * 0.737 / price)
+    # 150 of credits back in 2022's profit, then 819 of consent fees on the price
+    without_credits = (9617 - 6543 * 6724 / 5874 - 1198 * 4170 / 5461) * 0.737
+    assert got["TELUS"]["deal_return_outage"] == pytest.approx(without_credits / price)
+    assert got["TELUS"]["deal_return_consent_fees"] == pytest.approx(profit / (price + 819))
+    assert got["Average"]["return_against_capital"] == "inside the range"
+    assert {got[column]["full_return_against_capital"] for column in ("BCE", "TELUS", "Average")} == {"below"}
     assert got[receipt.FIRST]["shaw_borrowings"] == 4726 and got[receipt.FIRST]["shaw_leases"] == 327
     in_2025 = (9820 - (241 - 88) - 6393 * 6724 / 5874 - 1198 * 4170 / 5461) * 0.737
     assert got["TELUS"]["deal_return_2025"] == pytest.approx(in_2025 / (price + 89))
@@ -449,17 +455,18 @@ def test_forecast_free_cash_flow_worked_out_by_hand(inp):
 def test_the_verdicts(inp, later):
     verdicts = receipt.receipt(inp, later)["Receipt"]["verdict"]
     assert verdicts == {
-        "synergies": "company says met, filings can't confirm", "eps_reported": "not met", "eps_adjusted": "met",
+        "synergies": "company says met, filings can't confirm", "eps_reported": "not met",
+        "eps_adjusted": "met, on Rogers' own measure only",
         "cash_flow_per_share": "met", "leverage": "met", "payout": "not met", "rating": "met", "closing": "not met",
-        "eps_adjusted_with_depreciation": "added later, not a verdict"}
+        "eps_adjusted_with_depreciation": "would not be met (added later)"}
 
 
 def test_the_depreciation_rogers_leaves_out(inp, later):
-    """By hand: 5.09 less 917 x 73.7% over the year's shares, and 917 x 73.7% less profit on a price of 24,048."""
+    """By hand: 5.09 less 917 x 73.7% over the year's shares, and 917 x 73.7% less profit on a price of 24,185."""
     got = receipt.receipt(inp, later)["Receipt"]
     assert got["figure_2024"]["eps_adjusted_with_depreciation"] == pytest.approx(3.82, abs=0.01)
     lost = got["BCE"]["deal_return"] - got["BCE"]["deal_return_full_depreciation"]
-    assert lost == pytest.approx(917 * 0.737 / 24048, abs=1e-6)
+    assert lost == pytest.approx(917 * 0.737 / 24185, abs=1e-6)
 
 
 @pytest.mark.parametrize("key, value, row, verdict", [
@@ -517,6 +524,9 @@ def wrong_step(later):
      "Receipt deal_return TELUS"),
     ("left_out_depreciation", lambda later: 0.0, "Receipt eps_adjusted_with_depreciation figure_2024",
      "Receipt eps_adjusted got"),
+    # The lower return judged as kindly as the first.
+    ("against_capital", lambda value, low, high: "inside the range", "Receipt full_return_against_capital Average",
+     "Receipt return_against_capital Average"),
     # Interest on leases left in, which Rogers' own free cash flow leaves out.
     ("lease_interest", lambda inp, m: 0.0, "Forecast payout_free_cash_flow forecast",
      "Forecast payout_net_income"),

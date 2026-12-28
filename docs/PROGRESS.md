@@ -47,8 +47,12 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 
 - Blind review of the final sheets, round 1: "publish after fixes". 123 of 125 values matched, the other two differ by rounding. All 660 later facts are on their pages. Seven things to fix: the price missed 2021's deal costs (137), the top line sounded surer than the evidence, 5.2% sits on the edge of the range, Shaw Mobile wasn't sold, and the workbook's checks missed 25 of 36 careless edits.
 
+- Round 1 fixes are in. The checker compares 1,599 cells, 0 misses. All 36 of the reviewer's careless edits now fail a check.
+- Site checked in Chrome after the fixes: no sideways scrolling at 360, 390, 768 and 1440, no console errors, no outside requests, lowest contrast 6.45 to 1, smallest text 12 px, focus visible, works with reduced motion and without JavaScript.
+- P1, history scan (December 28, 2026, 41 commits, 164 stored files, Office files unpacked): no keys, no email addresses, no local paths, no report files. Every commit uses the noreply address. To repeat on the last commit.
+
 ## In progress
-- Workbook author: round 1 fixes. The checker already has them. Deck and memo by another agent (`deck/`, `scripts/build_deck.py`, `scripts/build_memo.py`).
+- Re-check of the final sheets by a new agent (round 2). Deck and memo, second version.
 
 ## Next
-- Fix the review's findings (workbook author for the workbook, head for the checker), check again, review of site, deck and memo by someone new, remove the "provisional" line from the site, P1.
+- Someone new reads the site, deck and memo. Remove the "provisional" line from the site. Fresh clone passes its tests. Report to the coordinator.

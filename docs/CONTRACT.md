@@ -51,7 +51,7 @@ DCF of Shaw
 
 Deal
 - Cash price: $40.50 for every share outside the family, $16.20 for each family share. Share part: the fixed 23.6 million Rogers shares, at (40.50-16.20)/0.417206775 per share.
-- Uses: cash to shareholders, Rogers shares, options cashed out at offer price less exercise price, preferred shares redeemed at $25, fees. Sources: Rogers shares and new debt. Rogers' spare cash has already gone to repay debt in 2021E, so no cash on hand appears.
+- Uses: cash to shareholders, Rogers shares, options cashed out at offer price less exercise price, preferred shares redeemed at $25 (counts are the facts `Shaw.preferred_shares_a.FY2020` and `Shaw.preferred_shares_b.FY2020`), fees. Sources: Rogers shares and new debt. Rogers' spare cash has already gone to repay debt in 2021E, so no cash on hand appears.
 - Purchase price for accounting = cash to shareholders + share value + options. Fees are expensed at closing against equity, with no tax relief.
 - Net assets acquired = Shaw's 2021E equity - preferred shares redeemed at $25 - Shaw's old goodwill + customer relationships uplift - deferred tax on the uplift. Goodwill = price - net assets acquired.
 

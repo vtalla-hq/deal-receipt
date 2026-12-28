@@ -466,3 +466,5 @@ Rogers,segment,adjusted_ebitda_five_year,FY2019,6212,CAD millions,RCI_AR20,94,94
 Rogers,segment,adjusted_ebitda_five_year,FY2018,5983,CAD millions,RCI_AR20,94,94,"5,983",2018 and before exclude IFRS 16
 Rogers,segment,adjusted_ebitda_five_year,FY2017,5502,CAD millions,RCI_AR20,94,94,"5,502",2018 and before exclude IFRS 16
 Rogers,segment,adjusted_ebitda_five_year,FY2016,5031,CAD millions,RCI_AR20,94,94,"5,031",2018 and before exclude IFRS 16
+Shaw,shares,preferred_shares_a,FY2020,10012393,shares,SHAW_AR20,113,111,"10,012,393",
+Shaw,shares,preferred_shares_b,FY2020,1987607,shares,SHAW_AR20,113,111,"1,987,607",

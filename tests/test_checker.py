@@ -394,7 +394,7 @@ def write_final(path, inp, later):
     for _ in range(3):
         sheet.append(["Results"])
     sheet.append(["Id", "Figure", "Value"])
-    for key in sorted(later.used):
+    for key in sorted(later.facts):
         sheet.append([key, "label", later.facts[key]])
     book.save(path)
 
@@ -450,7 +450,16 @@ def test_the_verdicts(inp, later):
     verdicts = receipt.receipt(inp, later)["Receipt"]["verdict"]
     assert verdicts == {
         "synergies": "company says met, filings can't confirm", "eps_reported": "not met", "eps_adjusted": "met",
-        "cash_flow_per_share": "met", "leverage": "met", "payout": "not met", "rating": "met", "closing": "not met"}
+        "cash_flow_per_share": "met", "leverage": "met", "payout": "not met", "rating": "met", "closing": "not met",
+        "eps_adjusted_with_depreciation": "added later, not a verdict"}
+
+
+def test_the_depreciation_rogers_leaves_out(inp, later):
+    """By hand: 5.09 less 917 x 73.7% over the year's shares, and 917 x 73.7% less profit on a price of 24,048."""
+    got = receipt.receipt(inp, later)["Receipt"]
+    assert got["figure_2024"]["eps_adjusted_with_depreciation"] == pytest.approx(3.82, abs=0.01)
+    lost = got["BCE"]["deal_return"] - got["BCE"]["deal_return_full_depreciation"]
+    assert lost == pytest.approx(917 * 0.737 / 24048, abs=1e-6)
 
 
 @pytest.mark.parametrize("key, value, row, verdict", [
@@ -503,6 +512,11 @@ def wrong_step(later):
     ("average", lambda first, second: second, "Receipt cost_test Average", "Receipt cost_test TELUS"),
     # Nine months of depreciation taken for a year.
     ("new_depreciation", lambda later: 1053.0, "Receipt deal_return_new_depreciation BCE", "Receipt deal_return BCE"),
+    # The depreciation Rogers leaves out of its adjusted figures, forgotten here too.
+    ("left_out_depreciation", lambda later: 0.0, "Receipt deal_return_full_depreciation TELUS",
+     "Receipt deal_return TELUS"),
+    ("left_out_depreciation", lambda later: 0.0, "Receipt eps_adjusted_with_depreciation figure_2024",
+     "Receipt eps_adjusted got"),
     # Interest on leases left in, which Rogers' own free cash flow leaves out.
     ("lease_interest", lambda inp, m: 0.0, "Forecast payout_free_cash_flow forecast",
      "Forecast payout_net_income"),

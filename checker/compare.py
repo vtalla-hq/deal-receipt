@@ -32,8 +32,9 @@ RATIOS = {
     "cost_growth", "ebitda_growth", "margin_change", "margin", "payout_net_income", "payout_free_cash_flow",
     "return_on_capital", "difference_share", "actual_margin", "actual_eps", "actual_eps_adjusted",
     "actual_cash_flow_per_share", "actual_leverage", "actual_return_on_capital", "actual_borrowing_rate",
-    "eps_reported", "eps_adjusted", "cash_flow_per_share", "rating", "closing", "deal_return", "deal_return_2025",
-    "deal_return_new_depreciation", "cost_of_capital_low", "cost_of_capital_high", "model_return_on_deal",
+    "eps_reported", "eps_adjusted", "cash_flow_per_share", "rating", "deal_return", "deal_return_2025",
+    "deal_return_full_depreciation", "deal_return_new_depreciation", "eps_adjusted_with_depreciation",
+    "cost_of_capital_low", "cost_of_capital_high", "model_return_on_deal",
     "borrowing_rate_2024",
 }
 # Words in a grid's printed "Across:" and "Down:" headers, and the adder that axis moves.
@@ -191,9 +192,8 @@ def compare_headed(result, name, rows, expected):
             cells = rows[found[0]]
             if column == receipt.FIRST:
                 picked = [cells[3]]
-            elif column in (receipt.ANYWHERE, receipt.LAST):
-                filled = [cell for cell in cells[3:] if text(cell)] or [None]
-                picked = filled if column == receipt.ANYWHERE else filled[-1:]
+            elif column == receipt.LAST:
+                picked = ([cell for cell in cells[3:] if text(cell)] or [None])[-1:]
             else:
                 # The header may go on, as in "FY2023 (part year with Shaw)".
                 place = next((n for above in reversed(rows[:found[0]]) for n, cell in enumerate(above)
@@ -213,17 +213,19 @@ def compare_headed(result, name, rows, expected):
 
 
 def compare_results(result, rows, later):
-    """Every later figure the recomputation read has to be listed in Results, under its id, with the same value."""
+    """Every figure listed in Results has to be in the CSV, under the same id and with the same value."""
     header = [text(cell).lower() for cell in rows[HEADER_ROW - 1]] if len(rows) >= HEADER_ROW else []
     if "value" not in header:
         result.misses.append("Results: no value column")
         return
-    listed = {text(row[0]): row[header.index("value")] for row in rows[HEADER_ROW:]}
-    for key in sorted(later.used):
-        if key in listed:
-            result.number(f"Results {key}", key, listed[key], later.facts[key])
+    listed = {text(row[0]): row[header.index("value")] for row in rows[HEADER_ROW:] if text(row[0])}
+    if not listed:
+        result.misses.append("Results: no figures")
+    for key, value in listed.items():
+        if key in later.facts:
+            result.number(f"Results {key}", key, value, later.facts[key])
         else:
-            result.misses.append(f"Results {key}: missing row")
+            result.misses.append(f"Results {key}: not in facts_later.csv")
 
 
 def compare_final(result, sheets, inp, later):

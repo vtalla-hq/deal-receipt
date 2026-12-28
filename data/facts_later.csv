@@ -654,3 +654,8 @@ BCE,telecom_segment,adjusted_ebitda,FY2025,9705,CAD millions,BCE_AR25,137,135,"9
 Deal,terms,closing_date,2023-04-03,2023.25,year,RCI_AR23,102,101,"April 3, 2023",The day the deal closed
 Rogers,ratings,investment_grade_agencies,FY2023,4,agencies,RCI_AR23,54,53,investment-grade ratings,"S&P, Moody's, Fitch and DBRS Morningstar, senior debt"
 Rogers,ratings,investment_grade_agencies,FY2024,4,agencies,RCI_AR24,61,60,investment-grade ratings,"S&P, Moody's, Fitch and DBRS Morningstar, senior debt"
+Rogers,key_figures,shaw_fair_value_depreciation,FY2023,-764,CAD millions,RCI_AR23,44,43,764,"Depreciation and amortization on fair value increment of Shaw Transaction-related assets; left out of Rogers' adjusted net income"
+Rogers,key_figures,shaw_fair_value_depreciation,FY2024,-917,CAD millions,RCI_AR24,52,51,917,"Depreciation and amortization on fair value increment of Shaw Transaction-related assets; left out of Rogers' adjusted net income"
+Rogers,key_figures,shaw_fair_value_depreciation,FY2023,-764,CAD millions,RCI_AR24,52,51,764,"Depreciation and amortization on fair value increment of Shaw Transaction-related assets; left out of Rogers' adjusted net income"
+Rogers,key_figures,shaw_fair_value_depreciation,FY2025,-829,CAD millions,RCI_AR25,52,51,829,"Depreciation and amortization on fair value increment of Shaw Transaction-related assets; left out of Rogers' adjusted net income"
+Rogers,key_figures,shaw_fair_value_depreciation,FY2024,-917,CAD millions,RCI_AR25,52,51,917,"Depreciation and amortization on fair value increment of Shaw Transaction-related assets; left out of Rogers' adjusted net income"

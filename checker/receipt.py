@@ -1,8 +1,8 @@
 """Recompute the final sheets (Peers, Forecast, Receipt) from the CSVs, straight from docs/CONTRACT.md, "The receipt".
 
-A sheet is {column: {row id: value}}, as in recompute.py. Three columns aren't printed headers: FIRST is the first
-column of figures, ANYWHERE a single value wherever it stands, LAST the last number in the row. A value of None must be blank in the
-workbook, and WORDS must hold something.
+A sheet is {column: {row id: value}}, as in recompute.py. Two columns aren't printed headers: FIRST is the first
+column of figures and LAST the last number in the row. A value of None must be blank in the workbook, and WORDS must
+hold something.
 """
 import csv
 import sys
@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from checker import recompute
 
-FIRST, ANYWHERE, LAST, WORDS = "first column", "single value", "last number", "any words"
+FIRST, LAST, WORDS = "first column", "last number", "any words"
 YEARS = {"FY2022": "RCI_AR23", "FY2023": "RCI_AR23", "FY2024": "RCI_AR24", "FY2025": "RCI_AR25"}
 STEPS = {"BCE": [("FY2022", "FY2023", "BCE_AR23"), ("FY2023", "FY2024", "BCE_AR24")],
          "TELUS": [("FY2022", "FY2023", "T_AR23"), ("FY2023", "FY2024", "T_AR24")]}
@@ -19,11 +19,12 @@ PURCHASE = "2023-04-03.RCI_AR23"
 
 MET, NOT_MET = "met", "not met"
 COMPANY_SAYS = "company says met, filings can't confirm"
+NOT_A_VERDICT = "added later, not a verdict"
 
 
 class Later:
     def __init__(self, folder=recompute.DATA):
-        self.facts, self.used = {}, set()
+        self.facts = {}
         with open(Path(folder) / "facts_later.csv", newline="", encoding="utf-8") as f:
             for row in csv.DictReader(f):
                 key = f"{row['entity']}.{row['line']}.{row['period']}.{row['doc_id']}"
@@ -32,7 +33,6 @@ class Later:
                 self.facts[key] = float(row["value"])
 
     def fact(self, key):
-        self.used.add(key)
         return self.facts[key]
 
     def rogers(self, line, year):
@@ -189,18 +189,24 @@ def promise_rows(inp, later, m):
     agencies = later.rogers("investment_grade_agencies", "FY2024")
     kept = agencies >= later.rogers("investment_grade_agencies", "FY2023") > 0
     closing = later.fact("Deal.closing_date.2023-04-03.RCI_AR23")
+    # Rogers leaves this depreciation out of its adjusted figure. Put back after tax, as an extra view.
+    put_back = left_out_depreciation(later) * (1 - inp.assumption("general.tax_rate"))
+    with_depreciation = after["eps_adjusted"] - put_back / later.rogers("weighted_shares_basic", "FY2024")
     rows = {
         "synergies": {"promised": promise("promise_synergies"), "got": synergies,
                       "verdict": COMPANY_SAYS if synergies >= promise("promise_synergies") else NOT_MET},
         "eps_reported": accretion("eps"),
         "eps_adjusted": accretion("eps_adjusted"),
+        "eps_adjusted_with_depreciation": {
+            "promised": WORDS, "got": with_depreciation / before["eps_adjusted"] - 1, "verdict": NOT_A_VERDICT,
+            "rogers_alone": m["Accretion"]["2024E"]["eps_alone"], "figure_2024": with_depreciation},
         "cash_flow_per_share": rise("cash_flow_per_share"),
         "leverage": {"promised": promise("promise_leverage_at_close"), "got": leverage,
                      "verdict": MET if leverage < promise("promise_leverage_at_close") + 0.5 else NOT_MET},
         "payout": {"promised": promise("promise_payout_ratio"), "got": WORDS,
                    "verdict": MET if payout < promise("promise_payout_ratio") else NOT_MET},
         "rating": {"promised": WORDS, "got": agencies, "verdict": MET if kept else NOT_MET},
-        "closing": {"promised": promise("expected_close_latest"), "got": closing,
+        "closing": {"promised": WORDS, "got": "April 3, 2023" if closing == 2023.25 else str(closing),
                     "verdict": MET if closing <= promise("expected_close_latest") else NOT_MET},
     }
     return {row: values | {"source": WORDS} for row, values in rows.items()}
@@ -242,6 +248,11 @@ def new_depreciation(later):
     return -later.purchase("depreciation_since_closing_2023") * 12 / 9
 
 
+def left_out_depreciation(later):
+    """2024 depreciation and amortization on the extra value Rogers gave Shaw's assets."""
+    return -later.rogers("shaw_fair_value_depreciation", "FY2024")
+
+
 def money_rows(inp, later, m, peers):
     """Did the saving show up, was the price earned back, and the views added later."""
     def rogers(year, part=""):
@@ -262,7 +273,7 @@ def money_rows(inp, later, m, peers):
     }
     promised = inp.fact("Deal.promise_synergies.2021-03-15")
     rows["saving_verdict"] = {
-        ANYWHERE: saving_verdict(rows["cost_test"]["Average"], rows["margin_test"]["Average"], promised)}
+        column: saving_verdict(rows["cost_test"][column], rows["margin_test"][column], promised) for column in peer_costs}
 
     keep = 1 - inp.assumption("general.tax_rate")
     segments = wireline["revenue"] + later.fact("Shaw.revenue_wireless.FY2022.SHAW_AR22")
@@ -277,6 +288,8 @@ def money_rows(inp, later, m, peers):
         "rogers_alone_ebitda": alone, "extra_ebitda": extra, "shaw_depreciation": dict.fromkeys(alone, depreciation),
         "extra_profit": profit, "price": dict.fromkeys(alone, price),
         "deal_return": {peer: profit[peer] / price for peer in alone},
+        "deal_return_full_depreciation": {
+            peer: (extra[peer] - depreciation - left_out_depreciation(later)) * keep / price for peer in alone},
         "deal_return_new_depreciation": {
             peer: (extra[peer] - new_depreciation(later)) * keep / price for peer in alone},
     }
@@ -324,6 +337,8 @@ def problems(later, sheets):
 
     for name in ("Peers", "Receipt"):
         for row, value in sheets[name]["Average"].items():
+            if isinstance(value, str):
+                continue
             same(f"{name} {row} average", value, (sheets[name]["BCE"][row] + sheets[name]["TELUS"][row]) / 2, 1e-6)
     note = (later.purchase("cash_consideration") + later.purchase("share_consideration")
             - sum(later.purchase(line) for line in [*recompute.DEBT, *recompute.LEASES, "bank_advances"])

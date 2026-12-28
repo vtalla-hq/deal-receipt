@@ -6,7 +6,8 @@ For the owner. Practise aloud with `model/final/deal_receipt.xlsx` open. Amounts
 
 **1. What did you find, in one sentence?**
 Rogers reported the $1 billion a year of savings it promised, the 2024 accounts show part of that, and the price hasn't clearly been
-earned back: 5.2% on our planned measure, 2.4% after all the depreciation on what it bought, against a 5% to 6% cost of capital.
+earned back: 5.2% on our planned measure, 2.4% after all the depreciation on what it bought, against a 5% to 6% cost of capital, CIBC's
+estimate for Shaw in 2021.
 `Receipt`
 
 **2. Which number should I trust, 5.2% or 2.4%?**

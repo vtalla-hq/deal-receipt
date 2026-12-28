@@ -4,7 +4,8 @@ Did Rogers' purchase of Shaw deliver what the company promised, and did sharehol
 
 **Partly, and not clearly.** Rogers reported the $1 billion a year of savings it promised, but no filing lets us check it. Compared with
 two rivals, its 2024 accounts show between $0.1 and $1.2 billion. The deal earned 5.2% on its price in 2024 on our planned measure, near
-the low end of the 5% to 6% that investors' money cost, and 2.4% after all the depreciation Rogers books on what it bought.
+the low end of the 5% to 6% cost of capital that CIBC estimated for Shaw in 2021, and 2.4% after all the depreciation Rogers books on
+what it bought.
 
 **See it:** https://deal-receipt.vercel.app
 

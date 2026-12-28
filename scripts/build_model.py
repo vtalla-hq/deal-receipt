@@ -42,7 +42,7 @@ PERCENT2 = '0.00%;(0.00%);"-"'
 MULTIPLE = '0.0"x";(0.0"x");"-"'
 FACTOR = '0.0000;(0.0000);"-"'
 WHOLE = "0"
-ERROR = '[>=0.0005]0.000;[<=-0.0005](0.000);"-"'  # so rounding noise shows as a dash
+ERROR = '0.000;(0.000);"-"'
 MILLION = "1000000"
 
 
@@ -856,7 +856,7 @@ def write_inputs(book, facts, assumptions, scenarios, sources):
 
     line += 2
     book.header(ws, line, ["Assumptions", "", "Unit", "Value", "Period", "Reason", "", "", "", "", ""])
-    ws[f"F{line}"].alignment = Alignment(horizontal="left", indent=1)
+    ws[f"F{line}"].alignment = Alignment(vertical="top", horizontal="left", indent=1)
     start, seen = line + 1, {}
     for item in assumptions:
         line += 1
@@ -890,7 +890,7 @@ def write_inputs(book, facts, assumptions, scenarios, sources):
 
     line += 2
     book.header(ws, line, ["Facts", "", "Unit", "Value", "Period", "PDF page", "Printed page", "Link", "Document", "", ""])
-    ws[f"I{line}"].alignment = Alignment(horizontal="left", indent=1)
+    ws[f"I{line}"].alignment = Alignment(vertical="top", horizontal="left", indent=1)
     documents = {s["doc_id"]: s for s in sources}
     for fact in facts:
         line += 1
@@ -915,7 +915,7 @@ def write_inputs(book, facts, assumptions, scenarios, sources):
 
     line += 2
     book.header(ws, line, ["Documents", "Title", "Published", "Address", *[""] * 7])
-    ws[f"D{line}"].alignment = Alignment(horizontal="left")
+    ws[f"D{line}"].alignment = Alignment(vertical="top", horizontal="left")
     for document in sources:
         if any(f["doc_id"] == document["doc_id"] for f in facts):
             line += 1
@@ -1016,7 +1016,7 @@ def write_sensitivity(book, scenarios):
 
 
 def write_scenarios(book, scenarios):
-    ws = book.sheet("Scenarios", "Scenarios", "Type a scenario number in the blue cell and the whole workbook follows. The "
+    ws = book.sheet("Scenarios", "Scenarios", "Type a scenario number in the yellow cell and the whole workbook follows. The "
                     "table runs every scenario and doesn't change with it.", [18, 34, *[16] * 7, 21], "C5")
     count = len(scenarios)
     book.at["Scenarios", "selector"] = 4
@@ -1059,7 +1059,7 @@ def write_checks(book, checks):
     ws = book.sheet("Checks", "Checks", "Each check passes when its value is within the tolerance either way. "
                     "Balances are in CAD millions, so 0.001 is a thousand dollars.", [24, 78, 14, 14, 10], "A5")
     book.header(ws, 4, ["id", "description", "value", "tolerance", "pass"])
-    ws["C4"].alignment = Alignment(horizontal="right")
+    ws["C4"].alignment = Alignment(vertical="top", horizontal="right")
     line = 4
     for name, label, formula in checks:
         line += 1
@@ -1101,7 +1101,7 @@ def write_cover(book):
     line = 9
     book.header(ws, line, ["Main results", "Unit", "Model", "Announced", "Note"], start=2)
     for column in "BCF":
-        ws[f"{column}{line}"].alignment = Alignment(horizontal="left", indent=column == "F")
+        ws[f"{column}{line}"].alignment = Alignment(vertical="top", horizontal="left", indent=column == "F")
     per_share, promised = "CAD per share", "fact:Deal.{0}.2021-03-15"
     results = [
         ("Price", None, None, None, None, None),

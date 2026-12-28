@@ -5,9 +5,9 @@ For the owner. Practise aloud with `model/final/deal_receipt.xlsx` open. Amounts
 ## The answer
 
 **1. What did you find, in one sentence?**
-Rogers reported the $1 billion a year of savings it promised, our tests on the 2024 accounts find part of that on average, and the price hasn't clearly been
-earned back: we estimate 5.2% on our main measure (4.2% to 6.3%, depending on the rival), or 2.4% after all the depreciation on what
-it bought, against the 5% to 6% cost of capital that Shaw's bank CIBC estimated in 2021.
+Rogers promised more than $1 billion a year of savings and reported $1 billion, our tests on the 2024 accounts find part of that on average, and the price hasn't clearly been
+earned back: we estimate 5.2% on our main measure (4.2% to 6.3%, depending on the rival), or 2.4% (1.4% to 3.5%) after all the
+depreciation on what it bought, against the 5% to 6% cost of capital that Shaw's bank CIBC estimated in 2021.
 `Receipt`
 
 **2. Which number should I trust, 5.2% or 2.4%?**
@@ -53,7 +53,8 @@ the model has a separate net value: 8,815 with the savings and -3,791 without, o
 
 **9. How much saving did Rogers need?**
 338 a year on the growth method, 233 on the multiple method. With a cost of capital from 5% to 6% the range is 166 to 591. So at our 5.4%
-the deal could pay with about a third of the promise. At 6% it needs more than half, and that is before the 6,500 Rogers promised to invest. `Returns` `synergies_needed`, `Sensitivity`
+the deal could pay with about a third of the promise. At 6% it needs more than half on the growth method, or about a third
+on the multiple method. That is before the 6,500 Rogers promised to invest. `Returns` `synergies_needed`, `Sensitivity`
 
 **10. What is the DCF most sensitive to?**
 The cost of capital, then growth after 2027. Moving the cost of capital from 5.4% to 5.9% takes Shaw from $33.34 to $29.01 a share. Moving growth

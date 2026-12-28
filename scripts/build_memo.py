@@ -516,7 +516,7 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
                 ("We built the model in December 2026 using only documents published by March 15, 2021, and the bank opinions in Shaw's April 2021 shareholder circular. "
                 "We saved the judging rules and froze the model before opening Rogers' 2023 to 2025 reports. "
                 "It wasn't a blind test: we already knew that the deal had closed, that Rogers had reported $1 billion of savings, a few later debt figures, and some 2022 and 2023 results for BCE and TELUS. "
-                "Changes made afterwards are listed in the repository, including four choices we had left open: how close counts as just over 5 times debt, which of Rogers' two debt ratios to use, what counts as higher earnings per share, and that dividends must pass on both measures. "
+                "Changes made afterwards are listed in the repository, including four choices we had left open: what counts as debt of just over 5 times profit, which of Rogers' two debt ratios to use, what counts as higher earnings per share, and that dividends must pass on both measures. "
                 "We used 2024 because it was the first full year together. "
                 "Nobody can see what Rogers would have earned alone, so BCE and TELUS are our yardsticks."),
                 False,
@@ -569,7 +569,7 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
             HEX_MET_BG,
         ),
         (
-            f"Debt just over {fmt_x(lev_prom, 0)} yearly operating profit at close",
+            f"Debt just over {fmt_x(lev_prom, 0)} yearly operating profit before depreciation, at close",
             f"{fmt_x(lev_got)} in June 2023, counting a full year of Shaw. Rogers also printed {fmt_x(lev_3mo)}, counting 3 months, which wouldn't pass.",
             "Met",
             RGB_MET,
@@ -654,8 +654,8 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
                 f"In July 2022 an outage led Rogers to credit customers {fmt_m(outage)}, which made 2022 look weaker. Without that, the return is {fmt_pct(ret_out_avg)} ({fmt_pct(ret_out_telus)} to {fmt_pct(ret_out_bce)}). "
                 f"Rogers also recorded {fmt_m(fair_val_dep)} of depreciation and amortization in 2024 on the extra value it placed on Shaw's assets. "
                 f"Counting all of that depreciation cuts the 2024 return to {fmt_pct(ret_full_avg)} ({fmt_pct(ret_full_telus)} to {fmt_pct(ret_full_bce)}). "
-                f"That is below the cost of capital under both rivals. We added the {fmt_pct(ret_out_avg)} and {fmt_pct(ret_full_avg)} views after seeing the results, so neither is used for a verdict. "
-                f"The price leaves out {fmt_m(consent_fees)} of fees Rogers paid to keep the Shaw financing when closing slipped. With them the first figure is {fmt_pct(ret_fees_avg)} ({fmt_pct(ret_fees_telus)} to {fmt_pct(ret_fees_bce)})."),
+                f"That is below the cost of capital under both rivals. "
+                f"The price leaves out {fmt_m(consent_fees)} of fees Rogers paid to keep the Shaw financing when closing slipped. With them the first figure is {fmt_pct(ret_fees_avg)} ({fmt_pct(ret_fees_telus)} to {fmt_pct(ret_fees_bce)}). We added the {fmt_pct(ret_out_avg)}, {fmt_pct(ret_full_avg)}, {fmt_pct(ret_fees_avg)} and {fmt_cad(eps_adj_dep_24)} figures after seeing the results, so none is used for a verdict."),
                 False,
                 None,
             ),
@@ -716,7 +716,7 @@ def build_memo(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> do
                 f"Net income was {fmt_b(ni_act, 2)} against {fmt_b(ni_fc, 2)} expected ({fmt_m(ni_diff_m)}, or {fmt_pct(abs(ni_diff), 0)} lower). "
                 f"Those two forecasts still include Shaw's wireless business, and the actual profit is after {fmt_m(restructuring)} of restructuring and other costs that we didn't forecast. "
                 f"Our forecast assumed a closing at the start of 2022 rather than {closing_got}, and put the deal's debt at {fmt_pct(model_debt_rate)} compared with Rogers' {fmt_pct(borrow_2024, 2)} average rate in 2024. "
-                f"Debt ended 2024 at {fmt_x(lev_act_24)} adjusted profit, against {fmt_x(lev_fc_24)} in the forecast."),
+                f"Debt ended 2024 at {fmt_x(lev_act_24)} adjusted profit, against {fmt_x(lev_fc_24)} in the forecast (also with wireless)."),
                 False,
                 None,
             ),

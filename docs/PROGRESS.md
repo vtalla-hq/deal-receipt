@@ -57,9 +57,13 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - P1, history scan of the same commit: 46 commits, 185 stored files, nothing found. Every commit uses the noreply address. No filings or long excerpts in git.
 
 - A new reader (Opus, no earlier contact) read the site, deck, memo, README and receipt. After one look it said what the page checks and found, and what puzzled it. 287 displayed figures checked, 0 differed. Verdict "publish after fixes": two blockers, both in the wording (the 5% to 6% cost of capital comes from Shaw's April 2021 circular, not from announcement-day documents, and the site made a December 2026 forecast sound like one from 2021), 20 to fix and 9 minor. All fixed.
+- Re-check of those fixes (another new agent): 320 figures checked, 1 differed by a cent ($36.81, now $36.80). 28 of the 31 earlier findings fixed, 3 partly. New: one blocker (the workbook still called the forecast a March 2021 forecast), 13 to fix and 13 minor. All changed in commit a496010.
+- On a496010 (December 28, 2026): 429 tests passed; `compare.py` 1,599 cells on the final workbook and 1,243 on the frozen one, 0 misses; every workbook check passes in real Excel; 23 Power BI measure values, 0 wrong; memo 2 pages in Word; site has no sideways scrolling or console errors at four widths. History scan: 214 stored files, nothing found.
+- Third and last round (another new agent): 210 figures checked, 0 differed; no blockers. 23 of 27 earlier points fixed, 4 partly; 4 wording points to fix and 7 minor. All changed. The main one: the texts now say Rogers promised more than $1 billion and reported $1 billion. No result moved. Three rounds are the limit, so no agent has checked these last sentences; the tests, both comparisons and the renders were rerun and pass.
 
 ## In progress
-- A new agent re-checks those fixes.
+- Nothing.
 
 ## Next
-- Repeat the fresh clone and the scan on the last commit, report to the coordinator.
+- Coordinator: Vercel project (root directory `site`, framework "Other", no build command), licence, public repository, `STATUS.md`. If the address isn't https://deal-receipt.vercel.app, change the link in the README.
+- Owner: `docs/OWNER_TASK.md`.

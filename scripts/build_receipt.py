@@ -201,8 +201,8 @@ def forecast_rows():
 def write_forecast(book):
     ws = book.sheet("Forecast", "A forecast from 2021 documents against what happened in 2024",
                     "Calendar 2024, the first full year together. The forecast is the announcement-day model, not re-run: only "
-                    "Shaw's wireless business is taken out. Most of it, Freedom Mobile, was sold to Quebecor. Shaw Mobile stayed with Rogers. "
-                    "We built it in December 2026, before opening the later reports, but not blind: we knew that the deal had closed and that Rogers had reported $1 billion of savings.", [26, 48, 16, 13, 16, 13, 13, 15, 72], "A5")
+                    "Shaw's wireless business is taken out. "
+                    "We built it in December 2026, before opening the later reports, but not blind: we knew that the deal had closed and that Rogers had reported $1 billion of savings, a few later debt figures, and some 2022 and 2023 results for BCE and TELUS.", [26, 48, 16, 13, 16, 13, 13, 15, 72], "A5")
     book.header(ws, 3, ["", "", "", "Forecast", "Forecast without wireless", "Actual", "Actual less forecast", "Difference, share"])
     book.header(ws, 4, ["Row id", "", "Unit", "forecast", "without_wireless", "actual", "difference", "difference_share"])
     ws.row_dimensions[3].height = 26
@@ -214,7 +214,7 @@ def write_forecast(book):
         cells = {"D": forecast, "E": without, "F": actual, "G": f"=[{id}@=F]-[{id}@={base}]",
                  "H": (f"=[{id}@=G]/[{id}@={base}]", PERCENT)}
         line(book, ws, at, id, label, unit, {c: v for c, v in cells.items() if v}, fmt, note=note, note_column="I")
-    for text in (("Compared with the forecast without wireless where there is one. Finance costs, net income, earnings per share, leverage, "
+    for text in (("Compared with the forecast without wireless where there is one: most of it, Freedom Mobile, was sold to Quebecor, and Shaw Mobile stayed with Rogers. Finance costs, net income, earnings per share, leverage, "
                  "payout and return on capital still include all of Shaw's wireless business."),
                  ("The forecast assumed a closing at the start of 2022, so its 2024 is the third year together and has had more time to save "
                  "costs. The real 2024 was months 10 to 21.")):
@@ -640,10 +640,10 @@ def write_answer(book, ws):
 
     results = "[cost_test@=D],[cost_test@=E],[margin_test@=D],[margin_test@=E]"
     least, most = f"MIN({results})", f"MAX({results})"
-    promised, got = (f'"$"&[synergies@={c}]/1000&" billion a year of savings"' for c in "DE")
-    said = (f'IF([synergies@=E]>=[synergies@=D],"Rogers says it reached the "&{promised}&" it promised, but no filing lets us check. ",'
-            f'"Rogers reported "&{got}&", less than it promised. ")')
-    seen = (f'"Compared with two rivals, its 2024 accounts show "&IF({most}<=0,"no saving on either test. ","between "&IF({least}<=0,'
+    promised, got = (f'"$"&[synergies@={c}]/1000&" billion a year of savings' for c in "DE")
+    said = (f'IF([synergies@=E]>=[synergies@=D],"Rogers promised more than "&{promised} and reported $"&[synergies@=E]/1000&" billion, but no '
+            f'filing lets us check it. ","Rogers reported "&{got}, less than it promised. ")')
+    seen = (f'"Compared with two rivals, our tests on its 2024 accounts show "&IF({most}<=0,"no saving on either test. ","between "&IF({least}<=0,'
             f'"nothing",{billions(least)})&" and "&{billions(most)}&" billion, depending on the rival and the test. ")')
     cost = ('[cost_of_capital_low@=D]*100&"% to "&[cost_of_capital_high@=D]*100&"% that Shaw\'s bank CIBC estimated investors wanted in 2021. "')
     paid = (f'"The deal earned about "&{percent("deal_return")}&" on its price in 2024, "&{place("deal_return")}&"the "&{cost}'

@@ -666,7 +666,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
             (
                 "Savings: ",
                 (
-                    f"Rogers reported reaching the {fmt_b(syn_promised)} a year it promised. Compared with two rivals, BCE and TELUS, "
+                    f"Rogers promised more than {fmt_b(syn_promised)} a year and reported {fmt_b(syn_got)}. Compared with two rivals, BCE and TELUS, "
                     f"our tests find {fmt_m(cost_avg)} on costs (from {fmt_m(cost_bce)} to {fmt_m(cost_telus)}) and {fmt_m(margin_avg)} on margin "
                     f"(from {fmt_m(margin_bce)} to {fmt_m(margin_telus)}). Verdict: {saving_verdict}."
                 ),
@@ -813,7 +813,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
             (
                 f"Reported: {fmt_cad(eps_rep_22)} to {fmt_cad(eps_rep_24)}. Adjusted by Rogers (leaves out one-offs and "
                 f"{fmt_m(fair_val_dep)} of Shaw asset depreciation): {fmt_cad(eps_adj_22)} to {fmt_cad(eps_adj_24)}. "
-                f"With that depreciation counted, {fmt_cad(eps_adj_dep_24)} wouldn't pass: we forecast {fmt_cad(eps_alone)} for Rogers alone. "
+                f"With that depreciation counted (added later), {fmt_cad(eps_adj_dep_24)} wouldn't pass: we forecast {fmt_cad(eps_alone)} for Rogers alone. "
                 f"Interest on money borrowed early for Shaw had already cut 2022 by about $0.31. Reported 2023, the year it closed: {fmt_cad(eps_rep_23)}."
             ),
             f"✕ Reported: not met\n◐ Adjusted: {v_eps_adj}",
@@ -828,7 +828,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
             MET_BG,
         ),
         (
-            f"Debt just over {fmt_x(lev_prom, 0)} yearly operating profit at closing",
+            f"Debt just over {fmt_x(lev_prom, 0)} yearly operating profit before depreciation, at closing",
             f"{fmt_x(lev_got)} in June 2023, counting 12 months of Shaw. Rogers also printed {fmt_x(lev_3mo)}, counting 3 months, which wouldn't pass.",
             "✓ Met",
             MET_INK,
@@ -1086,7 +1086,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
             ),
             (
                 "What's left out: ",
-                f"{fmt_m(consent_fees)} of fees to keep the Shaw financing when closing slipped. With them the 2024 return is {fmt_pct(ret_fees_avg)} ({fmt_pct(ret_fees_telus)} to {fmt_pct(ret_fees_bce)}).",
+                f"{fmt_m(consent_fees)} of fees to keep the Shaw financing when closing slipped. With them the 2024 return is {fmt_pct(ret_fees_avg)} ({fmt_pct(ret_fees_telus)} to {fmt_pct(ret_fees_bce)}, added later).",
                 12,
                 INK,
             ),
@@ -1391,7 +1391,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
             ),
             (
                 "Margin test is tighter: ",
-                f"Both peers cluster near half the claim: {fmt_m(margin_bce)} (BCE) to {fmt_m(margin_telus)} (TELUS), avg {fmt_m(margin_avg)}. Without the 2022 outage credits, {fmt_m(margin_outage_avg)} ({fmt_m(margin_outage[0])} to {fmt_m(margin_outage[1])}).",
+                f"Both peers cluster near half the claim: {fmt_m(margin_bce)} (BCE) to {fmt_m(margin_telus)} (TELUS), avg {fmt_m(margin_avg)}. Without the 2022 outage credits (added later), {fmt_m(margin_outage_avg)} ({fmt_m(margin_outage[0])} to {fmt_m(margin_outage[1])}).",
                 12.5,
                 INK,
             ),
@@ -1765,7 +1765,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
                 "What differs: ",
                 (
                     f"Our forecast assumed a closing at the start of 2022, not {closing_got}, and deal debt at {fmt_pct(model_debt_rate)} (Rogers paid {fmt_pct(borrow_2024, 2)} on average in 2024). "
-                    "Its finance costs and net income still include Shaw's wireless business. "
+                    "Its finance costs, net income and debt ratio still include Shaw's wireless business. "
                     f"Actual net income is after {fmt_m(restructuring)} of restructuring and other costs; the forecast has none. Operating costs were {fmt_pct(cost_diff)} over, capital spending {fmt_pct(capex_diff, 0)} over. Debt was {fmt_x(lev_act_24)} adjusted EBITDA, against {fmt_x(lev_fc_24)}."
                 ),
                 12,
@@ -2022,7 +2022,7 @@ def build_deck(workbook_path: Path = WORKBOOK, output_path: Path = OUTPUT) -> Pr
         f"To close, here are four things a deal committee should ask for before signing the next large merger, each drawn from Rogers and Shaw. "
         f"First, fix a pre-signing savings baseline and report against it every year: Rogers reported {fmt_b(syn_got)}, while our tests on the filings give {fmt_m(sav_min)} to {fmt_m(sav_max)} depending on the rival and test ({fmt_m(margin_avg)} to {fmt_m(cost_avg)} on average, and {fmt_m(cost_bce)} on costs versus BCE). "
         f"Second, name the no-deal peer yardstick up front so peer shocks like TELUS's LifeWorks purchase are examined openly. "
-        f"Third, require deal returns after all depreciation on acquired assets: leaving out {fmt_m(fair_val_dep)} lifts 2024 return from {fmt_pct(ret_full_avg)} to {fmt_pct(ret_avg)} and adjusted EPS from {fmt_cad(eps_adj_dep_24)} to {fmt_cad(eps_adj_24)}. "
+        f"Third, require deal returns after all depreciation on acquired assets: leaving out {fmt_m(fair_val_dep)} lifts 2024 return from {fmt_pct(ret_full_avg)} ({fmt_pct(ret_full_telus)} to {fmt_pct(ret_full_bce)}) to {fmt_pct(ret_avg)} ({fmt_pct(ret_telus)} to {fmt_pct(ret_bce)}) and adjusted EPS from {fmt_cad(eps_adj_dep_24)} to {fmt_cad(eps_adj_24)}. "
         f"Fourth, ask that the price still works at half the promised synergies. In our model this deal did, by {fmt_b(nv_half_g)} to {fmt_b(nv_half_m)}, but only before the {fmt_b(invest)} of investment Rogers also promised. "
         f"Finally, keep three limits in view: one deal and two peers is not an experiment. Everything can be checked at github.com/vtalla-hq/deal-receipt.",
         "Receipt!cost_test, Receipt!margin_test, Receipt!deal_return, Receipt!deal_return_full_depreciation, "

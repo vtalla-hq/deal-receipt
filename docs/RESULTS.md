@@ -12,7 +12,7 @@ Commands: `uv run python scripts/build_receipt.py`, then `uv run python scripts/
 | Cost test, 2024 | 82 | 1,242 | 662 | `Receipt` `cost_test` |
 | Margin test, 2024 | 502 | 531 | 517 | `Receipt` `margin_test` |
 | Return on the price, 2024 | 6.3% | 4.2% | 5.2% | `Receipt` `deal_return` |
-| The same, after all depreciation on what was bought | 3.5% | 1.4% | 2.4% | `Receipt` `deal_return_full_depreciation` |
+| The same, after all depreciation on what was bought (added later) | 3.5% | 1.4% | 2.4% | `Receipt` `deal_return_full_depreciation` |
 | Return without the 2022 outage credits (added later) | 5.8% | 3.7% | 4.7% | `Receipt` `deal_return_outage` |
 | Return with 819 of consent fees in the price (added later) | 6.1% | 4.1% | 5.1% | `Receipt` `deal_return_consent_fees` |
 | Cost test, cable business alone (added later) | 755 | 1,187 | 971 | `Receipt` `cable_cost_test` |

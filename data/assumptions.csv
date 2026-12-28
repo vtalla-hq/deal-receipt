@@ -1,0 +1,44 @@
+id,period,value,unit,numerator,denominator,reason
+shaw.growth_wireline,2021E,0,ratio,,,Wireline revenue fell 1.2% in FY2020. We hold it flat in 2021 and then use the 0.5% long-term growth in Shaw's own cable impairment test
+shaw.growth_wireline,2022E,0.005,ratio,,,Wireline revenue fell 1.2% in FY2020. We hold it flat in 2021 and then use the 0.5% long-term growth in Shaw's own cable impairment test
+shaw.growth_wireline,2023E,0.005,ratio,,,Wireline revenue fell 1.2% in FY2020. We hold it flat in 2021 and then use the 0.5% long-term growth in Shaw's own cable impairment test
+shaw.growth_wireline,2024E,0.005,ratio,,,Wireline revenue fell 1.2% in FY2020. We hold it flat in 2021 and then use the 0.5% long-term growth in Shaw's own cable impairment test
+shaw.growth_wireline,2025E,0.005,ratio,,,Wireline revenue fell 1.2% in FY2020. We hold it flat in 2021 and then use the 0.5% long-term growth in Shaw's own cable impairment test
+shaw.growth_wireline,2026E,0.005,ratio,,,Wireline revenue fell 1.2% in FY2020. We hold it flat in 2021 and then use the 0.5% long-term growth in Shaw's own cable impairment test
+shaw.growth_wireline,2027E,0.005,ratio,,,Wireline revenue fell 1.2% in FY2020. We hold it flat in 2021 and then use the 0.5% long-term growth in Shaw's own cable impairment test
+shaw.growth_wireless,2021E,0.1,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
+shaw.growth_wireless,2022E,0.08,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
+shaw.growth_wireless,2023E,0.07,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
+shaw.growth_wireless,2024E,0.06,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
+shaw.growth_wireless,2025E,0.05,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
+shaw.growth_wireless,2026E,0.04,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
+shaw.growth_wireless,2027E,0.03,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
+shaw.margin_wireline,all,0.485,ratio,,,"FY2020 was 48.3%. Guidance for FY2021 is EBITDA growth, so we round up slightly and hold it"
+shaw.margin_wireless,2021E,0.3,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
+shaw.margin_wireless,2022E,0.315,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
+shaw.margin_wireless,2023E,0.33,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
+shaw.margin_wireless,2024E,0.34,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
+shaw.margin_wireless,2025E,0.35,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
+shaw.margin_wireless,2026E,0.355,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
+shaw.margin_wireless,2027E,0.36,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
+shaw.capex_share,all,,ratio,Shaw.capex_guidance.FY2021,Shaw.revenue.FY2020,"FY2021 guidance of about $1.0 billion against FY2020 revenue, held"
+shaw.depreciation_share,all,,ratio,-Shaw.depreciation_amortization.FY2020-Shaw.amortization_equipment_revenue.FY2020-Shaw.amortization_equipment_costs.FY2020,Shaw.revenue.FY2020,"FY2020 share of revenue, held"
+shaw.debt_rate,all,,ratio,Shaw.interest_long_term_debt.FY2020,Shaw.debt_at_maturity.FY2020,FY2020 interest on long-term debt over the debt owed at year end
+shaw.lease_rate,all,,ratio,Shaw.interest_leases.FY2020,Shaw.lease_liabilities_current.FY2020+Shaw.lease_liabilities.FY2020,FY2020 lease interest over closing lease liabilities
+shaw.lease_principal_share,all,,ratio,-Shaw.lease_payments.FY2020,Shaw.lease_liabilities_current.FY2020+Shaw.lease_liabilities.FY2020,FY2020 lease principal over closing lease liabilities
+shaw.dividend_per_share,all,,CAD per share,Shaw.dividend_per_class_b_share.FY2020,,The FY2020 regular dividend. The release says it continues unchanged
+shaw.minimum_cash,all,500,CAD millions,,,Judgement: enough for a company this size to run on. Net debt is the same whatever the split
+general.tax_rate,all,0.263,ratio,,,The rate in both fairness opinions and Shaw's FY2020 statutory rate
+dcf.terminal_growth,all,0.01,ratio,,,"The top of the range in Shaw's own impairment test (cable 0.5%, wireless 1.0%)"
+deal.preferred_redemption_price,all,,CAD per share,Shaw.preferred_redemption_price.FY2020,,The redemption price in the terms of both series
+deal.debt_rate,all,0.031,ratio,,,The higher of the pre-tax debt costs in the two fairness opinions (3.0% and 3.1%)
+deal.fees_share,all,0.01,ratio,,,"Judgement: advisers, financing and legal fees at 1% of the equity price. Not disclosed at announcement"
+deal.customer_relationships_share,all,0.2,ratio,,,Judgement: customer relationships at 20% of the equity price. Not known until the accounts after closing
+deal.customer_relationships_life,all,15,years,,,Judgement: straight-line over 15 years
+synergy.run_rate,all,1000,CAD millions per year,,,The release promises more than $1 billion a year within two years. We take $1 billion
+synergy.phase_in,year1,0.25,ratio,,,Judgement: a rate of $1 billion reached by the end of year 2 means less than that is earned during years 1 and 2
+synergy.phase_in,year2,0.75,ratio,,,Judgement: a rate of $1 billion reached by the end of year 2 means less than that is earned during years 1 and 2
+synergy.phase_in,year3,1,ratio,,,Judgement: a rate of $1 billion reached by the end of year 2 means less than that is earned during years 1 and 2
+synergy.integration_cost_multiple,all,1,multiple,,,"Judgement: one year of the run-rate, spent once. Not disclosed at announcement"
+synergy.integration_timing,year1,0.6,ratio,,,Judgement: most of the cost comes first
+synergy.integration_timing,year2,0.4,ratio,,,Judgement: most of the cost comes first

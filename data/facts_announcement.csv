@@ -264,3 +264,5 @@ Deal,promise,promise_leverage_at_close,2021-03-15,5.0,multiple,RELEASE,1,,5x,Pro
 Deal,promise,promise_payout_ratio,2021-03-15,0.3,ratio,RELEASE,1,,30%,Promise: dividend payout ratio below this within 24 months of close
 Deal,promise,promise_accretive_year,2021-03-15,1,year after closing,RELEASE,1,,first year after closing,Promise: significantly accretive to earnings and cash flow per share from this year
 Deal,terms,expected_close_latest,2021-03-15,2022.5,year,RELEASE,1,,first half of 2022,Closing expected in the first half of 2022
+Shaw,shares,dividend_per_class_b_share,FY2020,1.185,CAD per share,SHAW_AR20,118,116,1.1850,"Regular dividend, unchanged in the release"
+Shaw,shares,preferred_redemption_price,FY2020,25,CAD per share,SHAW_AR20,114,112,$25.00,Both series

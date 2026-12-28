@@ -1,0 +1,8 @@
+number,name,synergy_multiple,synergy_delay_years,growth_add,margin_add,deal_debt_rate_add,cost_of_capital_add,integration_multiple,description
+1,As announced,1,0,0,0,0,0,1,The company's synergy promise and our base assumptions
+2,No synergies,0,0,0,0,0,0,1,Nothing is saved and nothing is spent on integration
+3,Half the synergies,0.5,0,0,0,0,0,2,Half the saving for the same integration bill
+4,One year late,1,1,0,0,0,0,1,Synergies and integration costs start a year later
+5,Higher interest rates,1,0,0,0,0.02,0.01,1,Deal debt costs 2 points more and the cost of capital is 1 point higher
+6,Slower growth,1,0,-0.01,0,0,0,1,Both companies grow 1 point a year less
+7,Bad case,0.5,1,-0.01,-0.01,0.02,0.01,2,"Half the synergies, a year late, slower growth, thinner margins and higher rates"

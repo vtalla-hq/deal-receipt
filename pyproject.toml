@@ -1,0 +1,19 @@
+[project]
+name = "deal-receipt"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pymupdf>=2.3",
+]
+
+[dependency-groups]
+dev = [
+    "matplotlib>=3.11.2",
+    "pytest>=9.2.0",
+    "python-pptx>=1.0.2",
+    "pywin32>=312 ; sys_platform == 'win32'",
+    "ruff>=0.17.8",
+]

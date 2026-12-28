@@ -24,9 +24,11 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - Round 1 fixes in the workbook (agent A) and checker (agent B, without seeing the workbook's code), commit 440ca4d. `uv run python checker/compare.py`: 1,234 cells, 0 misses. `uv run pytest`: 65 passed. 28 of 28 workbook checks pass in real Excel.
 - Base case now: net value 9,714 (growth) or 10,207 (multiple); -2,891 without synergies; Shaw 35.13 or 36.12 a share against 40.50; 2022E/23E/24E accretion -12.6% / +10.6% / +30.6%.
 
+- Round 2 re-check (new Opus agent, 36 deliberate breaks): rebuild matched to 2e-11. Main findings: the last year grew for free (net value about 900 too high), 19 breaks weren't caught by the Checks sheet, break-even let the integration bill shrink. All accepted; rules changed in commits 62fd125 and 2f6ccb5. Shaw's debt stays at book value, with the effect of fair value (up to 785 after tax) stated on the cover.
+
 ## In progress
-- Fresh re-check of the workbook by a new Opus agent (round 2), from the finished file and sources only.
-- `scripts/download.py` in the background for the last two Rogers documents. No later report is opened before the tag.
+- Round 3, the last: agent A updates the workbook, agent B the checker, apart from each other.
+- `scripts/download.py` in the background for the Rogers 2022 report. No later report is opened before the tag.
 
 ## Next
-- Fix round 2 findings, tag `announcement-day`. Then later results, final workbook, deck, memo, Power BI files, site, P1.
+- Compare, short re-check by a new agent, tag `announcement-day`. Then later results, final workbook, deck, memo, Power BI files, site, P1.

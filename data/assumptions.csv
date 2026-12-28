@@ -58,5 +58,9 @@ rogers.lease_principal_share,all,,ratio,-Rogers.lease_payments.FY2020,Rogers.lea
 rogers.dividend_per_share,all,,CAD per share,Rogers.dividend_per_share.FY2020,,Held at the 2020 dividend
 rogers.minimum_cash,all,,CAD millions,Rogers.cash.FY2019,,"Cash at the end of 2019, before the pandemic build-up"
 deal.extra_investment_years,all,5,years,,,The release gives five years for the 5G part. We spread the fund and the additional investment over the same five years
-check.rate_growth_gap,all,0.02,ratio,,,"Judgement: with less than 2 points between the cost of capital and growth, a terminal value isn't meaningful"
+check.rate_growth_gap,all,0.03,ratio,,,"Judgement: with less than 3 points between the cost of capital and growth, a terminal value isn't meaningful"
 check.transaction_value_tolerance,all,500,CAD millions,,,The release rounds the transaction value to the nearest billion
+check.tax_limit,all,0.5,ratio,,,Judgement: a tax rate above this is a typing mistake
+check.interest_limit,all,0.15,ratio,,,Judgement: an interest rate above this is a typing mistake
+check.margin_band,all,0.1,ratio,,,Judgement: a margin further than this from FY2020 is a typing mistake
+shaw.buyback_price,all,23.82,CAD per share,,,"Estimate: the price before the deal, $40.50 less the 70% premium in the release (40.50 / 1.70). Shaw's actual cost wasn't published by the announcement"

@@ -148,9 +148,8 @@ def test_valuation_worked_out_by_hand(inp):
 
 def test_implied_growth_gives_the_multiple_method_its_value(inp):
     one = recompute.model(inp)["DCF"]["value"]
-    rate, growth = one["wacc"], one["implied_growth"]
-    assert one["terminal_fcf"] * (1 + growth) / (rate - growth) / (1 + rate) ** 5.5 == pytest.approx(
-        one["pv_terminal_multiple"])
+    at_implied = recompute.model(inp, growth_add=one["implied_growth"] - one["growth"])["DCF"]["value"]
+    assert at_implied["ev_growth"] == pytest.approx(one["ev_multiple"])
 
 
 def test_growth_lever_reaches_growth_after_2027(inp):
@@ -270,7 +269,7 @@ def test_a_rate_too_close_to_growth_is_caught(inp):
      "DCF terminal_fcf value", "DCF pv_terminal_multiple value"),
     # Growth is paid for, but always at the base rate, so only the grid's other columns and scenarios 6 and 7 are wrong.
     ("terminal_cash_flow", lambda inp, last, growth: RIGHT_TERMINAL(inp, last, 0.01),
-     "Sensitivity value_per_share at growth_add 0.015", "DCF"),
+     "Sensitivity value_per_share at growth_add 0.015", "DCF terminal_fcf value"),
     # The integration bill shrinks with the synergies.
     ("break_even", lambda gap, bill, savings: -gap / (savings + bill / 1000), "Returns synergies_needed value",
      "Returns net_value value"),

@@ -373,9 +373,13 @@ DCF = [
         "=[$terminal_multiple]*[$terminal_ebitda]/(1+[$wacc])^[year_number@2027E]"),
     one("ev_multiple", "Enterprise value", M, "=[$pv_fcf_total]+[$pv_terminal_multiple]", total=True),
     one("implied_growth", "Growth after 2027 that the multiple implies", "ratio",
-        "=([$pv_terminal_multiple]*[$wacc]-[$pv_terminal_year])/([$pv_terminal_multiple]+[$pv_terminal_year])", PERCENT2),
-    one("pv_terminal_year", "Memo: the steady year, discounted as in the growth method", M,
-        "=[$terminal_fcf]*SQRT(1+[$wacc])/(1+[$wacc])^[year_number@2027E]"),
+        "=([$pv_terminal_multiple]*[$wacc]-[$pv_terminal_year])"
+        "/([$pv_terminal_multiple]+[$pv_terminal_year]-[$pv_fixed_assets])", PERCENT2,
+        note="The growth that makes the growth method give the same value, paying for that growth"),
+    one("pv_terminal_year", "Memo: the steady year before spending on growth, discounted as in the growth method", M,
+        "=([$terminal_fcf]-[$growth_spending])*SQRT(1+[$wacc])/(1+[$wacc])^[year_number@2027E]"),
+    one("pv_fixed_assets", "Memo: Shaw's fixed assets in 2027E, discounted the same way", M,
+        "=[Shaw!fixed_assets@2027E]*SQRT(1+[$wacc])/(1+[$wacc])^[year_number@2027E]"),
     heading("Value per Shaw share"),
     one("net_debt_and_preferred", "Debt, leases and preferred shares, less cash, 2021E", M,
         "=[Shaw!debt@2021E]+[Shaw!leases@2021E]+[Deal!$preferred_redemption]-[Shaw!cash@2021E]"),
@@ -888,7 +892,7 @@ def check_rows(scenario_count, yearly):
           f"/{MILLION}*[as:shaw.buyback_price]")),
         ("adders_at_zero", "The four sensitivity adders, which must rest at 0",
          "=SUMPRODUCT(ABS([Sensitivity!$adder_cost_of_capital]:[Sensitivity!$adder_debt_rate]))", 0),
-        ("ev_paid_release", "Enterprise value paid less the release's rounded figure: fails on purpose if the offer price is changed",
+        ("ev_paid_release", "Enterprise value paid less the release's rounded figure: fails on purpose if the offer price moves by more than about a dollar",
          "=[Deal!$ev_paid]-[fact:Deal.transaction_value_approx.2021-03-15]", "=[as:check.transaction_value_tolerance]"),
         ("merged_revenue", "Merged revenue less Rogers and Shaw, all years", merged_gap("revenue")),
         ("merged_ebitda", "Merged EBITDA without synergies less Rogers and Shaw, all years",
@@ -1296,8 +1300,8 @@ def write_scenarios(book, scenarios):
         ws.cell(head + 1, i).border = Border(bottom=THIN)
     book.put(ws, f"B{head + 3 + count}", "Slower growth and the bad case hit Rogers alone too. Accretion compares the merged "
              "company with that weaker Rogers,", color="595959")
-    book.put(ws, f"B{head + 4 + count}", "so a high accretion there doesn't mean a good deal. Net value and return are the "
-             "columns to compare.", color="595959")
+    book.put(ws, f"B{head + 4 + count}", "so a high accretion there doesn't mean a good deal. Compare net value, and compare "
+             "the return with the cost of capital in the same row.", color="595959")
     # A data table reads its steps from the column on its left, so the names are results too.
     ws[f"B{head + 2}"] = DataTableFormula(ref=f"B{head + 2}:{end}{head + 1 + count}", r1="D4")
 
@@ -1434,7 +1438,7 @@ def write_cover(book):
           for year in ("2022E", "2023E")),
         ('="2024E, deal debt at "&TEXT([ProForma!$deal_debt_rate],"0.00%")', "ratio", accretion("accretion", "2024E"),
          accretion("accretion_no_synergies", "2024E"),
-         '="The base rate, "&TEXT([as:deal.debt_rate],"0.0%")&", is the banks\' cost of debt for Shaw, not a Rogers quote"'),
+         '="The base rate, "&TEXT([as:deal.debt_rate],"0.0%")&", is the higher of the two banks\' debt costs for Shaw, not a Rogers quote"'),
         ('="2024E, deal debt at "&TEXT([as:rogers.debt_rate],"0.00%")', "ratio",
          ("=[Sensitivity!rate_rogers@=D]", PERCENT), ("=[Sensitivity!rate_rogers@=E]", PERCENT),
          "Rogers' own average rate in 2020"),
@@ -1455,7 +1459,12 @@ def write_cover(book):
         ("Closing is assumed at the start of 2022 (the release says the first half), and values are at that date. Shaw's year "
         "to August stands in for the calendar year."),
         "Rogers alone puts all its spare cash into repaying debt.",
-        ('="Shaw\'s debt comes over at book value. At fair value, goodwill would be "'
+        ('="From 2022E to 2027E Shaw spends less than its depreciation, as its guidance for 2021 implies. Spending the same as '
+         'depreciation would take "&TEXT(-SUMPRODUCT([Shaw!depreciation@2022E:2027E]-[Shaw!capex@2022E:2027E]'
+         '-[Shaw!lease_principal@2022E:2027E],[DCF!discount_factor@2022E:2027E]),"#,##0")&" off net value."'),
+        ('="Dividends over free cash flow leave out integration costs. After those, the 2023E figure is "'
+         '&TEXT(-[ProForma!dividends@2023E]/([ProForma!free_cash_flow@2023E]+[ProForma!integration@2023E]),"0.0%")&"."'),
+        ('="Shaw\'s debt comes over at book value. At its fair value in August 2020, goodwill would be "'
         '&TEXT([Deal!$goodwill_debt_at_fair_value],"#,##0")&" instead of "&TEXT([Deal!$goodwill],"#,##0")'
          '&", and net value up to "&TEXT([Deal!$goodwill_debt_at_fair_value]-[Deal!$goodwill],"#,##0")&" lower."'),
         ("Shaw's restricted, performance and deferred share units are left out: $36 million at August 2020 (Shaw 2020 Annual "
@@ -1464,7 +1473,7 @@ def write_cover(book):
          "so they aren't fully comparable with Shaw's."),
         ('="The "&TEXT([fact:Deal.promise_5g_investment.2021-03-15]+[fact:Deal.promise_rural_fund.2021-03-15]'
          '+[fact:Deal.promise_extra_investment.2021-03-15],"#,##0")&" the release promises to invest isn\'t in net value. '
-         'If all of it were new, it would cost "&TEXT([Returns!$extra_investment_cost],"#,##0")&" at closing, before any tax saving."'),
+         'If all of it were new, spread over five years, it would cost "&TEXT([Returns!$extra_investment_cost],"#,##0")&" in money at closing, before any tax saving."'),
         ("The release promises not to raise wireless prices for Freedom Mobile customers for at least three years. That price "
          "freeze isn't modelled."),
         ('="The Shaw family gets "&TEXT([Deal!$new_shares]/([Rogers!shares@2021E]+[Deal!$new_shares]),"0.0%")'

@@ -289,10 +289,14 @@ def dcf(inp, lever, shaw, wacc_add=0.0, growth_add=0.0):
     terminal = multiple * shaw["2027E"]["ebitda"]
     one["pv_terminal_multiple"] = terminal / (1 + rate) ** 6
     one["ev_multiple"] = pv + one["pv_terminal_multiple"]
-    # The growth that makes the growth method, with its mid-year adjustment, give the same terminal value
-    # from the same terminal cash flow.
-    unadjusted = terminal / (1 + rate) ** 0.5
-    one["implied_growth"] = (unadjusted * rate - last) / (unadjusted + last)
+    # The growth that makes the growth method give the same terminal value, with the cash flow
+    # paying for that growth. Found by halving, because the value only rises with growth.
+    low, high = -0.5, rate - 1e-9
+    for _ in range(100):
+        g = (low + high) / 2
+        value = terminal_cash_flow(inp, shaw["2027E"], g) * (1 + g) / (rate - g) * (1 + rate) ** 0.5
+        low, high = (g, high) if value < terminal else (low, g)
+    one["implied_growth"] = g
 
     one["net_debt_and_preferred"] = net_debt_and_preferred(inp, shaw["2021E"])
     one["equity_value"] = one["ev_growth"] - one["net_debt_and_preferred"]

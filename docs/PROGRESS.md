@@ -30,8 +30,12 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - Base case: net value 8,815 (growth) or 10,207 (multiple); -3,791 or -2,399 without synergies; break-even about 340 or 230 a year; Shaw 33.34 or 36.12 a share against 40.50; 2022E/23E/24E accretion -12.6% / +10.6% / +30.6%.
 - Every source document is downloaded and matches its checksum. The later ones are unopened.
 
+- Round 3 re-check (new Opus agent): **freeze**, no blockers. Its rebuild of the valuation matched all 7 scenarios. Corrected after it: the growth rate implied by the multiple (1.32% to 1.41%, the reviewer's own figure; nothing reads that cell) and seven sentences. No headline number changed. Compare: 1,243 cells, 0 misses.
+- Known and left alone, because three rounds are the limit: working capital after 2027 grows at 2027's rate (net value about 25 too high), and the workbook's own checks don't catch every wrong input (for example fees of 10%). `checker/compare.py` does, because it reads the inputs from the CSV files.
+- **Frozen:** tag `announcement-day`. `tests/test_freeze.py` checks the files against it.
+
 ## In progress
-- Round 3 re-check by a new Opus agent: freeze or not.
+- E3: figures from the later reports into `data/facts_later.csv`.
 
 ## Next
-- Tag `announcement-day` and add the test that the frozen file matches the tag. Then later results, final workbook, deck, memo, Power BI files, site, P1.
+- Receipt sheets and checker for them, final workbook with the macro, deck, memo, Power BI files, site, P1.

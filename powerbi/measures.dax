@@ -1,0 +1,35 @@
+// Table: Basis. One measure per block. scripts/build_powerbi.py loads these into Excel's Data Model and tests them.
+// Every peer measure averages over the peers picked in a slicer, so one peer gives that peer's answer.
+
+Cost Test =
+AVERAGEX(Peer, SUM(Basis[combined_costs_2022]) * (1 + Peer[cost_growth]) - SUM(Basis[actual_costs_2024]))
+
+Margin Test =
+AVERAGEX(Peer, (SUM(Basis[actual_ebitda_2024]) / SUM(Basis[actual_revenue_2024]) - SUM(Basis[combined_ebitda_2022]) / SUM(Basis[combined_revenue_2022]) - Peer[margin_change]) * SUM(Basis[actual_revenue_2024]))
+
+Saving Verdict =
+IF(MIN([Cost Test], [Margin Test]) >= SUM(Basis[promised_savings]), "visible in the accounts", IF(MIN([Cost Test], [Margin Test]) > 0, "partly visible", "not visible"))
+
+Share Of Promise In Costs =
+DIVIDE([Cost Test], SUM(Basis[promised_savings]))
+
+Extra EBITDA =
+AVERAGEX(Peer, SUM(Basis[actual_ebitda_2024]) - SUM(Basis[rogers_ebitda_2022]) * (1 + Peer[ebitda_growth]))
+
+Deal Return =
+DIVIDE(([Extra EBITDA] - SUM(Basis[shaw_depreciation])) * (1 - SUM(Basis[tax_rate])), SUM(Basis[price]))
+
+Deal Return After All Depreciation =
+DIVIDE(([Extra EBITDA] - SUM(Basis[shaw_depreciation]) - SUM(Basis[left_out_depreciation])) * (1 - SUM(Basis[tax_rate])), SUM(Basis[price]))
+
+Gap To Cost Of Capital =
+[Deal Return After All Depreciation] - SUM(Basis[cost_of_capital_low])
+
+Actual Less Forecast =
+CALCULATE(SUM(Forecast[value]), Forecast[version] = "actual") - CALCULATE(SUM(Forecast[value]), Forecast[version] = "without_wireless")
+
+Actual Less Forecast Share =
+DIVIDE([Actual Less Forecast], CALCULATE(SUM(Forecast[value]), Forecast[version] = "without_wireless"))
+
+Facts With A Page =
+CALCULATE(COUNTROWS(Fact), Fact[pdf_page] > 0)

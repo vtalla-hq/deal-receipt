@@ -78,7 +78,7 @@ def typed_numbers(formulas):
         if isinstance(cell.value, str) and cell.value.startswith("="):
             found += [f"{sheet}!{cell.coordinate} {t.value}" for t in Tokenizer(cell.value).items
                       if t.type == "OPERAND" and t.subtype == "NUMBER" and float(t.value) not in ALLOWED]
-        elif number(cell.value) and cell.value not in (0, 1) and sheet != "Inputs" \
+        elif number(cell.value) and cell.value not in (0, 1) and sheet not in ("Inputs", "Results") \
                 and (sheet, cell.coordinate) not in results:
             found.append(f"{sheet}!{cell.coordinate} {cell.value}")
     return found

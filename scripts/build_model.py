@@ -907,6 +907,10 @@ def check_rows(scenario_count, yearly):
 
 # ---------------------------------------------------------------- writing
 
+# later, title, page and period: the final workbook's figures on Results, and where each was printed.
+REFERENCES = ("fact", "as", "list", "lever", "later", "title", "page", "period")
+
+
 class Book:
     def __init__(self):
         self.wb = Workbook()
@@ -981,7 +985,7 @@ class Book:
         def one_reference(match):
             token = match[1]
             kind, _, name = token.partition(":")
-            if kind in ("fact", "as", "list", "lever"):
+            if kind in REFERENCES:
                 return self.inputs[f"{kind}:{name.replace('#', year[:4])}"]
             if kind == "series":
                 ids, periods, values = self.inputs["columns"]
@@ -1008,6 +1012,7 @@ class Book:
         return re.sub(r"(\w+!)(\$?[A-Z]+\$?\d+):\1", r"\1\2:", text)
 
     def finish(self):
+        self.wb.calculation.fullCalcOnLoad = True
         for ws, ref, text, color in self.pending:
             formula = self.resolve(ws.title, ref, text)
             ws[ref].value = formula
@@ -1495,7 +1500,8 @@ def write_cover(book):
              "says otherwise. Costs, taxes, spending and dividends are negative.")
 
 
-def build():
+def announcement_book():
+    """The 13 announcement-day sheets, with formulas still waiting for Book.finish."""
     facts, assumptions = read("facts_announcement.csv"), read("assumptions.csv")
     scenarios, sources = read("scenarios.csv"), read("sources.csv")
     notes = {f["line"].removesuffix("_ev"): f["note"].split(";")[0] for f in facts
@@ -1521,8 +1527,12 @@ def build():
     write_sensitivity(book, scenarios)
     write_scenarios(book, scenarios)
     write_checks(book, check_rows(len(scenarios), sorted({a["id"] for a in assumptions if a["period"].endswith("E")})))
+    return book
+
+
+def build():
+    book = announcement_book()
     book.finish()
-    book.wb.calculation.fullCalcOnLoad = True
     return book.wb
 
 

@@ -1,0 +1,19 @@
+line,label,unit,version,value
+revenue,Revenue,CAD millions,forecast,21766.061818447037
+revenue,Revenue,CAD millions,without_wireless,20194.958904847037
+revenue,Revenue,CAD millions,actual,20604
+operating_costs,Operating costs,CAD millions,forecast,11465.482134192787
+operating_costs,Operating costs,CAD millions,without_wireless,10428.554211216788
+operating_costs,Operating costs,CAD millions,actual,10987
+ebitda,Adjusted EBITDA,CAD millions,forecast,10300.57968425425
+ebitda,Adjusted EBITDA,CAD millions,without_wireless,9766.40469363025
+ebitda,Adjusted EBITDA,CAD millions,actual,9617
+margin,Adjusted EBITDA margin,ratio,forecast,0.4732403946185785
+margin,Adjusted EBITDA margin,ratio,without_wireless,0.48360606920008103
+margin,Adjusted EBITDA margin,ratio,actual,0.46675402834401086
+capex,Capital spending,CAD millions,forecast,3892.6685302681035
+capex,Capital spending,CAD millions,without_wireless,3602.1002089069048
+capex,Capital spending,CAD millions,actual,4041
+depreciation,Depreciation and amortization,CAD millions,forecast,4390.589602493648
+depreciation,Depreciation and amortization,CAD millions,without_wireless,4036.9679553970695
+depreciation,Depreciation and amortization,CAD millions,actual,4616

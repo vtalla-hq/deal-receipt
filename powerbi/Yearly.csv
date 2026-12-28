@@ -1,0 +1,37 @@
+line,label,unit,year,value
+actual_revenue,Revenue,CAD millions,FY2022,15396
+actual_revenue,Revenue,CAD millions,FY2023,19308
+actual_revenue,Revenue,CAD millions,FY2024,20604
+actual_revenue,Revenue,CAD millions,FY2025,21712
+actual_ebitda,Adjusted EBITDA,CAD millions,FY2022,6393
+actual_ebitda,Adjusted EBITDA,CAD millions,FY2023,8581
+actual_ebitda,Adjusted EBITDA,CAD millions,FY2024,9617
+actual_ebitda,Adjusted EBITDA,CAD millions,FY2025,9820
+actual_margin,Adjusted EBITDA margin,ratio,FY2022,0.4152377240841777
+actual_margin,Adjusted EBITDA margin,ratio,FY2023,0.44442718044333956
+actual_margin,Adjusted EBITDA margin,ratio,FY2024,0.46675402834401086
+actual_margin,Adjusted EBITDA margin,ratio,FY2025,0.45228445099484155
+actual_eps,"Earnings per share, as reported",CAD per share,FY2022,3.33
+actual_eps,"Earnings per share, as reported",CAD per share,FY2023,1.62
+actual_eps,"Earnings per share, as reported",CAD per share,FY2024,3.25
+actual_eps,"Earnings per share, as reported",CAD per share,FY2025,12.77
+actual_eps_adjusted,"Earnings per share, adjusted",CAD per share,FY2022,3.79
+actual_eps_adjusted,"Earnings per share, adjusted",CAD per share,FY2023,4.6
+actual_eps_adjusted,"Earnings per share, adjusted",CAD per share,FY2024,5.09
+actual_eps_adjusted,"Earnings per share, adjusted",CAD per share,FY2025,5.04
+actual_cash_flow_per_share,Operating cash flow per share,CAD per share,FY2022,8.897029702970297
+actual_cash_flow_per_share,Operating cash flow per share,CAD per share,FY2023,9.982791586998088
+actual_cash_flow_per_share,Operating cash flow per share,CAD per share,FY2024,10.636704119850187
+actual_cash_flow_per_share,Operating cash flow per share,CAD per share,FY2025,11.22037037037037
+actual_leverage,"Net debt over adjusted EBITDA, as printed",multiple,FY2022,3.3
+actual_leverage,"Net debt over adjusted EBITDA, as printed",multiple,FY2023,5
+actual_leverage,"Net debt over adjusted EBITDA, as printed",multiple,FY2024,4.5
+actual_leverage,"Net debt over adjusted EBITDA, as printed",multiple,FY2025,4
+actual_return_on_capital,"Return on invested capital, after tax",ratio,FY2022,0.08387885383743812
+actual_return_on_capital,"Return on invested capital, after tax",ratio,FY2023,0.05994055217185164
+actual_return_on_capital,"Return on invested capital, after tax",ratio,FY2024,0.06450588049984249
+actual_return_on_capital,"Return on invested capital, after tax",ratio,FY2025,0.05510095652433029
+actual_borrowing_rate,Rogers' average borrowing rate,ratio,FY2022,0.045
+actual_borrowing_rate,Rogers' average borrowing rate,ratio,FY2023,0.0485
+actual_borrowing_rate,Rogers' average borrowing rate,ratio,FY2024,0.0461
+actual_borrowing_rate,Rogers' average borrowing rate,ratio,FY2025,0.0478

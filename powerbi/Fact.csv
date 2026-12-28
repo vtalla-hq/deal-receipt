@@ -1,0 +1,1136 @@
+entity,statement,line,period,value,unit,doc_id,pdf_page
+Shaw,balance,cash,FY2020,763.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,cash,FY2019,1446.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,accounts_receivable,FY2020,268.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,accounts_receivable,FY2019,287.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,inventories,FY2020,60.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,inventories,FY2019,86.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,other_current_assets,FY2020,277.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,other_current_assets,FY2019,291.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,contract_assets_current,FY2020,132.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,contract_assets_current,FY2019,106.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_current_assets,FY2020,1500.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_current_assets,FY2019,2216.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,investments,FY2020,42.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,investments,FY2019,37.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,ppe,FY2020,6142.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,ppe,FY2019,4883.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,other_long_term_assets,FY2020,163.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,other_long_term_assets,FY2019,195.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,deferred_tax_assets,FY2020,1.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,deferred_tax_assets,FY2019,4.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,intangibles,FY2020,7997.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,intangibles,FY2019,7979.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,goodwill,FY2020,280.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,goodwill,FY2019,280.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,contract_assets_long_term,FY2020,40.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,contract_assets_long_term,FY2019,52.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_assets,FY2020,16165.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_assets,FY2019,15646.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,short_term_borrowings,FY2020,200.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,short_term_borrowings,FY2019,40.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,accounts_payable,FY2020,999.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,accounts_payable,FY2019,1015.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,provisions_current,FY2020,101.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,provisions_current,FY2019,224.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,income_tax_payable,FY2020,57.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,income_tax_payable,FY2019,82.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,contract_liabilities_current,FY2020,211.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,contract_liabilities_current,FY2019,223.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,long_term_debt_current,FY2020,1.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,long_term_debt_current,FY2019,1251.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,lease_liabilities_current,FY2020,113.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,lease_liabilities_current,FY2019,0.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,derivatives_current,FY2020,6.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,derivatives_current,FY2019,0.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_current_liabilities,FY2020,1688.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_current_liabilities,FY2019,2835.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,long_term_debt,FY2020,4547.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,long_term_debt,FY2019,4057.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,lease_liabilities,FY2020,1157.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,lease_liabilities,FY2019,0.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,other_long_term_liabilities,FY2020,72.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,other_long_term_liabilities,FY2019,75.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,provisions_long_term,FY2020,80.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,provisions_long_term,FY2019,79.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,deferred_credits,FY2020,406.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,deferred_credits,FY2019,425.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,contract_liabilities_long_term,FY2020,14.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,contract_liabilities_long_term,FY2019,15.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,deferred_tax_liabilities,FY2020,1968.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,deferred_tax_liabilities,FY2019,1875.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_liabilities,FY2020,9932.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_liabilities,FY2019,9361.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,equity_shareholders,FY2020,6233.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,equity_shareholders,FY2019,6282.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,non_controlling_interests,FY2020,0.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,non_controlling_interests,FY2019,3.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_equity,FY2020,6233.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_equity,FY2019,6285.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_liabilities_and_equity,FY2020,16165.0,CAD millions,SHAW_AR20,85.0
+Shaw,balance,total_liabilities_and_equity,FY2019,15646.0,CAD millions,SHAW_AR20,85.0
+Shaw,income,revenue,FY2020,5407.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,revenue,FY2019,5340.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,operating_costs,FY2020,-3016.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,operating_costs,FY2019,-3186.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,restructuring,FY2020,-14.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,restructuring,FY2019,9.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,amortization_equipment_revenue,FY2020,16.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,amortization_equipment_revenue,FY2019,21.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,amortization_equipment_costs,FY2020,-65.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,amortization_equipment_costs,FY2019,-85.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,depreciation_amortization,FY2020,-1168.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,depreciation_amortization,FY2019,-974.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,operating_income,FY2020,1160.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,operating_income,FY2019,1125.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,financing_cost_amortization,FY2020,-3.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,financing_cost_amortization,FY2019,-3.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,interest,FY2020,-274.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,interest,FY2019,-258.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,equity_income,FY2020,0.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,equity_income,FY2019,46.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,loss_on_associate,FY2020,0.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,loss_on_associate,FY2019,-109.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,other_gains,FY2020,-16.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,other_gains,FY2019,50.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,pretax_income,FY2020,867.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,pretax_income,FY2019,851.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,current_tax,FY2020,-120.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,current_tax,FY2019,-114.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,deferred_tax,FY2020,-59.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,deferred_tax,FY2019,-4.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,net_income,FY2020,688.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,net_income,FY2019,733.0,CAD millions,SHAW_AR20,86.0
+Shaw,income,eps_basic,FY2020,1.32,CAD per share,SHAW_AR20,86.0
+Shaw,income,eps_basic,FY2019,1.41,CAD per share,SHAW_AR20,86.0
+Shaw,cash_flow,funds_flow,FY2020,1989.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,funds_flow,FY2019,1777.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,working_capital,FY2020,-69.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,working_capital,FY2019,-209.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,operating_cash_flow,FY2020,1920.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,operating_cash_flow,FY2019,1568.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,capex_ppe,FY2020,-970.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,capex_ppe,FY2019,-1109.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,equipment_costs_net,FY2020,-31.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,equipment_costs_net,FY2019,-42.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,capex_intangibles,FY2020,-150.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,capex_intangibles,FY2019,-147.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,sale_non_core,FY2020,0.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,sale_non_core,FY2019,40.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,spectrum,FY2020,0.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,spectrum,FY2019,-492.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,sale_investments,FY2020,0.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,sale_investments,FY2019,551.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,investments_net,FY2020,-5.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,investments_net,FY2019,7.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,ppe_disposals,FY2020,2.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,ppe_disposals,FY2019,59.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,investing_cash_flow,FY2020,-1154.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,investing_cash_flow,FY2019,-1133.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,short_term_borrowings_change,FY2020,160.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,short_term_borrowings_change,FY2019,0.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,debt_issued,FY2020,1300.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,debt_issued,FY2019,1000.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,debt_repaid,FY2020,-2068.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,debt_repaid,FY2019,0.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,debt_costs,FY2020,-14.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,debt_costs,FY2019,-9.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,lease_payments,FY2020,-112.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,lease_payments,FY2019,0.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,shares_issued,FY2020,9.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,shares_issued,FY2019,35.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,shares_repurchased,FY2020,-140.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,shares_repurchased,FY2019,0.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,common_dividends,FY2020,-573.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,common_dividends,FY2019,-389.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,preferred_dividends,FY2020,-9.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,preferred_dividends,FY2019,-9.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,nci_distributions,FY2020,-2.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,nci_distributions,FY2019,0.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,financing_other,FY2020,0.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,financing_other,FY2019,-1.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,financing_cash_flow,FY2020,-1449.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,financing_cash_flow,FY2019,627.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,change_in_cash,FY2020,-683.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,change_in_cash,FY2019,1062.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,cash_opening,FY2020,1446.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,cash_opening,FY2019,384.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,cash_closing,FY2020,763.0,CAD millions,SHAW_AR20,89.0
+Shaw,cash_flow,cash_closing,FY2019,1446.0,CAD millions,SHAW_AR20,89.0
+Shaw,segment,revenue_wireline,FY2020,4250.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,revenue_wireline,FY2019,4300.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,revenue_wireless,FY2020,1166.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,revenue_wireless,FY2019,1047.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,revenue_eliminations,FY2020,-9.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,revenue_eliminations,FY2019,-7.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,adjusted_ebitda_wireline,FY2020,2054.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,adjusted_ebitda_wireline,FY2019,1955.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,adjusted_ebitda_wireless,FY2020,337.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,adjusted_ebitda_wireless,FY2019,199.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,adjusted_ebitda,FY2020,2391.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,adjusted_ebitda,FY2019,2154.0,CAD millions,SHAW_AR20,123.0
+Shaw,segment,capex_wireline,FY2020,815.0,CAD millions,SHAW_AR20,124.0
+Shaw,segment,capex_wireline,FY2019,827.0,CAD millions,SHAW_AR20,124.0
+Shaw,segment,capex_wireless,FY2020,296.0,CAD millions,SHAW_AR20,124.0
+Shaw,segment,capex_wireless,FY2019,385.0,CAD millions,SHAW_AR20,124.0
+Shaw,segment,capex_total,FY2020,1111.0,CAD millions,SHAW_AR20,124.0
+Shaw,segment,capex_total,FY2019,1212.0,CAD millions,SHAW_AR20,124.0
+Shaw,notes,broadcast_licences,FY2020,5029.0,CAD millions,SHAW_AR20,106.0
+Shaw,notes,broadcast_licences,FY2019,5029.0,CAD millions,SHAW_AR20,106.0
+Shaw,notes,spectrum_licences,FY2020,2445.0,CAD millions,SHAW_AR20,106.0
+Shaw,notes,spectrum_licences,FY2019,2445.0,CAD millions,SHAW_AR20,106.0
+Shaw,notes,software,FY2020,479.0,CAD millions,SHAW_AR20,106.0
+Shaw,notes,software,FY2019,451.0,CAD millions,SHAW_AR20,106.0
+Shaw,notes,customer_relationships,FY2020,44.0,CAD millions,SHAW_AR20,106.0
+Shaw,notes,customer_relationships,FY2019,54.0,CAD millions,SHAW_AR20,106.0
+Shaw,notes,ppe_excl_right_of_use,FY2020,4896.0,CAD millions,SHAW_AR20,105.0
+Shaw,notes,ppe_excl_right_of_use,FY2019,4883.0,CAD millions,SHAW_AR20,105.0
+Shaw,notes,right_of_use_assets,FY2020,1246.0,CAD millions,SHAW_AR20,105.0
+Shaw,notes,right_of_use_assets,FY2019,0.0,CAD millions,SHAW_AR20,105.0
+Shaw,notes,debt_at_maturity,FY2020,4599.0,CAD millions,SHAW_AR20,110.0
+Shaw,notes,debt_at_maturity,FY2019,5350.0,CAD millions,SHAW_AR20,110.0
+Shaw,notes,preferred_series_a,FY2020,245.0,CAD millions,SHAW_AR20,113.0
+Shaw,notes,preferred_series_a,FY2019,245.0,CAD millions,SHAW_AR20,113.0
+Shaw,notes,preferred_series_b,FY2020,48.0,CAD millions,SHAW_AR20,113.0
+Shaw,notes,preferred_series_b,FY2019,48.0,CAD millions,SHAW_AR20,113.0
+Shaw,notes,interest_long_term_debt,FY2020,224.0,CAD millions,SHAW_AR20,111.0
+Shaw,notes,interest_long_term_debt,FY2019,280.0,CAD millions,SHAW_AR20,111.0
+Shaw,notes,interest_leases,FY2020,44.0,CAD millions,SHAW_AR20,111.0
+Shaw,notes,interest_leases,FY2019,0.0,CAD millions,SHAW_AR20,111.0
+Shaw,notes,statutory_tax_rate,FY2020,0.263,ratio,SHAW_AR20,122.0
+Shaw,notes,statutory_tax_rate,FY2019,0.268,ratio,SHAW_AR20,122.0
+Shaw,impairment,post_tax_discount_rate_cable,FY2020,0.06,ratio,SHAW_AR20,107.0
+Shaw,impairment,post_tax_discount_rate_wireless,FY2020,0.07,ratio,SHAW_AR20,107.0
+Shaw,impairment,terminal_growth_cable,FY2020,0.005,ratio,SHAW_AR20,107.0
+Shaw,impairment,terminal_growth_wireless,FY2020,0.01,ratio,SHAW_AR20,107.0
+Shaw,guidance,capex_guidance,FY2021,1000.0,CAD millions,SHAW_AR20,14.0
+Shaw,guidance,free_cash_flow_guidance,FY2021,800.0,CAD millions,SHAW_AR20,14.0
+Shaw,shares,options_outstanding,FY2020,7358130.0,shares,SHAW_AR20,115.0
+Shaw,shares,options_exercise_price,FY2020,26.36,CAD per share,SHAW_AR20,115.0
+Shaw,shares,class_a_shares,2021-03-12,22372064.0,shares,ARRANGEMENT,110.0
+Shaw,shares,class_b_shares,2021-03-12,476237390.0,shares,ARRANGEMENT,110.0
+Deal,terms,family_cash_total,2021-03-13,917990415.0,CAD,ARRANGEMENT,96.0
+Deal,terms,family_rogers_shares,2021-03-13,23641470.4,shares,ARRANGEMENT,96.0
+Deal,terms,family_cash_per_share,2021-03-13,16.2,CAD per share,ARRANGEMENT,96.0
+Deal,terms,family_exchange_ratio,2021-03-13,0.417206775,Rogers shares per Shaw share,ARRANGEMENT,96.0
+Deal,terms,family_shaw_shares,2021-03-12,56666075.0,shares,FAIRNESS,2.0
+CIBC,cibc_wacc,cost_of_debt_pretax,2021-03-12,0.03,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,tax_rate,2021-03-12,0.263,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,risk_free_rate,2021-03-12,0.014,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,equity_risk_premium,2021-03-12,0.073,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,size_premium,2021-03-12,0.007,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,unlevered_beta,2021-03-12,0.49,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,levered_beta,2021-03-12,0.71,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,cost_of_equity,2021-03-12,0.073,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,debt_weight,2021-03-12,0.375,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,wacc,2021-03-12,0.054,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,wacc_low,2021-03-12,0.05,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,wacc_high,2021-03-12,0.06,ratio,FAIRNESS,6.0
+CIBC,cibc_wacc,terminal_multiple_low,2021-03-12,9.0,multiple,FAIRNESS,6.0
+CIBC,cibc_wacc,terminal_multiple_high,2021-03-12,10.0,multiple,FAIRNESS,6.0
+TD,td_wacc,cost_of_debt_pretax,2021-03-13,0.031,ratio,FAIRNESS,13.0
+TD,td_wacc,tax_rate,2021-03-13,0.263,ratio,FAIRNESS,13.0
+TD,td_wacc,risk_free_rate,2021-03-13,0.014,ratio,FAIRNESS,13.0
+TD,td_wacc,equity_risk_premium,2021-03-13,0.05,ratio,FAIRNESS,13.0
+TD,td_wacc,size_premium,2021-03-13,0.008,ratio,FAIRNESS,13.0
+TD,td_wacc,unlevered_beta,2021-03-13,0.7,ratio,FAIRNESS,13.0
+TD,td_wacc,levered_beta,2021-03-13,0.98,ratio,FAIRNESS,13.0
+TD,td_wacc,cost_of_equity,2021-03-13,0.071,ratio,FAIRNESS,13.0
+TD,td_wacc,debt_weight,2021-03-13,0.35,ratio,FAIRNESS,13.0
+TD,td_wacc,wacc,2021-03-13,0.054,ratio,FAIRNESS,13.0
+TD,td_wacc,terminal_multiple_low,2021-03-13,8.0,multiple,FAIRNESS,14.0
+TD,td_wacc,terminal_multiple_high,2021-03-13,9.0,multiple,FAIRNESS,14.0
+Precedent,precedent,dery_ev,2020-10-21,405.0,CAD millions,FAIRNESS,7.0
+Precedent,precedent,dery_ev_ebitda,2020-10-21,9.2,multiple,FAIRNESS,7.0
+Precedent,precedent,mts_ev,2016-05-02,3860.0,CAD millions,FAIRNESS,7.0
+Precedent,precedent,mts_ev_ebitda,2016-05-02,10.1,multiple,FAIRNESS,7.0
+Precedent,precedent,bell_aliant_ev,2014-07-23,10569.0,CAD millions,FAIRNESS,7.0
+Precedent,precedent,bell_aliant_ev_ebitda,2014-07-23,8.3,multiple,FAIRNESS,7.0
+Precedent,precedent,mountain_cable_ev,2013-01-14,400.0,CAD millions,FAIRNESS,7.0
+Precedent,precedent,mountain_cable_ev_ebitda,2013-01-14,10.8,multiple,FAIRNESS,7.0
+Precedent,precedent,bce_2007_ev,2007-06-30,51700.0,CAD millions,FAIRNESS,7.0
+Precedent,precedent,bce_2007_ev_ebitda,2007-06-30,7.8,multiple,FAIRNESS,7.0
+Precedent,precedent,shaw_ev,2021-03-15,26632.0,CAD millions,FAIRNESS,7.0
+Precedent,precedent,shaw_ev_ebitda,2021-03-15,10.9,multiple,FAIRNESS,7.0
+Deal,terms,offer_price,2021-03-15,40.5,CAD per share,RELEASE,1.0
+Deal,terms,equity_value_approx,2021-03-15,20000.0,CAD millions,RELEASE,1.0
+Deal,terms,transaction_value_approx,2021-03-15,26000.0,CAD millions,RELEASE,1.0
+Deal,terms,shaw_debt_approx,2021-03-15,6000.0,CAD millions,RELEASE,1.0
+Deal,terms,ev_ebitda_2021e,2021-03-15,10.7,multiple,RELEASE,1.0
+Deal,terms,ev_ebitda_2021e_after_synergies,2021-03-15,7.6,multiple,RELEASE,1.0
+Deal,terms,premium_class_b,2021-03-15,0.7,ratio,RELEASE,1.0
+Deal,promise,promise_synergies,2021-03-15,1000.0,CAD millions per year,RELEASE,1.0
+Deal,promise,promise_leverage_at_close,2021-03-15,5.0,multiple,RELEASE,1.0
+Deal,promise,promise_payout_ratio,2021-03-15,0.3,ratio,RELEASE,1.0
+Deal,promise,promise_accretive_year,2021-03-15,1.0,year after closing,RELEASE,1.0
+Deal,terms,expected_close_latest,2021-03-15,2022.5,year,RELEASE,1.0
+Shaw,shares,dividend_per_class_b_share,FY2020,1.185,CAD per share,SHAW_AR20,118.0
+Shaw,shares,preferred_redemption_price,FY2020,25.0,CAD per share,SHAW_AR20,114.0
+Rogers,income,revenue,FY2020,13916.0,CAD millions,RCI_AR20,99.0
+Rogers,income,revenue,FY2019,15073.0,CAD millions,RCI_AR20,99.0
+Rogers,income,operating_costs,FY2020,-8059.0,CAD millions,RCI_AR20,99.0
+Rogers,income,operating_costs,FY2019,-8861.0,CAD millions,RCI_AR20,99.0
+Rogers,income,depreciation_amortization,FY2020,-2618.0,CAD millions,RCI_AR20,99.0
+Rogers,income,depreciation_amortization,FY2019,-2488.0,CAD millions,RCI_AR20,99.0
+Rogers,income,restructuring,FY2020,-185.0,CAD millions,RCI_AR20,99.0
+Rogers,income,restructuring,FY2019,-139.0,CAD millions,RCI_AR20,99.0
+Rogers,income,finance_costs,FY2020,-881.0,CAD millions,RCI_AR20,99.0
+Rogers,income,finance_costs,FY2019,-840.0,CAD millions,RCI_AR20,99.0
+Rogers,income,other_income_expense,FY2020,-1.0,CAD millions,RCI_AR20,99.0
+Rogers,income,other_income_expense,FY2019,10.0,CAD millions,RCI_AR20,99.0
+Rogers,income,pretax_income,FY2020,2172.0,CAD millions,RCI_AR20,99.0
+Rogers,income,pretax_income,FY2019,2755.0,CAD millions,RCI_AR20,99.0
+Rogers,income,income_tax,FY2020,-580.0,CAD millions,RCI_AR20,99.0
+Rogers,income,income_tax,FY2019,-712.0,CAD millions,RCI_AR20,99.0
+Rogers,income,net_income,FY2020,1592.0,CAD millions,RCI_AR20,99.0
+Rogers,income,net_income,FY2019,2043.0,CAD millions,RCI_AR20,99.0
+Rogers,income,eps_basic,FY2020,3.15,CAD per share,RCI_AR20,99.0
+Rogers,income,eps_basic,FY2019,3.99,CAD per share,RCI_AR20,99.0
+Rogers,balance,cash,FY2020,2484.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,cash,FY2019,494.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,accounts_receivable,FY2020,2856.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,accounts_receivable,FY2019,2376.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,inventories,FY2020,479.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,inventories,FY2019,460.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,contract_assets_current,FY2020,533.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,contract_assets_current,FY2019,1234.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,other_current_assets,FY2020,516.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,other_current_assets,FY2019,452.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,derivatives_current_assets,FY2020,61.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,derivatives_current_assets,FY2019,101.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_current_assets,FY2020,6929.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_current_assets,FY2019,5117.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,ppe,FY2020,14018.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,ppe,FY2019,13934.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,intangibles,FY2020,8926.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,intangibles,FY2019,8905.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,investments,FY2020,2536.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,investments,FY2019,2830.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,derivatives_long_term_assets,FY2020,1378.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,derivatives_long_term_assets,FY2019,1478.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,financing_receivables,FY2020,748.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,financing_receivables,FY2019,76.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,other_long_term_assets,FY2020,346.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,other_long_term_assets,FY2019,756.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,goodwill,FY2020,3973.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,goodwill,FY2019,3923.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_assets,FY2020,38854.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_assets,FY2019,37019.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,short_term_borrowings,FY2020,1221.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,short_term_borrowings,FY2019,2238.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,accounts_payable,FY2020,2714.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,accounts_payable,FY2019,3033.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,income_tax_payable,FY2020,344.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,income_tax_payable,FY2019,48.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,other_current_liabilities,FY2020,243.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,other_current_liabilities,FY2019,191.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,contract_liabilities_current,FY2020,336.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,contract_liabilities_current,FY2019,224.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,long_term_debt_current,FY2020,1450.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,long_term_debt_current,FY2019,0.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,lease_liabilities_current,FY2020,278.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,lease_liabilities_current,FY2019,230.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_current_liabilities,FY2020,6586.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_current_liabilities,FY2019,5964.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,provisions_long_term,FY2020,42.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,provisions_long_term,FY2019,36.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,long_term_debt,FY2020,16751.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,long_term_debt,FY2019,15967.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,lease_liabilities,FY2020,1557.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,lease_liabilities,FY2019,1495.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,other_long_term_liabilities,FY2020,1149.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,other_long_term_liabilities,FY2019,704.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,deferred_tax_liabilities,FY2020,3196.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,deferred_tax_liabilities,FY2019,3437.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_liabilities,FY2020,29281.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_liabilities,FY2019,27603.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_equity,FY2020,9573.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_equity,FY2019,9416.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_liabilities_and_equity,FY2020,38854.0,CAD millions,RCI_AR20,101.0
+Rogers,balance,total_liabilities_and_equity,FY2019,37019.0,CAD millions,RCI_AR20,101.0
+Rogers,cash_flow,cash_before_working_capital,FY2020,5880.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,cash_before_working_capital,FY2019,6167.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,working_capital,FY2020,-333.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,working_capital,FY2019,-462.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,income_taxes_paid,FY2020,-418.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,income_taxes_paid,FY2019,-400.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,interest_paid,FY2020,-808.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,interest_paid,FY2019,-779.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,operating_cash_flow,FY2020,4321.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,operating_cash_flow,FY2019,4526.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,capital_expenditures,FY2020,-2312.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,capital_expenditures,FY2019,-2807.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,program_rights,FY2020,-57.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,program_rights,FY2019,-60.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,investing_working_capital,FY2020,-37.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,investing_working_capital,FY2019,-35.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,acquisitions,FY2020,-103.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,acquisitions,FY2019,-1731.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,investing_other,FY2020,-49.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,investing_other,FY2019,21.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,investing_cash_flow,FY2020,-2558.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,investing_cash_flow,FY2019,-4612.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,short_term_borrowings_change,FY2020,-1146.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,short_term_borrowings_change,FY2019,30.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,long_term_debt_issued_net,FY2020,2540.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,long_term_debt_issued_net,FY2019,2184.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,debt_derivatives_settled,FY2020,80.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,debt_derivatives_settled,FY2019,-121.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,transaction_costs,FY2020,-23.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,transaction_costs,FY2019,-61.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,lease_payments,FY2020,-213.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,lease_payments,FY2019,-167.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,shares_repurchased,FY2020,0.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,shares_repurchased,FY2019,-655.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,dividends_paid,FY2020,-1011.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,dividends_paid,FY2019,-1016.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,financing_other,FY2020,0.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,financing_other,FY2019,-19.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,financing_cash_flow,FY2020,227.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,financing_cash_flow,FY2019,175.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,change_in_cash,FY2020,1990.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,change_in_cash,FY2019,89.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,cash_opening,FY2020,494.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,cash_opening,FY2019,405.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,cash_closing,FY2020,2484.0,CAD millions,RCI_AR20,103.0
+Rogers,cash_flow,cash_closing,FY2019,494.0,CAD millions,RCI_AR20,103.0
+Rogers,leverage,long_term_debt_gross,FY2020,18373.0,CAD millions,RCI_AR20,60.0
+Rogers,leverage,long_term_debt_gross,FY2019,16130.0,CAD millions,RCI_AR20,60.0
+Rogers,leverage,net_debt_derivative_assets,FY2020,-1101.0,CAD millions,RCI_AR20,60.0
+Rogers,leverage,net_debt_derivative_assets,FY2019,-1414.0,CAD millions,RCI_AR20,60.0
+Rogers,leverage,adjusted_net_debt,FY2020,17844.0,CAD millions,RCI_AR20,60.0
+Rogers,leverage,adjusted_net_debt,FY2019,18185.0,CAD millions,RCI_AR20,60.0
+Rogers,leverage,adjusted_ebitda,FY2020,5857.0,CAD millions,RCI_AR20,60.0
+Rogers,leverage,adjusted_ebitda,FY2019,6212.0,CAD millions,RCI_AR20,60.0
+Rogers,leverage,debt_leverage_ratio,FY2020,3.0,multiple,RCI_AR20,60.0
+Rogers,leverage,debt_leverage_ratio,FY2019,2.9,multiple,RCI_AR20,60.0
+Rogers,notes,average_borrowing_rate,FY2020,0.0409,ratio,RCI_AR20,61.0
+Rogers,notes,average_borrowing_rate,FY2019,0.043,ratio,RCI_AR20,61.0
+Rogers,notes,interest_borrowings,FY2020,780.0,CAD millions,RCI_AR20,119.0
+Rogers,notes,interest_borrowings,FY2019,746.0,CAD millions,RCI_AR20,119.0
+Rogers,notes,interest_leases,FY2020,70.0,CAD millions,RCI_AR20,119.0
+Rogers,notes,interest_leases,FY2019,61.0,CAD millions,RCI_AR20,119.0
+Rogers,notes,statutory_tax_rate,FY2020,0.266,ratio,RCI_AR20,120.0
+Rogers,notes,statutory_tax_rate,FY2019,0.267,ratio,RCI_AR20,120.0
+Rogers,shares,weighted_shares_basic,FY2020,505.0,million shares,RCI_AR20,121.0
+Rogers,shares,weighted_shares_basic,FY2019,512.0,million shares,RCI_AR20,121.0
+Rogers,shares,dividend_per_share,FY2020,2.0,CAD per share,RCI_AR20,94.0
+Rogers,shares,dividend_per_share,FY2019,2.0,CAD per share,RCI_AR20,94.0
+Rogers,segment,revenue_wireless,FY2020,8530.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_wireless,FY2019,9250.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_wireless,FY2018,9200.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_wireless,FY2017,8569.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_wireless,FY2016,7916.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_cable,FY2020,3946.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_cable,FY2019,3954.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_cable,FY2018,3932.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_cable,FY2017,3894.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_cable,FY2016,3871.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_media,FY2020,1606.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_media,FY2019,2072.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_media,FY2018,2168.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_media,FY2017,2153.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_media,FY2016,2146.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_wireless,FY2020,4067.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_wireless,FY2019,4345.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_wireless,FY2018,4090.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_wireless,FY2017,3726.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_wireless,FY2016,3262.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_cable,FY2020,1935.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_cable,FY2019,1919.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_cable,FY2018,1874.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_cable,FY2017,1819.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_cable,FY2016,1773.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_media,FY2020,51.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_media,FY2019,140.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_media,FY2018,196.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_media,FY2017,127.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_media,FY2016,159.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_corporate,FY2020,-166.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_corporate,FY2019,-203.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_corporate,FY2018,-204.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_corporate,FY2017,-247.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_corporate,FY2016,-231.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_corporate,FY2020,-196.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_corporate,FY2019,-192.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_corporate,FY2018,-177.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_corporate,FY2017,-170.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_corporate,FY2016,-163.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_five_year,FY2020,13916.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_five_year,FY2019,15073.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_five_year,FY2018,15096.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_five_year,FY2017,14369.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,revenue_five_year,FY2016,13702.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_five_year,FY2020,5857.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_five_year,FY2019,6212.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_five_year,FY2018,5983.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_five_year,FY2017,5502.0,CAD millions,RCI_AR20,94.0
+Rogers,segment,adjusted_ebitda_five_year,FY2016,5031.0,CAD millions,RCI_AR20,94.0
+Shaw,shares,preferred_shares_a,FY2020,10012393.0,shares,SHAW_AR20,113.0
+Shaw,shares,preferred_shares_b,FY2020,1987607.0,shares,SHAW_AR20,113.0
+Shaw,shares,class_a_shares,FY2020,22372064.0,shares,SHAW_AR20,113.0
+Shaw,shares,class_b_shares,FY2020,490632833.0,shares,SHAW_AR20,113.0
+Shaw,notes,long_term_debt_fair_value,FY2020,5613.0,CAD millions,SHAW_AR20,130.0
+Deal,promise,promise_5g_investment,2021-03-15,2500.0,CAD millions,RELEASE,1.0
+Deal,promise,promise_rural_fund,2021-03-15,1000.0,CAD millions,RELEASE,1.0
+Deal,promise,promise_extra_investment,2021-03-15,3000.0,CAD millions,RELEASE,1.0
+Rogers,income,revenue,FY2022,15396.0,CAD millions,RCI_AR22,94.0
+Rogers,income,revenue,FY2021,14655.0,CAD millions,RCI_AR22,94.0
+Rogers,income,operating_costs,FY2022,-9003.0,CAD millions,RCI_AR22,94.0
+Rogers,income,operating_costs,FY2021,-8768.0,CAD millions,RCI_AR22,94.0
+Rogers,income,depreciation_amortization,FY2022,-2576.0,CAD millions,RCI_AR22,94.0
+Rogers,income,depreciation_amortization,FY2021,-2585.0,CAD millions,RCI_AR22,94.0
+Rogers,income,restructuring,FY2022,-310.0,CAD millions,RCI_AR22,94.0
+Rogers,income,restructuring,FY2021,-324.0,CAD millions,RCI_AR22,94.0
+Rogers,income,finance_costs,FY2022,-1233.0,CAD millions,RCI_AR22,94.0
+Rogers,income,finance_costs,FY2021,-849.0,CAD millions,RCI_AR22,94.0
+Rogers,income,other_income_expense,FY2022,15.0,CAD millions,RCI_AR22,94.0
+Rogers,income,other_income_expense,FY2021,-2.0,CAD millions,RCI_AR22,94.0
+Rogers,income,pretax_income,FY2022,2289.0,CAD millions,RCI_AR22,94.0
+Rogers,income,pretax_income,FY2021,2127.0,CAD millions,RCI_AR22,94.0
+Rogers,income,income_tax,FY2022,-609.0,CAD millions,RCI_AR22,94.0
+Rogers,income,income_tax,FY2021,-569.0,CAD millions,RCI_AR22,94.0
+Rogers,income,net_income,FY2022,1680.0,CAD millions,RCI_AR22,94.0
+Rogers,income,net_income,FY2021,1558.0,CAD millions,RCI_AR22,94.0
+Rogers,income,eps_basic,FY2022,3.33,CAD per share,RCI_AR22,94.0
+Rogers,income,eps_basic,FY2021,3.09,CAD per share,RCI_AR22,94.0
+Rogers,income,eps_diluted,FY2022,3.32,CAD per share,RCI_AR22,94.0
+Rogers,income,eps_diluted,FY2021,3.07,CAD per share,RCI_AR22,94.0
+Rogers,income,revenue,FY2023,19308.0,CAD millions,RCI_AR23,93.0
+Rogers,income,revenue,FY2022,15396.0,CAD millions,RCI_AR23,93.0
+Rogers,income,operating_costs,FY2023,-10727.0,CAD millions,RCI_AR23,93.0
+Rogers,income,operating_costs,FY2022,-9003.0,CAD millions,RCI_AR23,93.0
+Rogers,income,depreciation_amortization,FY2023,-4121.0,CAD millions,RCI_AR23,93.0
+Rogers,income,depreciation_amortization,FY2022,-2576.0,CAD millions,RCI_AR23,93.0
+Rogers,income,restructuring,FY2023,-685.0,CAD millions,RCI_AR23,93.0
+Rogers,income,restructuring,FY2022,-310.0,CAD millions,RCI_AR23,93.0
+Rogers,income,finance_costs,FY2023,-2047.0,CAD millions,RCI_AR23,93.0
+Rogers,income,finance_costs,FY2022,-1233.0,CAD millions,RCI_AR23,93.0
+Rogers,income,other_income_expense,FY2023,-362.0,CAD millions,RCI_AR23,93.0
+Rogers,income,other_income_expense,FY2022,15.0,CAD millions,RCI_AR23,93.0
+Rogers,income,pretax_income,FY2023,1366.0,CAD millions,RCI_AR23,93.0
+Rogers,income,pretax_income,FY2022,2289.0,CAD millions,RCI_AR23,93.0
+Rogers,income,income_tax,FY2023,-517.0,CAD millions,RCI_AR23,93.0
+Rogers,income,income_tax,FY2022,-609.0,CAD millions,RCI_AR23,93.0
+Rogers,income,net_income,FY2023,849.0,CAD millions,RCI_AR23,93.0
+Rogers,income,net_income,FY2022,1680.0,CAD millions,RCI_AR23,93.0
+Rogers,income,eps_basic,FY2023,1.62,CAD per share,RCI_AR23,93.0
+Rogers,income,eps_basic,FY2022,3.33,CAD per share,RCI_AR23,93.0
+Rogers,income,eps_diluted,FY2023,1.62,CAD per share,RCI_AR23,93.0
+Rogers,income,eps_diluted,FY2022,3.32,CAD per share,RCI_AR23,93.0
+Rogers,income,revenue,FY2024,20604.0,CAD millions,RCI_AR24,101.0
+Rogers,income,revenue,FY2023,19308.0,CAD millions,RCI_AR24,101.0
+Rogers,income,operating_costs,FY2024,-10987.0,CAD millions,RCI_AR24,101.0
+Rogers,income,operating_costs,FY2023,-10727.0,CAD millions,RCI_AR24,101.0
+Rogers,income,depreciation_amortization,FY2024,-4616.0,CAD millions,RCI_AR24,101.0
+Rogers,income,depreciation_amortization,FY2023,-4121.0,CAD millions,RCI_AR24,101.0
+Rogers,income,restructuring,FY2024,-406.0,CAD millions,RCI_AR24,101.0
+Rogers,income,restructuring,FY2023,-685.0,CAD millions,RCI_AR24,101.0
+Rogers,income,finance_costs,FY2024,-2295.0,CAD millions,RCI_AR24,101.0
+Rogers,income,finance_costs,FY2023,-2047.0,CAD millions,RCI_AR24,101.0
+Rogers,income,other_income_expense,FY2024,6.0,CAD millions,RCI_AR24,101.0
+Rogers,income,other_income_expense,FY2023,-362.0,CAD millions,RCI_AR24,101.0
+Rogers,income,pretax_income,FY2024,2306.0,CAD millions,RCI_AR24,101.0
+Rogers,income,pretax_income,FY2023,1366.0,CAD millions,RCI_AR24,101.0
+Rogers,income,income_tax,FY2024,-572.0,CAD millions,RCI_AR24,101.0
+Rogers,income,income_tax,FY2023,-517.0,CAD millions,RCI_AR24,101.0
+Rogers,income,net_income,FY2024,1734.0,CAD millions,RCI_AR24,101.0
+Rogers,income,net_income,FY2023,849.0,CAD millions,RCI_AR24,101.0
+Rogers,income,eps_basic,FY2024,3.25,CAD per share,RCI_AR24,101.0
+Rogers,income,eps_basic,FY2023,1.62,CAD per share,RCI_AR24,101.0
+Rogers,income,eps_diluted,FY2024,3.2,CAD per share,RCI_AR24,101.0
+Rogers,income,eps_diluted,FY2023,1.62,CAD per share,RCI_AR24,101.0
+Rogers,income,revenue,FY2025,21712.0,CAD millions,RCI_AR25,100.0
+Rogers,income,revenue,FY2024,20604.0,CAD millions,RCI_AR25,100.0
+Rogers,income,operating_costs,FY2025,-11892.0,CAD millions,RCI_AR25,100.0
+Rogers,income,operating_costs,FY2024,-10987.0,CAD millions,RCI_AR25,100.0
+Rogers,income,depreciation_amortization,FY2025,-4802.0,CAD millions,RCI_AR25,100.0
+Rogers,income,depreciation_amortization,FY2024,-4616.0,CAD millions,RCI_AR25,100.0
+Rogers,income,restructuring,FY2025,-439.0,CAD millions,RCI_AR25,100.0
+Rogers,income,restructuring,FY2024,-406.0,CAD millions,RCI_AR25,100.0
+Rogers,income,finance_costs,FY2025,-2043.0,CAD millions,RCI_AR25,100.0
+Rogers,income,finance_costs,FY2024,-2295.0,CAD millions,RCI_AR25,100.0
+Rogers,income,other_income_expense,FY2025,5021.0,CAD millions,RCI_AR25,100.0
+Rogers,income,other_income_expense,FY2024,6.0,CAD millions,RCI_AR25,100.0
+Rogers,income,pretax_income,FY2025,7626.0,CAD millions,RCI_AR25,100.0
+Rogers,income,pretax_income,FY2024,2306.0,CAD millions,RCI_AR25,100.0
+Rogers,income,income_tax,FY2025,-720.0,CAD millions,RCI_AR25,100.0
+Rogers,income,income_tax,FY2024,-572.0,CAD millions,RCI_AR25,100.0
+Rogers,income,net_income,FY2025,6906.0,CAD millions,RCI_AR25,100.0
+Rogers,income,net_income,FY2024,1734.0,CAD millions,RCI_AR25,100.0
+Rogers,income,eps_basic,FY2025,12.77,CAD per share,RCI_AR25,100.0
+Rogers,income,eps_basic,FY2024,3.25,CAD per share,RCI_AR25,100.0
+Rogers,income,eps_diluted,FY2025,12.74,CAD per share,RCI_AR25,100.0
+Rogers,income,eps_diluted,FY2024,3.2,CAD per share,RCI_AR25,100.0
+Rogers,income,gain_data_centres,FY2025,69.0,CAD millions,RCI_AR25,100.0
+Rogers,balance,cash,FY2023,800.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,cash,FY2022,463.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,accounts_receivable,FY2023,4996.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,accounts_receivable,FY2022,4184.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,inventories,FY2023,456.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,inventories,FY2022,438.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,contract_assets_current,FY2023,163.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,contract_assets_current,FY2022,111.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,other_current_assets,FY2023,1202.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,other_current_assets,FY2022,561.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,derivatives_current_assets,FY2023,80.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,derivatives_current_assets,FY2022,689.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_current_assets,FY2023,7834.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_current_assets,FY2022,19283.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,ppe,FY2023,24332.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,ppe,FY2022,15574.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,intangibles,FY2023,17896.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,intangibles,FY2022,12251.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,investments,FY2023,598.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,investments,FY2022,2088.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,derivatives_long_term_assets,FY2023,571.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,derivatives_long_term_assets,FY2022,861.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,financing_receivables,FY2023,1101.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,financing_receivables,FY2022,886.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,other_long_term_assets,FY2023,670.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,other_long_term_assets,FY2022,681.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,goodwill,FY2023,16280.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,goodwill,FY2022,4031.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_assets,FY2023,69282.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_assets,FY2022,55655.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,short_term_borrowings,FY2023,1750.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,short_term_borrowings,FY2022,2985.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,accounts_payable,FY2023,4221.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,accounts_payable,FY2022,3722.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,other_current_liabilities,FY2023,434.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,other_current_liabilities,FY2022,252.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,contract_liabilities_current,FY2023,773.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,contract_liabilities_current,FY2022,400.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,long_term_debt_current,FY2023,1100.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,long_term_debt_current,FY2022,1828.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,lease_liabilities_current,FY2023,504.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,lease_liabilities_current,FY2022,362.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_current_liabilities,FY2023,8782.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_current_liabilities,FY2022,9549.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,provisions_long_term,FY2023,54.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,provisions_long_term,FY2022,53.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,long_term_debt,FY2023,39755.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,long_term_debt,FY2022,29905.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,lease_liabilities,FY2023,2089.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,lease_liabilities,FY2022,1666.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,other_long_term_liabilities,FY2023,1783.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,other_long_term_liabilities,FY2022,738.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,deferred_tax_liabilities,FY2023,6379.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,deferred_tax_liabilities,FY2022,3652.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_liabilities,FY2023,58842.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_liabilities,FY2022,45563.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_equity,FY2023,10440.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_equity,FY2022,10092.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_liabilities_and_equity,FY2023,69282.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,total_liabilities_and_equity,FY2022,55655.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,restricted_cash,FY2022,12837.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,assets_held_for_sale,FY2023,137.0,CAD millions,RCI_AR23,95.0
+Rogers,balance,cash,FY2024,898.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,cash,FY2023,800.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,accounts_receivable,FY2024,5478.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,accounts_receivable,FY2023,4996.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,inventories,FY2024,641.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,inventories,FY2023,456.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,contract_assets_current,FY2024,171.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,contract_assets_current,FY2023,163.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,other_current_assets,FY2024,849.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,other_current_assets,FY2023,1202.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,derivatives_current_assets,FY2024,336.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,derivatives_current_assets,FY2023,80.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_current_assets,FY2024,8373.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_current_assets,FY2023,7834.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,ppe,FY2024,25072.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,ppe,FY2023,24332.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,intangibles,FY2024,17858.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,intangibles,FY2023,17896.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,investments,FY2024,615.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,investments,FY2023,598.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,derivatives_long_term_assets,FY2024,997.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,derivatives_long_term_assets,FY2023,571.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,financing_receivables,FY2024,1189.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,financing_receivables,FY2023,1101.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,other_long_term_assets,FY2024,1027.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,other_long_term_assets,FY2023,670.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,goodwill,FY2024,16280.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,goodwill,FY2023,16280.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_assets,FY2024,71411.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_assets,FY2023,69282.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,short_term_borrowings,FY2024,2959.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,short_term_borrowings,FY2023,1750.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,accounts_payable,FY2024,4059.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,accounts_payable,FY2023,4221.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,other_current_liabilities,FY2024,482.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,other_current_liabilities,FY2023,434.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,contract_liabilities_current,FY2024,800.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,contract_liabilities_current,FY2023,773.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,long_term_debt_current,FY2024,3696.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,long_term_debt_current,FY2023,1100.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,lease_liabilities_current,FY2024,587.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,lease_liabilities_current,FY2023,504.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_current_liabilities,FY2024,12609.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_current_liabilities,FY2023,8782.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,provisions_long_term,FY2024,61.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,provisions_long_term,FY2023,54.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,long_term_debt,FY2024,38200.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,long_term_debt,FY2023,39755.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,lease_liabilities,FY2024,2191.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,lease_liabilities,FY2023,2089.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,other_long_term_liabilities,FY2024,1666.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,other_long_term_liabilities,FY2023,1783.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,deferred_tax_liabilities,FY2024,6281.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,deferred_tax_liabilities,FY2023,6379.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_liabilities,FY2024,61008.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_liabilities,FY2023,58842.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_equity,FY2024,10403.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_equity,FY2023,10440.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_liabilities_and_equity,FY2024,71411.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,total_liabilities_and_equity,FY2023,69282.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,income_tax_payable,FY2024,26.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,assets_held_for_sale,FY2023,137.0,CAD millions,RCI_AR24,103.0
+Rogers,balance,cash,FY2025,1344.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,cash,FY2024,898.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,accounts_receivable,FY2025,6105.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,accounts_receivable,FY2024,5478.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,inventories,FY2025,550.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,inventories,FY2024,641.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,contract_assets_current,FY2025,151.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,contract_assets_current,FY2024,171.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,other_current_assets,FY2025,1239.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,other_current_assets,FY2024,849.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,derivatives_current_assets,FY2025,99.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,derivatives_current_assets,FY2024,336.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_current_assets,FY2025,9488.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_current_assets,FY2024,8373.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,ppe,FY2025,26307.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,ppe,FY2024,25072.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,intangibles,FY2025,28898.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,intangibles,FY2024,17858.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,investments,FY2025,1291.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,investments,FY2024,615.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,derivatives_long_term_assets,FY2025,746.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,derivatives_long_term_assets,FY2024,997.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,financing_receivables,FY2025,1198.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,financing_receivables,FY2024,1189.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,other_long_term_assets,FY2025,2052.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,other_long_term_assets,FY2024,1027.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,goodwill,FY2025,20032.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,goodwill,FY2024,16280.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_assets,FY2025,90012.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_assets,FY2024,71411.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,short_term_borrowings,FY2025,4000.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,short_term_borrowings,FY2024,2959.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,accounts_payable,FY2025,4831.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,accounts_payable,FY2024,4059.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,other_current_liabilities,FY2025,3831.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,other_current_liabilities,FY2024,482.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,contract_liabilities_current,FY2025,1114.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,contract_liabilities_current,FY2024,800.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,long_term_debt_current,FY2025,1186.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,long_term_debt_current,FY2024,3696.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,lease_liabilities_current,FY2025,690.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,lease_liabilities_current,FY2024,587.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_current_liabilities,FY2025,15652.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_current_liabilities,FY2024,12609.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,provisions_long_term,FY2025,55.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,provisions_long_term,FY2024,61.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,long_term_debt,FY2025,35872.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,long_term_debt,FY2024,38200.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,lease_liabilities,FY2025,2428.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,lease_liabilities,FY2024,2191.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,other_long_term_liabilities,FY2025,2225.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,other_long_term_liabilities,FY2024,1666.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,deferred_tax_liabilities,FY2025,9494.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,deferred_tax_liabilities,FY2024,6281.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_liabilities,FY2025,65726.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_liabilities,FY2024,61008.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_equity,FY2025,24286.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_equity,FY2024,10403.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_liabilities_and_equity,FY2025,90012.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,total_liabilities_and_equity,FY2024,71411.0,CAD millions,RCI_AR25,102.0
+Rogers,balance,income_tax_payable,FY2024,26.0,CAD millions,RCI_AR25,102.0
+Rogers,cash_flow,cash_before_working_capital,FY2023,8067.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,cash_before_working_capital,FY2022,6154.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,working_capital,FY2023,-627.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,working_capital,FY2022,-152.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,income_taxes_paid,FY2023,-439.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,income_taxes_paid,FY2022,-455.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,interest_paid,FY2023,-1780.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,interest_paid,FY2022,-1054.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,operating_cash_flow,FY2023,5221.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,operating_cash_flow,FY2022,4493.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,capital_expenditures,FY2023,-3934.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,capital_expenditures,FY2022,-3075.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,program_rights,FY2023,-74.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,program_rights,FY2022,-47.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,investing_working_capital,FY2023,-2.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,investing_working_capital,FY2022,-200.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,acquisitions,FY2023,-16215.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,acquisitions,FY2022,-9.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,investing_cash_flow,FY2023,-20200.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,investing_cash_flow,FY2022,-3263.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,short_term_borrowings_change,FY2023,-1439.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,short_term_borrowings_change,FY2022,707.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,long_term_debt_issued_net,FY2023,5040.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,long_term_debt_issued_net,FY2022,12711.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,debt_derivatives_settled,FY2023,492.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,debt_derivatives_settled,FY2022,-11.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,transaction_costs,FY2023,-284.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,transaction_costs,FY2022,-726.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,lease_payments,FY2023,-370.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,lease_payments,FY2022,-316.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,dividends_paid,FY2023,-960.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,dividends_paid,FY2022,-1010.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,financing_cash_flow,FY2023,2479.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,financing_cash_flow,FY2022,11355.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,change_in_cash,FY2023,-12500.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,change_in_cash,FY2022,12585.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,cash_opening,FY2023,13300.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,cash_opening,FY2022,715.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,cash_closing,FY2023,800.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,cash_closing,FY2022,13300.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,cash_before_working_capital,FY2024,9188.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,cash_before_working_capital,FY2023,8067.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,working_capital,FY2024,-876.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,working_capital,FY2023,-627.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,income_taxes_paid,FY2024,-545.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,income_taxes_paid,FY2023,-439.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,interest_paid,FY2024,-2087.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,interest_paid,FY2023,-1780.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,operating_cash_flow,FY2024,5680.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,operating_cash_flow,FY2023,5221.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,capital_expenditures,FY2024,-4041.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,capital_expenditures,FY2023,-3934.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,program_rights,FY2024,-72.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,program_rights,FY2023,-74.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,investing_working_capital,FY2024,136.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,investing_working_capital,FY2023,-2.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,acquisitions,FY2024,-475.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,acquisitions,FY2023,-16215.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,investing_cash_flow,FY2024,-4455.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,investing_cash_flow,FY2023,-20200.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,short_term_borrowings_change,FY2024,1138.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,short_term_borrowings_change,FY2023,-1439.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,long_term_debt_issued_net,FY2024,-1103.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,long_term_debt_issued_net,FY2023,5040.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,debt_derivatives_settled,FY2024,107.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,debt_derivatives_settled,FY2023,492.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,transaction_costs,FY2024,-47.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,transaction_costs,FY2023,-284.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,lease_payments,FY2024,-478.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,lease_payments,FY2023,-370.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,dividends_paid,FY2024,-739.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,dividends_paid,FY2023,-960.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,financing_cash_flow,FY2024,-1127.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,financing_cash_flow,FY2023,2479.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,change_in_cash,FY2024,98.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,change_in_cash,FY2023,-12500.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,cash_closing,FY2024,898.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,cash_closing,FY2023,800.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,cash_before_working_capital,FY2025,9421.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,cash_before_working_capital,FY2024,9188.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,working_capital,FY2025,-592.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,working_capital,FY2024,-876.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,income_taxes_paid,FY2025,-700.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,income_taxes_paid,FY2024,-545.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,interest_paid,FY2025,-2070.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,interest_paid,FY2024,-2087.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,operating_cash_flow,FY2025,6059.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,operating_cash_flow,FY2024,5680.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,capital_expenditures,FY2025,-3707.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,capital_expenditures,FY2024,-4041.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,program_rights,FY2025,-105.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,program_rights,FY2024,-72.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,investing_working_capital,FY2025,-78.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,investing_working_capital,FY2024,136.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,acquisitions,FY2025,-4315.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,acquisitions,FY2024,-475.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,investing_cash_flow,FY2025,-8212.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,investing_cash_flow,FY2024,-4455.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,short_term_borrowings_change,FY2025,1021.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,short_term_borrowings_change,FY2024,1138.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,long_term_debt_issued_net,FY2025,-3478.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,long_term_debt_issued_net,FY2024,-1103.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,debt_derivatives_settled,FY2025,114.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,debt_derivatives_settled,FY2024,107.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,transaction_costs,FY2025,-104.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,transaction_costs,FY2024,-47.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,lease_payments,FY2025,-559.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,lease_payments,FY2024,-478.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,dividends_paid,FY2025,-913.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,dividends_paid,FY2024,-739.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,change_in_cash,FY2025,446.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,change_in_cash,FY2024,98.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,cash_opening,FY2025,898.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,cash_opening,FY2024,800.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,investing_other,FY2023,25.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,investing_other,FY2022,68.0,CAD millions,RCI_AR23,97.0
+Rogers,cash_flow,investing_other,FY2024,-3.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,investing_other,FY2023,25.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,financing_other,FY2024,-5.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,cash_opening,FY2024,800.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,cash_opening,FY2023,13300.0,CAD millions,RCI_AR24,105.0
+Rogers,cash_flow,investing_other,FY2025,-7.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,investing_other,FY2024,-3.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,financing_other,FY2025,-5.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,financing_other,FY2024,-5.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,subsidiary_dividends_paid,FY2025,-133.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,subsidiary_shares_issued,FY2025,6656.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,financing_cash_flow,FY2025,2599.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,financing_cash_flow,FY2024,-1127.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,cash_closing,FY2025,1344.0,CAD millions,RCI_AR25,104.0
+Rogers,cash_flow,cash_closing,FY2024,898.0,CAD millions,RCI_AR25,104.0
+Rogers,segment_later,revenue_wireless,FY2023,10222.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_cable,FY2023,7005.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_media,FY2023,2335.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_corporate,FY2023,-254.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_wireless,FY2023,-5236.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_cable,FY2023,-3231.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_media,FY2023,-2258.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_corporate,FY2023,-2.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda_wireless,FY2023,4986.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda_cable,FY2023,3774.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda_media,FY2023,77.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda_corporate,FY2023,-256.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_total,FY2023,19308.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_total,FY2023,-10727.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda,FY2023,8581.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_wireless,FY2022,9197.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_cable,FY2022,4071.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_media,FY2022,2277.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_corporate,FY2022,-149.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_wireless,FY2022,-4728.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_cable,FY2022,-2013.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_media,FY2022,-2208.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_corporate,FY2022,-54.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda_wireless,FY2022,4469.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda_cable,FY2022,2058.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda_media,FY2022,69.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda_corporate,FY2022,-203.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_total,FY2022,15396.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,operating_costs_total,FY2022,-9003.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,adjusted_ebitda,FY2022,6393.0,CAD millions,RCI_AR23,108.0
+Rogers,segment_later,revenue_wireless,FY2024,10595.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_cable,FY2024,7876.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_media,FY2024,2484.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_corporate,FY2024,-351.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_wireless,FY2024,-5283.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_cable,FY2024,-3358.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_media,FY2024,-2400.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_corporate,FY2024,54.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda_wireless,FY2024,5312.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda_cable,FY2024,4518.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda_media,FY2024,84.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda_corporate,FY2024,-297.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_total,FY2024,20604.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_total,FY2024,-10987.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda,FY2024,9617.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_wireless,FY2023,10222.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_cable,FY2023,7005.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_media,FY2023,2335.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_corporate,FY2023,-254.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_wireless,FY2023,-5236.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_cable,FY2023,-3231.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_media,FY2023,-2258.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_corporate,FY2023,-2.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda_wireless,FY2023,4986.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda_cable,FY2023,3774.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda_media,FY2023,77.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda_corporate,FY2023,-256.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_total,FY2023,19308.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,operating_costs_total,FY2023,-10727.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,adjusted_ebitda,FY2023,8581.0,CAD millions,RCI_AR24,115.0
+Rogers,segment_later,revenue_wireless,FY2025,10715.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,revenue_cable,FY2025,7868.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,revenue_media,FY2025,3288.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,revenue_corporate,FY2025,-159.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_wireless,FY2025,-5351.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_cable,FY2025,-3283.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_media,FY2025,-3047.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_corporate,FY2025,-211.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda_wireless,FY2025,5364.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda_cable,FY2025,4585.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda_media,FY2025,241.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda_corporate,FY2025,-370.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,revenue_total,FY2025,21712.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_total,FY2025,-11892.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda,FY2025,9820.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,revenue_wireless,FY2024,10595.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,revenue_cable,FY2024,7876.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,revenue_media,FY2024,2242.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,revenue_corporate,FY2024,-109.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_wireless,FY2024,-5283.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_cable,FY2024,-3358.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_media,FY2024,-2154.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_corporate,FY2024,-192.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda_wireless,FY2024,5312.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda_cable,FY2024,4518.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda_media,FY2024,88.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda_corporate,FY2024,-301.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,revenue_total,FY2024,20604.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,operating_costs_total,FY2024,-10987.0,CAD millions,RCI_AR25,113.0
+Rogers,segment_later,adjusted_ebitda,FY2024,9617.0,CAD millions,RCI_AR25,113.0
+Rogers,key_figures,adjusted_net_income,FY2022,1915.0,CAD millions,RCI_AR22,13.0
+Rogers,key_figures,adjusted_eps_basic,FY2022,3.79,CAD per share,RCI_AR22,13.0
+Rogers,key_figures,free_cash_flow,FY2022,1773.0,CAD millions,RCI_AR22,13.0
+Rogers,key_figures,payout_net_income,FY2022,0.601,ratio,RCI_AR22,14.0
+Rogers,key_figures,payout_free_cash_flow,FY2022,0.57,ratio,RCI_AR22,14.0
+Rogers,key_figures,debt_leverage_ratio,FY2022,3.5,multiple,RCI_AR22,14.0
+Rogers,key_figures,adjusted_net_income,FY2021,1803.0,CAD millions,RCI_AR22,13.0
+Rogers,key_figures,adjusted_eps_basic,FY2021,3.57,CAD per share,RCI_AR22,13.0
+Rogers,key_figures,free_cash_flow,FY2021,1671.0,CAD millions,RCI_AR22,13.0
+Rogers,key_figures,payout_net_income,FY2021,0.648,ratio,RCI_AR22,14.0
+Rogers,key_figures,payout_free_cash_flow,FY2021,0.604,ratio,RCI_AR22,14.0
+Rogers,key_figures,debt_leverage_ratio,FY2021,3.4,multiple,RCI_AR22,14.0
+Rogers,key_figures,adjusted_net_income,FY2023,2406.0,CAD millions,RCI_AR23,17.0
+Rogers,key_figures,adjusted_eps_basic,FY2023,4.6,CAD per share,RCI_AR23,17.0
+Rogers,key_figures,free_cash_flow,FY2023,2414.0,CAD millions,RCI_AR23,17.0
+Rogers,key_figures,payout_net_income,FY2023,1.232,ratio,RCI_AR23,18.0
+Rogers,key_figures,payout_free_cash_flow,FY2023,0.433,ratio,RCI_AR23,18.0
+Rogers,key_figures,debt_leverage_ratio,FY2023,5.0,multiple,RCI_AR23,18.0
+Rogers,key_figures,adjusted_net_income,FY2022,1915.0,CAD millions,RCI_AR23,17.0
+Rogers,key_figures,adjusted_eps_basic,FY2022,3.79,CAD per share,RCI_AR23,17.0
+Rogers,key_figures,free_cash_flow,FY2022,1773.0,CAD millions,RCI_AR23,17.0
+Rogers,key_figures,payout_net_income,FY2022,0.601,ratio,RCI_AR23,18.0
+Rogers,key_figures,payout_free_cash_flow,FY2022,0.57,ratio,RCI_AR23,18.0
+Rogers,key_figures,debt_leverage_ratio,FY2022,3.3,multiple,RCI_AR23,18.0
+Rogers,key_figures,adjusted_net_income,FY2024,2719.0,CAD millions,RCI_AR24,19.0
+Rogers,key_figures,adjusted_eps_basic,FY2024,5.09,CAD per share,RCI_AR24,19.0
+Rogers,key_figures,free_cash_flow,FY2024,3045.0,CAD millions,RCI_AR24,19.0
+Rogers,key_figures,payout_net_income,FY2024,0.618,ratio,RCI_AR24,20.0
+Rogers,key_figures,payout_free_cash_flow,FY2024,0.352,ratio,RCI_AR24,20.0
+Rogers,key_figures,debt_leverage_ratio,FY2024,4.5,multiple,RCI_AR24,20.0
+Rogers,key_figures,adjusted_net_income,FY2023,2406.0,CAD millions,RCI_AR24,19.0
+Rogers,key_figures,adjusted_eps_basic,FY2023,4.6,CAD per share,RCI_AR24,19.0
+Rogers,key_figures,free_cash_flow,FY2023,2414.0,CAD millions,RCI_AR24,19.0
+Rogers,key_figures,payout_net_income,FY2023,1.232,ratio,RCI_AR24,20.0
+Rogers,key_figures,payout_free_cash_flow,FY2023,0.433,ratio,RCI_AR24,20.0
+Rogers,key_figures,debt_leverage_ratio,FY2023,5.0,multiple,RCI_AR24,20.0
+Rogers,key_figures,adjusted_net_income,FY2025,2720.0,CAD millions,RCI_AR25,17.0
+Rogers,key_figures,adjusted_eps_basic,FY2025,5.04,CAD per share,RCI_AR25,17.0
+Rogers,key_figures,free_cash_flow,FY2025,3356.0,CAD millions,RCI_AR25,17.0
+Rogers,key_figures,payout_net_income,FY2025,0.157,ratio,RCI_AR25,18.0
+Rogers,key_figures,payout_free_cash_flow,FY2025,0.322,ratio,RCI_AR25,18.0
+Rogers,key_figures,debt_leverage_ratio,FY2025,4.0,multiple,RCI_AR25,18.0
+Rogers,key_figures,adjusted_net_income,FY2024,2719.0,CAD millions,RCI_AR25,17.0
+Rogers,key_figures,adjusted_eps_basic,FY2024,5.09,CAD per share,RCI_AR25,17.0
+Rogers,key_figures,free_cash_flow,FY2024,3045.0,CAD millions,RCI_AR25,17.0
+Rogers,key_figures,payout_net_income,FY2024,0.618,ratio,RCI_AR25,18.0
+Rogers,key_figures,payout_free_cash_flow,FY2024,0.352,ratio,RCI_AR25,18.0
+Rogers,key_figures,debt_leverage_ratio,FY2024,4.5,multiple,RCI_AR25,18.0
+Rogers,shares,weighted_shares_basic,FY2023,523.0,millions of shares,RCI_AR23,59.0
+Rogers,shares,weighted_shares_basic,FY2022,505.0,millions of shares,RCI_AR23,59.0
+Rogers,shares,weighted_shares_basic,FY2024,534.0,millions of shares,RCI_AR24,67.0
+Rogers,shares,weighted_shares_basic,FY2023,523.0,millions of shares,RCI_AR24,67.0
+Rogers,shares,weighted_shares_basic,FY2025,540.0,millions of shares,RCI_AR25,67.0
+Rogers,shares,weighted_shares_basic,FY2024,534.0,millions of shares,RCI_AR25,67.0
+Rogers,notes,average_borrowing_rate,FY2023,0.0485,ratio,RCI_AR23,56.0
+Rogers,notes,average_borrowing_rate,FY2022,0.045,ratio,RCI_AR23,56.0
+Rogers,notes,average_borrowing_rate,FY2024,0.0461,ratio,RCI_AR24,64.0
+Rogers,notes,average_borrowing_rate,FY2023,0.0485,ratio,RCI_AR24,64.0
+Rogers,notes,average_borrowing_rate,FY2025,0.0478,ratio,RCI_AR25,19.0
+Rogers,notes,average_borrowing_rate,FY2024,0.0461,ratio,RCI_AR25,19.0
+Rogers,notes,outage_credits,FY2022,150.0,CAD millions,RCI_AR23,19.0
+Rogers,leverage,adjusted_net_debt,FY2022,22062.0,CAD millions,RCI_AR22,50.0
+Rogers,leverage,adjusted_net_debt,FY2021,20037.0,CAD millions,RCI_AR22,50.0
+Rogers,leverage,adjusted_net_debt,FY2023,43134.0,CAD millions,RCI_AR23,54.0
+Rogers,leverage,adjusted_net_debt,FY2022,21184.0,CAD millions,RCI_AR23,54.0
+Rogers,leverage,pro_forma_ebitda,FY2023,9095.0,CAD millions,RCI_AR23,54.0
+Rogers,leverage,pro_forma_leverage_ratio,FY2023,4.7,multiple,RCI_AR23,54.0
+Rogers,leverage,adjusted_net_debt,FY2024,43330.0,CAD millions,RCI_AR24,62.0
+Rogers,leverage,adjusted_net_debt,FY2023,43134.0,CAD millions,RCI_AR24,62.0
+Rogers,leverage,adjusted_net_debt,FY2025,38856.0,CAD millions,RCI_AR25,62.0
+Rogers,leverage,adjusted_net_debt,FY2024,43330.0,CAD millions,RCI_AR25,62.0
+Rogers,leverage,pro_forma_leverage_ratio,FY2025,3.9,multiple,RCI_AR25,62.0
+Rogers,leverage,pro_forma_leverage_ratio,2023-06-30,5.1,multiple,RCI_Q223,1.0
+Rogers,leverage,debt_leverage_ratio,2023-06-30,6.2,multiple,RCI_Q223,5.0
+Rogers,leverage,debt_leverage_ratio,2024-03-31,4.7,multiple,RCI_Q124,3.0
+Rogers,claims,synergies_reported,2024-03-31,1000.0,CAD millions per year,RCI_Q124,1.0
+Rogers,claims,synergies_target_q1_2024,2023-06-30,600.0,CAD millions per year,RCI_Q223,1.0
+Rogers,integration,shaw_costs,FY2023,-320.0,CAD millions,RCI_AR23,41.0
+Rogers,integration,shaw_costs,FY2022,-192.0,CAD millions,RCI_AR23,41.0
+Rogers,integration,shaw_costs,FY2024,-130.0,CAD millions,RCI_AR24,49.0
+Rogers,integration,shaw_costs,FY2023,-320.0,CAD millions,RCI_AR24,49.0
+Rogers,integration,shaw_costs,FY2025,-89.0,CAD millions,RCI_AR25,49.0
+Rogers,integration,shaw_costs,FY2024,-130.0,CAD millions,RCI_AR25,49.0
+Shaw,purchase,cash_consideration,2023-04-03,19033.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,share_consideration,2023-04-03,1450.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,consideration,2023-04-03,20483.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,accounts_receivable,2023-04-03,310.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,other_current_assets,2023-04-03,2448.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,ppe,2023-04-03,8022.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,intangibles,2023-04-03,5974.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,investments,2023-04-03,123.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,other_long_term_assets,2023-04-03,48.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,bank_advances,2023-04-03,-25.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,short_term_borrowings,2023-04-03,-200.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,accounts_payable,2023-04-03,-545.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,other_current_liabilities,2023-04-03,-33.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,contract_liabilities,2023-04-03,-164.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,long_term_debt_current,2023-04-03,-1000.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,lease_liabilities_current,2023-04-03,-59.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,provisions,2023-04-03,-6.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,long_term_debt,2023-04-03,-3526.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,lease_liabilities,2023-04-03,-268.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,other_long_term_liabilities,2023-04-03,-109.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,deferred_tax_liabilities,2023-04-03,-2693.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,net_assets_acquired,2023-04-03,8297.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,goodwill,2023-04-03,12186.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,depreciation_since_closing_2023,2023-04-03,-1053.0,CAD millions,RCI_AR23,103.0
+Shaw,purchase,customer_relationships,2023-04-03,5880.0,CAD millions,RCI_AR23,104.0
+Shaw,purchase,pro_forma_revenue_2023,2023-04-03,20400.0,CAD millions,RCI_AR23,104.0
+Shaw,purchase,net_cash_paid,2023-04-03,16903.0,CAD millions,RCI_AR23,151.0
+Shaw,purchase,freedom_proceeds,2023-04-03,2155.0,CAD millions,RCI_AR23,151.0
+Shaw,segment,revenue_wireline,FY2022,4170.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,revenue_wireless,FY2022,1291.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,revenue_eliminations,FY2022,-13.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,revenue_total,FY2022,5448.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,adjusted_ebitda_wireline,FY2022,2049.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,adjusted_ebitda_wireless,FY2022,485.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,adjusted_ebitda,FY2022,2534.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,revenue_wireline,FY2021,4249.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,revenue_wireless,FY2021,1272.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,revenue_eliminations,FY2021,-12.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,revenue_total,FY2021,5509.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,adjusted_ebitda_wireline,FY2021,2107.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,adjusted_ebitda_wireless,FY2021,393.0,CAD millions,SHAW_AR22,115.0
+Shaw,segment,adjusted_ebitda,FY2021,2500.0,CAD millions,SHAW_AR22,115.0
+Shaw,income,depreciation_amortization,FY2022,-1198.0,CAD millions,SHAW_AR22,80.0
+Shaw,income,depreciation_amortization,FY2021,-1183.0,CAD millions,SHAW_AR22,80.0
+Shaw,segment,capex_wireline,FY2022,952.0,CAD millions,SHAW_AR22,37.0
+Shaw,segment,capex_wireless,FY2022,131.0,CAD millions,SHAW_AR22,37.0
+Shaw,segment,capex_total,FY2022,1083.0,CAD millions,SHAW_AR22,37.0
+TELUS,telecom_segment,revenue,FY2023,17205.0,CAD millions,T_AR23,42.0
+TELUS,telecom_segment,adjusted_ebitda,FY2023,6375.0,CAD millions,T_AR23,44.0
+TELUS,telecom_segment,revenue,FY2022,15752.0,CAD millions,T_AR23,42.0
+TELUS,telecom_segment,adjusted_ebitda,FY2022,5874.0,CAD millions,T_AR23,44.0
+TELUS,telecom_segment,revenue,FY2024,17583.0,CAD millions,T_AR24,41.0
+TELUS,telecom_segment,adjusted_ebitda,FY2024,6724.0,CAD millions,T_AR24,43.0
+TELUS,telecom_segment,revenue,FY2023,17205.0,CAD millions,T_AR24,41.0
+TELUS,telecom_segment,adjusted_ebitda,FY2023,6375.0,CAD millions,T_AR24,43.0
+TELUS,telecom_segment,revenue,FY2025,15614.0,CAD millions,T_AR25,42.0
+TELUS,telecom_segment,adjusted_ebitda,FY2025,6575.0,CAD millions,T_AR25,43.0
+TELUS,telecom_segment,revenue,FY2024,15809.0,CAD millions,T_AR25,42.0
+TELUS,telecom_segment,adjusted_ebitda,FY2024,6434.0,CAD millions,T_AR25,43.0
+BCE,telecom_segment,revenue,FY2023,21926.0,CAD millions,BCE_AR23,131.0
+BCE,telecom_segment,operating_costs,FY2023,-12206.0,CAD millions,BCE_AR23,131.0
+BCE,telecom_segment,adjusted_ebitda,FY2023,9720.0,CAD millions,BCE_AR23,131.0
+BCE,telecom_segment,revenue,FY2022,21301.0,CAD millions,BCE_AR23,131.0
+BCE,telecom_segment,operating_costs,FY2022,-11847.0,CAD millions,BCE_AR23,131.0
+BCE,telecom_segment,adjusted_ebitda,FY2022,9454.0,CAD millions,BCE_AR23,131.0
+BCE,telecom_segment,revenue,FY2024,21619.0,CAD millions,BCE_AR24,131.0
+BCE,telecom_segment,operating_costs,FY2024,-11788.0,CAD millions,BCE_AR24,131.0
+BCE,telecom_segment,adjusted_ebitda,FY2024,9831.0,CAD millions,BCE_AR24,131.0
+BCE,telecom_segment,revenue,FY2023,21926.0,CAD millions,BCE_AR24,131.0
+BCE,telecom_segment,operating_costs,FY2023,-12206.0,CAD millions,BCE_AR24,131.0
+BCE,telecom_segment,adjusted_ebitda,FY2023,9720.0,CAD millions,BCE_AR24,131.0
+BCE,telecom_segment,revenue,FY2025,21289.0,CAD millions,BCE_AR25,137.0
+BCE,telecom_segment,operating_costs,FY2025,-11584.0,CAD millions,BCE_AR25,137.0
+BCE,telecom_segment,adjusted_ebitda,FY2025,9705.0,CAD millions,BCE_AR25,137.0
+Deal,terms,closing_date,2023-04-03,2023.25,year,RCI_AR23,102.0
+Rogers,ratings,investment_grade_agencies,FY2023,4.0,agencies,RCI_AR23,54.0
+Rogers,ratings,investment_grade_agencies,FY2024,4.0,agencies,RCI_AR24,61.0
+Rogers,key_figures,shaw_fair_value_depreciation,FY2023,-764.0,CAD millions,RCI_AR23,44.0
+Rogers,key_figures,shaw_fair_value_depreciation,FY2024,-917.0,CAD millions,RCI_AR24,52.0
+Rogers,key_figures,shaw_fair_value_depreciation,FY2023,-764.0,CAD millions,RCI_AR24,52.0
+Rogers,key_figures,shaw_fair_value_depreciation,FY2025,-829.0,CAD millions,RCI_AR25,52.0
+Rogers,key_figures,shaw_fair_value_depreciation,FY2024,-917.0,CAD millions,RCI_AR25,52.0

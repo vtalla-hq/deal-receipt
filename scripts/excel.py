@@ -52,17 +52,27 @@ def checks(book):
     return [line[:5] for line in grid(book.Worksheets("Checks"))[2][4:] if line[0]]
 
 
+def receipt_checks(book):
+    """The checks at the foot of Receipt, in the final workbook: id and 1 or 0."""
+    if "Receipt" not in [sheet.Name for sheet in book.Worksheets]:
+        return []
+    lines = grid(book.Worksheets("Receipt"))[2]
+    return [(line[0], line[5]) for line in lines if str(line[0]).startswith(("check_", "receipt_checks"))]
+
+
 def main(path):
     with open_workbook(path) as book:
         recalculate(book)
-        errors, lines = error_cells(book), checks(book)
+        errors, lines, receipt = error_cells(book), checks(book), receipt_checks(book)
         book.RemovePersonalInformation = True  # Excel would save the owner's name in the file
         book.Worksheets(1).Activate()
         book.Save()
     for name, _, value, _, passed in lines:
         print(f"{'pass' if passed == 1 else 'FAIL'}  {name}" + ("" if value is None else f"  {value:.6f}"))
+    for name, passed in receipt:
+        print(f"{'pass' if passed == 1 else 'FAIL'}  Receipt: {name}")
     print(f"{len(errors)} error cells", *errors[:20])
-    return 1 if errors or lines[-1][4] != 1 else 0
+    return 1 if errors or lines[-1][4] != 1 or any(passed != 1 for _, passed in receipt) else 0
 
 
 if __name__ == "__main__":

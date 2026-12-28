@@ -3,7 +3,7 @@ import sys
 from scripts.verify_facts import ROOT
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from vba_compress import CHUNK, compress, decompress  # noqa: E402
+from vba_compress import CHUNK, compress, decompress
 
 
 def test_vba_source_survives_compression():

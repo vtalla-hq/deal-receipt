@@ -51,8 +51,13 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - Site checked in Chrome after the fixes: no sideways scrolling at 360, 390, 768 and 1440, no console errors, no outside requests, lowest contrast 6.45 to 1, smallest text 12 px, focus visible, works with reduced motion and without JavaScript.
 - P1, history scan (December 28, 2026, 41 commits, 164 stored files, Office files unpacked): no keys, no email addresses, no local paths, no report files. Every commit uses the noreply address. To repeat on the last commit.
 
+- Blind review of the final sheets, round 2 (another new agent): "publish after fixes". 49 values recomputed, no differences; no blockers. Three phrases and some small points, all fixed. Of 21 new careless edits, 17 got past the workbook's own checks; most are in cells that `checker/compare.py` recomputes, so run both.
+- Deck (10 slides) and memo (2 pages), second version, opened and rendered in PowerPoint and Word. `tests/test_deck.py` ties their figures to the workbook.
+- P1, fresh clone of bfb886a (December 28, 2026): `uv sync --locked`, then 396 tests passed, none skipped; `build_db.py` 1,141 facts and 173 totals, 0 wrong; `compare.py` 1,599 cells, 0 misses; ruff clean. CI green on the same commit.
+- P1, history scan of the same commit: 46 commits, 185 stored files, nothing found. Every commit uses the noreply address. No filings or long excerpts in git.
+
 ## In progress
-- Re-check of the final sheets by a new agent (round 2). Deck and memo, second version.
+- Someone new reads the site, deck, memo and the receipt sheet.
 
 ## Next
-- Someone new reads the site, deck and memo. Remove the "provisional" line from the site. Fresh clone passes its tests. Report to the coordinator.
+- Fix what they find, repeat the scan on the last commit, report to the coordinator.

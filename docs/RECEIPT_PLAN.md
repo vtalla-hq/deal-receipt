@@ -51,3 +51,11 @@ One deal, two peers, no experiment. We can say what the accounts show and whethe
 Made December 27, 2026, before any later report was opened:
 - **Peer growth is chained.** 2022 to 2023 comes from each peer's 2023 report and 2023 to 2024 from its 2024 report, so each step compares two years stated the same way. Reason: BCE and TELUS both changed how they report segments in these years.
 - **More that we had seen.** Search results shown while looking for the reports gave BCE's adjusted EBITDA (10,199 for 2022 and 10,417 for 2023) and TELUS's revenue (18,412 for 2022 and 20,116 for 2023). Neither changed the tests above.
+
+Made December 28, 2026, after the later reports were opened. None changes a test or a threshold:
+- **Shaw's wireline depreciation** (section 5) isn't printed by segment. We take Shaw's fiscal 2022 total times wireline's share of segment revenue.
+- **Leverage at the first quarter end** is printed two ways: 5.1 with twelve months of Shaw's earnings, and 6.2 with the three months since closing. The verdict uses 5.1, because the promise was about the combined company. Both are shown.
+- **Payout** uses calendar 2024, which section 1 allows.
+- **Earnings per share** gets two rows, reported and adjusted, because they point in opposite directions.
+- **Shaw's 2022** is its fiscal year to August 2022, the last full year it reported.
+- **Three extra views**, marked as added later and not used for any verdict: the same tests on the cable business alone; the margin test with the $150 million of July 2022 outage credits added back to 2022; and the deal's return after 2025. TELUS bought LifeWorks in September 2022, which lifts its cost growth, so the BCE-only figures are always shown too.

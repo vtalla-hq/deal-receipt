@@ -651,3 +651,6 @@ BCE,telecom_segment,adjusted_ebitda,FY2023,9720,CAD millions,BCE_AR24,131,129,"9
 BCE,telecom_segment,revenue,FY2025,21289,CAD millions,BCE_AR25,137,135,"21,289","Bell CTS Canada, without Ziply Fiber"
 BCE,telecom_segment,operating_costs,FY2025,-11584,CAD millions,BCE_AR25,137,135,"11,584","Bell CTS Canada, without Ziply Fiber"
 BCE,telecom_segment,adjusted_ebitda,FY2025,9705,CAD millions,BCE_AR25,137,135,"9,705","Bell CTS Canada, without Ziply Fiber"
+Deal,terms,closing_date,2023-04-03,2023.25,year,RCI_AR23,102,101,"April 3, 2023",The day the deal closed
+Rogers,ratings,investment_grade_agencies,FY2023,4,agencies,RCI_AR23,54,53,investment-grade ratings,"S&P, Moody's, Fitch and DBRS Morningstar, senior debt"
+Rogers,ratings,investment_grade_agencies,FY2024,4,agencies,RCI_AR24,61,60,investment-grade ratings,"S&P, Moody's, Fitch and DBRS Morningstar, senior debt"

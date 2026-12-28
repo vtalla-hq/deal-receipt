@@ -120,3 +120,28 @@ The checker looks for these. Other rows are allowed. Costs, taxes, spending and 
 `Scenarios`: one row per scenario, number in A, name in B, then columns headed `accretion_2022E`, `accretion_2023E`, `accretion_2024E`, `leverage_closing`, `leverage_2024E`, `net_value`, `net_value_multiple`, `return_2024E`, `cost_of_capital`, `largest_balance_error`.
 
 `Checks`: columns id, description, value, tolerance, pass. The last row is `all_checks`, with 1 when every check passes.
+
+# The receipt
+
+`model/final/deal_receipt.xlsx` is the frozen workbook plus four sheets. Every formula and input on the 13 frozen sheets is the same as at the tag `announcement-day`; a test compares them. Built by `scripts/build_receipt.py`, which reuses `scripts/build_model.py`. `scripts/add_macro.py` then makes `model/final/deal_receipt.xlsm`. The rules for judging are in `docs/RECEIPT_PLAN.md`.
+
+`Results`: every figure used from `data/facts_later.csv`, with id, value, unit, document, page and link, in the style of `Inputs`. When two reports print the same figure, the id gets the document after it, as in `TELUS.revenue.FY2023.T_AR24`; use that form for every later fact. The other three sheets have no typed numbers. Same layout rules: row ids in A, labels in B, units in C, headers in row 4.
+
+Chosen reports: Rogers 2022 and 2023 from RCI_AR23, 2024 from RCI_AR24, 2025 from RCI_AR25; Shaw FY2022 from SHAW_AR22; peers' 2022 to 2023 step from their 2023 report and 2023 to 2024 step from their 2024 report. Facts `Rogers.adjusted_ebitda.*` come from the statement `segment_later`.
+
+`Peers`, columns headed `BCE`, `TELUS`, `Average`: `cost_growth`, `ebitda_growth` (both 2022 to 2024, the two yearly steps multiplied), `margin_change` (the two yearly changes added). TELUS costs are revenue less adjusted EBITDA; BCE costs are printed. The average is the mean of the two results.
+
+`Forecast`, columns headed `forecast`, `without_wireless`, `actual`, `difference`, `difference_share`. Forecast is `ProForma` 2024E, live scenario. `without_wireless` takes out Shaw's wireless segment as forecast on the sheet `Shaw`; its capital spending and depreciation are Shaw's shares of revenue times wireless revenue. `difference` is actual less `without_wireless`, or less `forecast` in rows where wireless can't be taken out.
+- With wireless out: `revenue`, `operating_costs` (positive, revenue less adjusted EBITDA), `ebitda`, `margin`, `capex` (positive), `depreciation` (positive, with uplift amortization in the forecast).
+- As forecast: `finance_costs` (positive), `net_income`, `eps`, `leverage`, `payout_net_income`, `payout_free_cash_flow`, `return_on_capital`, and `goodwill` (`Deal` against the purchase note at April 3, 2023; blank under `without_wireless`).
+- `return_on_capital` = (adjusted EBITDA - depreciation) x (1 - tax rate) / (equity + borrowings + leases - cash, restricted cash included), year end, at the model's tax rate for forecast and actual alike.
+- A second table by year, headers `FY2022` to `FY2025` in its own header row: `actual_revenue`, `actual_ebitda`, `actual_margin`, `actual_eps`, `actual_eps_adjusted`, `actual_cash_flow_per_share`, `actual_leverage`, `actual_return_on_capital`, `actual_borrowing_rate`. 2023 is marked as a part year with Shaw, 2025 as including MLSE from July.
+
+`Receipt`, the first sheet in the file:
+- The promises, one row each, columns `promised`, `got`, `verdict`, `source`: `synergies`, `eps_reported`, `eps_adjusted`, `cash_flow_per_share`, `leverage`, `payout`, `rating`, `closing`. Verdict words are exactly those in the plan. Verdicts are formulas on the figures. `synergies` can only be "company says met, filings can't confirm" or "not met", since no filing shows it. For earnings and cash flow per share, `got` is the change from 2022 to 2024 and "met" means a rise. `payout` is met only if both ratios are below 30%.
+- Did the saving show up? Columns headed `BCE`, `TELUS`, `Average`, `No peers`: `combined_costs_2022` (Rogers plus Shaw wireline), `cost_test`, `margin_test` (blank under `No peers`), and `saving_verdict`: "visible in the accounts", "partly visible" or "not visible", from the averages, by the plan's rule.
+- Was the price earned back? Same columns without `No peers`: `rogers_alone_ebitda`, `extra_ebitda`, `shaw_depreciation`, `extra_profit` (after tax), `price`, `deal_return`. Next to it the 5.0% to 6.0% cost of capital, the model's 2024E `return_on_deal` and Rogers' 2024 average borrowing rate. `price` = `net_cash_paid` + `share_consideration` + Shaw's borrowings and leases taken on + `shaw_costs` for 2022 to 2024. Its parts are rows too. Bank advances and the Freedom Mobile proceeds are already in `net_cash_paid`.
+- Added later, not used for a verdict: `cable_cost_test` and `cable_margin_test` (Rogers' cable plus Shaw wireline in 2022, against cable in 2024, same peers), `margin_test_outage` ($150 million added to 2022 revenue and adjusted EBITDA), `deal_return_2025`. For that one: 2025 adjusted EBITDA less Media's change from 2024 (both from RCI_AR25), "Rogers alone" held at its 2024 level, and `shaw_costs` for 2025 added to the price.
+- What this can't show, in plain words, from section 6 of the plan. "Not investment advice. Not connected to Rogers or Shaw."
+
+`Checks` stays frozen. New checks go at the foot of `Receipt`, ending in `receipt_checks`: every table's average equals the mean of its parts; the price's parts add up to the purchase note (consideration plus borrowings and leases, plus bank advances, less Freedom proceeds, plus costs); actual adjusted EBITDA equals revenue less operating costs; the live scenario is 1.

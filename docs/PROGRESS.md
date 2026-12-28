@@ -34,8 +34,11 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - Known and left alone, because three rounds are the limit: working capital after 2027 grows at 2027's rate (net value about 25 too high), and the workbook's own checks don't catch every wrong input (for example fees of 10%). `checker/compare.py` does, because it reads the inputs from the CSV files.
 - **Frozen:** tag `announcement-day`. `tests/test_freeze.py` checks the files against it.
 
+- E3 figures: 655 later facts in `data/facts_later.csv` from Rogers (2022 to 2025 reports, two quarterly releases), Shaw 2022, TELUS and BCE. All found on their pages; 173 printed totals add up; 10 restated figures flagged in SQL.
+- Hand calculation of the plan's tests for 2024: cost test 662 (BCE only 82, TELUS only 1,242, no peers 137); margin test 517 (502 to 531). By the plan's rule: **partly visible**. Deal return about 5.3% (4.2% to 6.3%) against 5% to 6%.
+
 ## In progress
-- E3: figures from the later reports into `data/facts_later.csv`.
+- Rules for the four final sheets are in `docs/CONTRACT.md` ("The receipt"). Agent A builds them in `scripts/build_receipt.py`; agent B extends the checker apart from A.
 
 ## Next
-- Receipt sheets and checker for them, final workbook with the macro, deck, memo, Power BI files, site, P1.
+- Compare, blind review of the final sheets, `.xlsm`, deck, memo, Power BI files, site, P1.

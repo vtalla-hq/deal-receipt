@@ -1,0 +1,51 @@
+# How the deal will be judged
+
+Written and committed before any figure from a later filing was loaded. Changes after that go under "Amendments" with a date and a reason.
+
+**What we already knew when writing this.** The deal closed April 3, 2023. Rogers reported $1 billion of annualized synergies and leverage of 4.7 in its first quarter 2024 results. Freedom Mobile, Shaw's wireless business, was sold to Quebecor as a condition of approval. Rogers later sold its Cogeco shares, bought more of MLSE (sports), and sold a stake in network assets to investors led by Blackstone. These came from the project brief, from web search results seen while looking for documents, and from the prior art search. Search results also showed year-end leverage of 4.5 for 2024 and 3.9 to 4.0 for 2025. No other later result was known, and none was used in the model's assumptions.
+
+## 1. The promises
+From the release of March 15, 2021. Each gets one of: **met**, **not met**, **company says met, filings can't confirm**, or **can't be tested**.
+
+| Promise | Test |
+|---|---|
+| Synergies above $1 billion a year within two years of closing | What Rogers reported, by April 2025. Then section 3 for what the accounts show |
+| Significantly accretive to earnings per share from the first year | Basic and adjusted earnings per share in 2024, the first full year, against 2022, the last year alone, and against our forecast for Rogers alone. "Significantly" has no number, so we print the change |
+| The same for cash flow per share | Operating cash flow per share, same years |
+| Leverage just over 5x at closing | Rogers' printed ratio at the first quarter end after closing |
+| Dividend payout below 30% within 24 months | Dividends over free cash flow and over net income for the 12 months to March 2025, or 2024 if quarters aren't available. The release doesn't say which measure, so both are shown |
+| Investment-grade rating kept | Ratings printed in the annual reports |
+| Closing in the first half of 2022 | Actual closing date |
+
+## 2. Forecast against actual
+- Rows: revenue, operating costs, adjusted EBITDA, margin, capital spending, leverage, earnings per share, return on invested capital.
+- **Headline year: 2024.** It is the first full year together and the last before MLSE was consolidated. 2023 is a part year. 2025 is shown but flagged.
+- The forecast for the same calendar year is adjusted in one way only: Shaw's wireless segment is taken out, because it was sold. The frozen workbook already forecasts it apart.
+- No forecast is re-run with later knowledge.
+
+## 3. Did the saving show up?
+The accounts don't have a line called synergies. Three estimates, all shown, for 2024:
+1. **Cost test.** 2022 operating costs of Rogers plus Shaw's wireline business, grown at the peers' cost growth from 2022 to 2024, less Rogers' actual 2024 operating costs.
+2. **Margin test.** Change in adjusted EBITDA margin from the 2022 combined figure to 2024, less the peers' change, times 2024 revenue.
+3. **No-peer version** of the cost test, with costs held at their 2022 level.
+
+The $1 billion counts as **visible in the accounts** only if the first two are both at least $1 billion; **partly visible** if both are above 0; **not visible** otherwise. A saving can be real and still be hidden by inflation, reinvestment or lost revenue, and we say so.
+
+## 4. The no-merger baseline
+- Peers: TELUS and BCE, from their own annual reports, equal weights, each also shown alone. Two companies are a weak control and no significance test is possible.
+- Quebecor is left out because it bought Freedom Mobile. Cogeco is left out because its site blocks automated access, and Rogers part-owned it.
+- Changes from 2022 to 2024, not levels.
+- Where a peer reports a telecom segment apart, the segment is used.
+- "Rogers alone" is Rogers' 2022 result grown at the peers' rate. The range across the two peers is always shown next to the average.
+
+## 5. Was the price earned back?
+- Extra operating profit from the deal in 2024 = Rogers' adjusted EBITDA less "Rogers alone" adjusted EBITDA, less Shaw's wireline depreciation and amortization, after tax at the model's rate.
+- Price = cash and shares paid at closing + debt taken on - Freedom Mobile proceeds - cash acquired + acquisition and integration costs reported to date.
+- The return is compared with the frozen 5% to 6% range for the cost of capital and with Rogers' own cost of borrowing.
+- The whole company's return on invested capital is shown for 2022 to 2025 too.
+
+## 6. What this can't show
+One deal, two peers, no experiment. We can say what the accounts show and whether that fits the claim. We can't say what would have happened without the merger, what the company counted as a synergy, or whether customers paid for it.
+
+## Amendments
+None.

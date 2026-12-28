@@ -1,0 +1,136 @@
+"""Compare the workbook's saved values with the recomputation. Exits 1 on any miss.
+
+Usage: uv run python checker/compare.py [path]
+"""
+import sys
+from pathlib import Path
+
+import openpyxl
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from checker import recompute
+
+WORKBOOK = ROOT / "model" / "announcement" / "deal_receipt_2021.xlsx"
+HEADER_ROW = 4
+CLOSING = ["Rogers", "Shaw", "Adjustments", "Closing"]
+AMOUNT, RATIO = 0.001, 0.000001
+# Everything else is CAD millions. Share counts get the tight tolerance too: the contract doesn't name one for them.
+RATIOS = {
+    "eps", "shares", "discount_factor", "cost_of_equity_cibc", "wacc_cibc", "cost_of_equity_td", "wacc_td", "wacc",
+    "growth", "implied_growth", "diluted_shares", "value_per_share", "value_per_share_multiple", "multiple_low",
+    "multiple_median", "multiple_average", "multiple_high", "value_per_share_low", "value_per_share_median",
+    "value_per_share_high", "deal_multiple", "new_shares", "issue_price", "leverage", "leverage_closing", "eps_alone",
+    "eps_merged", "accretion", "eps_cash_merged", "accretion_cash", "eps_no_synergies", "accretion_no_synergies",
+    "return_on_deal", "cost_of_capital", "accretion_2022E", "accretion_2023E", "accretion_2024E", "leverage_2024E",
+    "return_2024E",
+}
+
+
+def text(value):
+    return str(value).strip() if value is not None else ""
+
+
+class Comparison:
+    def __init__(self):
+        self.compared = 0
+        self.largest = {AMOUNT: (0.0, "none"), RATIO: (0.0, "none")}
+        self.misses = []
+
+    def number(self, where, row, found, expected):
+        if isinstance(found, bool) or not isinstance(found, int | float):
+            self.misses.append(f"{where}: found {found!r}, expected {expected:.6f}")
+            return
+        self.compared += 1
+        tolerance = RATIO if row in RATIOS else AMOUNT
+        difference = abs(found - expected)
+        self.largest[tolerance] = max(self.largest[tolerance], (difference, where))
+        if not difference <= tolerance:
+            self.misses.append(f"{where}: found {found:.6f}, expected {expected:.6f}, off by {difference:.6f}")
+
+
+def compare_sheet(result, name, rows, expected):
+    ids = {}
+    for number, row in enumerate(rows):
+        if text(row[0]):
+            ids.setdefault(text(row[0]), []).append(number)
+    years = {text(cell): place for place, cell in enumerate(rows[HEADER_ROW - 1])} if len(rows) >= HEADER_ROW else {}
+    first_closing = min((n for key, places in ids.items() if key.startswith("closing_") for n in places), default=0)
+    closing = next((row for row in ([text(c) for c in r] for r in reversed(rows[:first_closing]))
+                    if set(CLOSING) <= set(row)), [])
+    for column, values in expected.items():
+        if column == "value":
+            place = 3
+        elif column in CLOSING:
+            place = closing.index(column) if closing else None
+        else:
+            place = years.get(column)
+        for row, value in values.items():
+            where = f"{name} {row} {column}"
+            found = ids.get(row, [])
+            if len(found) != 1:
+                result.misses.append(f"{where}: {'row id is used twice' if found else 'missing row'}")
+            elif place is None:
+                result.misses.append(f"{where}: missing column")
+            else:
+                cells = rows[found[0]]
+                result.number(where, row, cells[place] if place < len(cells) else None, value)
+
+
+def compare_scenarios(result, rows, inp):
+    header = next((n for n, row in enumerate(rows) if "accretion_2022E" in map(text, row)), None)
+    if header is None:
+        result.misses.append("Scenarios: no header row")
+        return
+    places = {text(cell): place for place, cell in enumerate(rows[header])}
+    for number, values in recompute.scenario_table(inp).items():
+        name = inp.scenarios[number]["name"]
+        row = next((r for r in rows[header + 1:] if r[0] == number and text(r[1]) == name), None)
+        if row is None:
+            result.misses.append(f"Scenarios {number} {name}: missing row")
+            continue
+        for column, value in values.items():
+            where = f"Scenarios {number} {column}"
+            if column in places:
+                result.number(where, column, row[places[column]], value)
+            else:
+                result.misses.append(f"{where}: missing column")
+
+
+def compare(path=WORKBOOK, inp=None):
+    inp = inp or recompute.Inputs()
+    result = Comparison()
+    book = openpyxl.load_workbook(path, data_only=True)
+    sheets = {sheet.title: list(sheet.iter_rows(values_only=True)) for sheet in book.worksheets}
+    for name, expected in recompute.model(inp).items():
+        if name in sheets:
+            compare_sheet(result, name, sheets[name], expected)
+        else:
+            result.misses.append(f"{name}: missing sheet")
+    if "Scenarios" in sheets:
+        compare_scenarios(result, sheets["Scenarios"], inp)
+    else:
+        result.misses.append("Scenarios: missing sheet")
+    checks = [row for row in sheets.get("Checks", []) if text(row[0]) == "all_checks"]
+    if len(checks) == 1:
+        result.number("Checks all_checks", "all_checks", checks[0][4], 1)
+    else:
+        result.misses.append("Checks all_checks: missing row")
+    return result
+
+
+def main():
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else WORKBOOK
+    if not path.exists():
+        print(f"no workbook at {path}")
+        return 1
+    result = compare(path)
+    print(f"{result.compared} cells compared, {len(result.misses)} misses")
+    for tolerance, (difference, where) in result.largest.items():
+        print(f"largest difference where the tolerance is {tolerance:f}: {difference:.9f} at {where}")
+    print("\n".join(result.misses))
+    return 1 if result.misses or not result.compared else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

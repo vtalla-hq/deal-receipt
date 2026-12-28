@@ -12,13 +12,17 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - Power BI Desktop isn't installed. Deliver the data model, DAX and build steps, and say there is no `.pbix`.
 
 ## Done
-- E1 for the announcement: 467 facts, each found on its page (`scripts/verify_facts.py`), printed totals reconciled in SQL (`scripts/build_db.py`).
-- Prior art, `docs/CONTRACT.md`, assumptions, scenarios.
+- E1 for the announcement: 469 facts, each found on its page (`scripts/verify_facts.py`), 66 printed totals reconciled in SQL (`scripts/build_db.py`).
+- E2 workbook built (Opus agent A) and E4 checker built (Opus agent B), apart from each other. `uv run python checker/compare.py`: 1,112 cells, 0 misses, first real comparison (after one header-matching fix in the checker).
+- `docs/RECEIPT_PLAN.md`: how the deal will be judged, committed before any later figure was loaded.
 
 ## In progress
-- E2 workbook: Opus agent, owns `scripts/build_model.py`, `scripts/excel.py`, `model/`, `tests/test_model.py`.
-- E4 checker: a different Opus agent, owns `checker/`, `tests/test_checker.py`. Works from the contract and the CSVs, not from E2's code.
-- `scripts/download.py` in the background for the later Rogers reports. Not to be opened yet.
+- E2 review by a new Opus agent, from the sources and the finished file only.
+- Neon agent checks all 469 facts against the pages.
+- `scripts/download.py` in the background for the later Rogers reports. Not to be opened before the tag.
+
+## Known issue to fix in the same batch as the review
+- Terminal value: in 2027 depreciation is above capital spending plus new leases, which overstates the tax shield forever.
 
 ## Next
-- Compare the two, E2 review by a new agent, fix, tag `announcement-day`. Then later results.
+- Fix findings in both the workbook (agent A) and the checker (agent B), fresh re-check, tag `announcement-day`. Then later results, final workbook with `vba/`, deck, memo, Power BI files, site, P1.

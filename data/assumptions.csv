@@ -27,7 +27,7 @@ shaw.debt_rate,all,,ratio,Shaw.interest_long_term_debt.FY2020,Shaw.debt_at_matur
 shaw.lease_rate,all,,ratio,Shaw.interest_leases.FY2020,Shaw.lease_liabilities_current.FY2020+Shaw.lease_liabilities.FY2020,FY2020 lease interest over closing lease liabilities
 shaw.lease_principal_share,all,,ratio,-Shaw.lease_payments.FY2020,Shaw.lease_liabilities_current.FY2020+Shaw.lease_liabilities.FY2020,FY2020 lease principal over closing lease liabilities
 shaw.dividend_per_share,all,,CAD per share,Shaw.dividend_per_class_b_share.FY2020,,The FY2020 regular dividend. The release says it continues unchanged
-shaw.minimum_cash,all,500,CAD millions,,,Judgement: enough for a company this size to run on. Net debt is the same whatever the split
+shaw.minimum_cash,all,,CAD millions,Shaw.cash_opening.FY2019,,Cash at the start of fiscal 2019. Net debt is the same whatever the split
 general.tax_rate,all,0.263,ratio,,,The rate in both fairness opinions and Shaw's FY2020 statutory rate
 dcf.terminal_growth,all,0.01,ratio,,,"The top of the range in Shaw's own impairment test (cable 0.5%, wireless 1.0%)"
 deal.preferred_redemption_price,all,,CAD per share,Shaw.preferred_redemption_price.FY2020,,The redemption price in the terms of both series
@@ -42,3 +42,18 @@ synergy.phase_in,year3,1,ratio,,,Judgement: a rate of $1 billion reached by the 
 synergy.integration_cost_multiple,all,1,multiple,,,"Judgement: one year of the run-rate, spent once. Not disclosed at announcement"
 synergy.integration_timing,year1,0.6,ratio,,,Judgement: most of the cost comes first
 synergy.integration_timing,year2,0.4,ratio,,,Judgement: most of the cost comes first
+rogers.growth,2021E,0.04,ratio,,,"Revenue fell 7.7% in 2020 with the pandemic. Two years of 4% bring it back to about its 2019 level, then growth fades to 2%. The company gave no 2021 outlook"
+rogers.growth,2022E,0.04,ratio,,,"Revenue fell 7.7% in 2020 with the pandemic. Two years of 4% bring it back to about its 2019 level, then growth fades to 2%. The company gave no 2021 outlook"
+rogers.growth,2023E,0.03,ratio,,,"Revenue fell 7.7% in 2020 with the pandemic. Two years of 4% bring it back to about its 2019 level, then growth fades to 2%. The company gave no 2021 outlook"
+rogers.growth,2024E,0.025,ratio,,,"Revenue fell 7.7% in 2020 with the pandemic. Two years of 4% bring it back to about its 2019 level, then growth fades to 2%. The company gave no 2021 outlook"
+rogers.growth,2025E,0.02,ratio,,,"Revenue fell 7.7% in 2020 with the pandemic. Two years of 4% bring it back to about its 2019 level, then growth fades to 2%. The company gave no 2021 outlook"
+rogers.growth,2026E,0.02,ratio,,,"Revenue fell 7.7% in 2020 with the pandemic. Two years of 4% bring it back to about its 2019 level, then growth fades to 2%. The company gave no 2021 outlook"
+rogers.growth,2027E,0.02,ratio,,,"Revenue fell 7.7% in 2020 with the pandemic. Two years of 4% bring it back to about its 2019 level, then growth fades to 2%. The company gave no 2021 outlook"
+rogers.margin,all,0.42,ratio,,,Adjusted EBITDA was 42.1% of revenue in 2020 and 41.2% in 2019
+rogers.capex_share,all,,ratio,-Rogers.capital_expenditures.FY2020-Rogers.capital_expenditures.FY2019,Rogers.revenue.FY2020+Rogers.revenue.FY2019,"Two-year share of revenue, because the pandemic cut 2020 spending"
+rogers.depreciation_share,all,,ratio,-Rogers.depreciation_amortization.FY2020-Rogers.depreciation_amortization.FY2019,Rogers.revenue.FY2020+Rogers.revenue.FY2019,"Two-year share of revenue, to match capital spending"
+rogers.debt_rate,all,,ratio,Rogers.average_borrowing_rate.FY2020,,Average rate on all borrowings after hedges
+rogers.lease_rate,all,,ratio,Rogers.interest_leases.FY2020,Rogers.lease_liabilities_current.FY2020+Rogers.lease_liabilities.FY2020,2020 lease interest over closing lease liabilities
+rogers.lease_principal_share,all,,ratio,-Rogers.lease_payments.FY2020,Rogers.lease_liabilities_current.FY2020+Rogers.lease_liabilities.FY2020,2020 lease principal over closing lease liabilities
+rogers.dividend_per_share,all,,CAD per share,Rogers.dividend_per_share.FY2020,,Held at the 2020 dividend
+rogers.minimum_cash,all,,CAD millions,Rogers.cash.FY2019,,"Cash at the end of 2019, before the pandemic build-up"

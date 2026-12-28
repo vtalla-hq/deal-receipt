@@ -12,10 +12,13 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - Power BI Desktop isn't installed. Deliver the data model, DAX and build steps, and say there is no `.pbix`.
 
 ## Done
-- Repo, CI, SQL layer, fact checker, Shaw and deal facts, prior art, `docs/CONTRACT.md` (model rules), Shaw and deal assumptions, scenarios.
+- E1 for the announcement: 467 facts, each found on its page (`scripts/verify_facts.py`), printed totals reconciled in SQL (`scripts/build_db.py`).
+- Prior art, `docs/CONTRACT.md`, assumptions, scenarios.
 
 ## In progress
-- `scripts/download.py` in the background, Rogers 2020 annual report first.
+- E2 workbook: Opus agent, owns `scripts/build_model.py`, `scripts/excel.py`, `model/`, `tests/test_model.py`.
+- E4 checker: a different Opus agent, owns `checker/`, `tests/test_checker.py`. Works from the contract and the CSVs, not from E2's code.
+- `scripts/download.py` in the background for the later Rogers reports. Not to be opened yet.
 
 ## Next
-- Rogers FY2020 and FY2019 facts and assumptions, then the workbook (E2, own agent), review (new agent) and checker (E4, another agent), then tag `announcement-day`.
+- Compare the two, E2 review by a new agent, fix, tag `announcement-day`. Then later results.

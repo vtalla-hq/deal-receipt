@@ -122,6 +122,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "matplotlib" },
+    { name = "ms-ovba", marker = "sys_platform == 'win32'" },
     { name = "pytest" },
     { name = "python-pptx" },
     { name = "pywin32", marker = "sys_platform == 'win32'" },
@@ -139,6 +140,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "ms-ovba", marker = "sys_platform == 'win32'", specifier = "==0.0.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "python-pptx", specifier = ">=1.0.2" },
     { name = "pywin32", marker = "sys_platform == 'win32'", specifier = ">=312" },
@@ -529,6 +531,51 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/7b/30/687ccce22f66a57fed85942450e88062773bcbf1a42914e70c7148ec71dc/matplotlib-3.11.2-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:75b6d88402770e181b5d06a67dda4129c31da7d05004d63a21c310ec78d1b83c", size = 10824960, upload-time = "2026-09-11T19:05:13.9Z" },
     { url = "https://files.pythonhosted.org/packages/d3/34/117fe35a8d05054b4b34d2d29287099927c24c3841d36e06d9fa2f20c1cf/matplotlib-3.11.2-cp315-cp315t-win_amd64.whl", hash = "sha256:a6939df7567114b6bac7f4c5e06c84a67f197c1b2f2e4b234d4eecb3bfec9482", size = 9551204, upload-time = "2026-09-11T19:05:16.48Z" },
     { url = "https://files.pythonhosted.org/packages/63/5a/9f440e7bec8b80d0af2a65d1165b2f4e718982dad785531f62255d9ff19b/matplotlib-3.11.2-cp315-cp315t-win_arm64.whl", hash = "sha256:d480038c83691532ed52ff3147db51fa902fc78cb2d8349993a1cdb684435bff", size = 9233946, upload-time = "2026-09-11T19:05:19.063Z" },
+]
+
+[[package]]
+name = "ms-cfb"
+version = "0.0.6"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "python-red-black-trees" },
+    { name = "pyyaml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/41/92/1de35547c3742e8b6d6be6cc7e2fbd9c1cf76a380e92317ed79d327b7958/ms_cfb-0.0.6.tar.gz", hash = "sha256:f49fcd18345a6f834ca33aa3d64c41ba973cb65ce6f7900b3ac529bbf6503992", size = 20498, upload-time = "2026-03-30T13:23:09.539Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a2/e3/4dfc661edad9e7ec031b85534441c08a5283947d1706c49b93f5c93b632d/ms_cfb-0.0.6-py3-none-any.whl", hash = "sha256:785f05a306262e95496551cebe6e17290a4ac2f69cabd08b577e8726e66365d7", size = 30405, upload-time = "2026-03-30T13:23:07.956Z" },
+]
+
+[[package]]
+name = "ms-ovba"
+version = "0.0.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "ms-cfb" },
+    { name = "ms-ovba-compression" },
+    { name = "ms-ovba-crypto" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/3b/24/a47fa2d57cb99847d06f6443623f4693c8af75a46ecc75a199513281e4f2/ms_ovba-0.0.1.tar.gz", hash = "sha256:c2319e2f8d4364d65eeee5fc24595c0129801ff0a00a5e3dcad3639367c85d44", size = 19098, upload-time = "2026-04-12T23:28:22.951Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ef/56/01a89f1f1632e80936dd5a2c84455f11da27fe52dfcb789ac67a894b65ee/ms_ovba-0.0.1-py3-none-any.whl", hash = "sha256:da093525428effce8d432784b598212d95e7f906e7a7b3422a6b80d9a183b400", size = 35523, upload-time = "2026-04-12T23:28:21.837Z" },
+]
+
+[[package]]
+name = "ms-ovba-compression"
+version = "1.0.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/4e/04/d0a30fa1f8122b2d7d6efd6dae7adae0a96d8e37ee0e9b7c02b6971942dc/ms_ovba_compression-1.0.1.tar.gz", hash = "sha256:a64c072d2ffb4ed5c4332b6ff3cb54987a879410edbc6e8794ddf222d469d13f", size = 10922, upload-time = "2026-03-23T00:43:09.221Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/42/ed/cd046d444194a8de772c1d1b51c13661864d6b6a10fe77bf72e8792caaf1/ms_ovba_compression-1.0.1-py3-none-any.whl", hash = "sha256:12881bb1ab3d86c8eb2d30f539cd6bc180cdc4a6b2d8d8e59a678719951ed9ba", size = 8904, upload-time = "2026-03-23T00:43:08.19Z" },
+]
+
+[[package]]
+name = "ms-ovba-crypto"
+version = "2.0.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/b8/e2/fdfee0d5749833081fb1b00d1e4aad8f6d7a6b6264b46d7ad7b116d246ed/ms_ovba_crypto-2.0.1.tar.gz", hash = "sha256:1bfced6bfab8a41a64a285156a67cf67e861de32fe402d5f4689ec311a5d3c58", size = 4670, upload-time = "2026-03-23T17:38:02.247Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a0/06/ea8aeb1b121f63ff530f7398dd67300a0e01763e2f47cc7c3104f2fce666/ms_ovba_crypto-2.0.1-py3-none-any.whl", hash = "sha256:b0ab57b4494368c32154d7302a06529a5f0207d795f786fba4ae1289cc949e4d", size = 4916, upload-time = "2026-03-23T17:38:01.465Z" },
 ]
 
 [[package]]
@@ -962,6 +1009,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/52/a9/0c0db8d37b2b8a645666f7fd8accea4c6224e013c42b1d5c17c93590cd06/python_pptx-1.0.2.tar.gz", hash = "sha256:479a8af0eaf0f0d76b6f00b0887732874ad2e3188230315290cd1f9dd9cc7095", size = 10109297, upload-time = "2024-08-07T17:33:37.772Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d9/4f/00be2196329ebbff56ce564aa94efb0fbc828d00de250b1980de1a34ab49/python_pptx-1.0.2-py3-none-any.whl", hash = "sha256:160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba", size = 472788, upload-time = "2024-08-07T17:33:28.192Z" },
+]
+
+[[package]]
+name = "python-red-black-trees"
+version = "0.0.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f6/58/e91058777eafb5a9901e287e65933d87a286a4300e628dfc8780d11e054c/python_red_black_trees-0.0.2.tar.gz", hash = "sha256:6df290ff6fd26a1984550c347112993a2b36ab1049bcd3cc475e74db4fdacf01", size = 9987, upload-time = "2026-03-30T10:52:39.978Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6e/89/5ec05e8a247daa93547be53aaf7ac2159f5e4ff705cdb16e83783ac721a2/python_red_black_trees-0.0.2-py3-none-any.whl", hash = "sha256:e9203a9824cd5407219a7a104a59cd067c4731c048b8369679136ee79b83ae6b", size = 10307, upload-time = "2026-03-30T10:52:38.758Z" },
 ]
 
 [[package]]

@@ -16,6 +16,8 @@ CREATE TABLE fact (
 CREATE TABLE component (
     entity VARCHAR NOT NULL, statement VARCHAR NOT NULL, total_line VARCHAR NOT NULL,
     line VARCHAR NOT NULL, sign INTEGER NOT NULL CHECK (sign IN (-1, 1)),
+    -- 'yes' for a line some reports don't print. Leaving out a non-zero one still breaks the sum.
+    optional VARCHAR CHECK (optional = 'yes'),
     PRIMARY KEY (entity, statement, total_line, line)
 );
 
@@ -23,7 +25,7 @@ CREATE VIEW reconciliation AS
 SELECT t.entity, t.statement, t.line AS total_line, t.period, t.doc_id,
        t.value AS printed, sum(c.sign * f.value) AS added_up,
        round(t.value - sum(c.sign * f.value), 3) AS difference,
-       count(f.value) AS lines_found, count(*) AS lines_expected
+       count(f.value) AS lines_found, count(*) FILTER (c.optional IS NULL OR f.value IS NOT NULL) AS lines_expected
 FROM fact t
 JOIN component c ON (c.entity, c.statement, c.total_line) = (t.entity, t.statement, t.line)
 LEFT JOIN fact f ON (f.entity, f.statement, f.line, f.period, f.doc_id)

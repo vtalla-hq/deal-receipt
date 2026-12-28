@@ -468,3 +468,9 @@ Rogers,segment,adjusted_ebitda_five_year,FY2017,5502,CAD millions,RCI_AR20,94,94
 Rogers,segment,adjusted_ebitda_five_year,FY2016,5031,CAD millions,RCI_AR20,94,94,"5,031",2018 and before exclude IFRS 16
 Shaw,shares,preferred_shares_a,FY2020,10012393,shares,SHAW_AR20,113,111,"10,012,393",
 Shaw,shares,preferred_shares_b,FY2020,1987607,shares,SHAW_AR20,113,111,"1,987,607",
+Shaw,shares,class_a_shares,FY2020,22372064,shares,SHAW_AR20,113,111,"22,372,064",At year end
+Shaw,shares,class_b_shares,FY2020,490632833,shares,SHAW_AR20,113,111,"490,632,833",At year end
+Shaw,notes,long_term_debt_fair_value,FY2020,5613,CAD millions,SHAW_AR20,130,128,"5,613",Carrying value on the same line is 4548
+Deal,promise,promise_5g_investment,2021-03-15,2500,CAD millions,RELEASE,1,,$2.5 billion,Promise: 5G in Western Canada over five years
+Deal,promise,promise_rural_fund,2021-03-15,1000,CAD millions,RELEASE,1,,$1 billion,Promise: a new fund for rural and Indigenous connectivity
+Deal,promise,promise_extra_investment,2021-03-15,3000,CAD millions,RELEASE,1,,$3 billion,"Promise: additional network, services and technology investment"

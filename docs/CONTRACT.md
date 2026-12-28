@@ -41,19 +41,24 @@ One company standing alone (`Rogers`, `Shaw`). Printed lines are grouped into: c
 - Tax is `t` times pretax income, all paid in cash.
 - Fixed assets = opening + capital spending + new leases - depreciation and amortization. New leases equal lease principal repaid, so the lease balance is flat. Lease principal repaid is a share of opening leases. Intangibles, investments, goodwill, other long-term items and deferred tax stay flat.
 - Dividends: Rogers pays its per-share dividend on its FY2020 basic share count, which is held flat. Shaw pays common dividends per share on its common shares and its preferred dividend.
-- Cash sweep: cash before financing = opening cash + operating cash flow - capital spending - lease principal - dividends. Debt changes by minimum cash minus that figure, but can't fall below 0. Closing cash follows from the cash flow statement.
+- Share buybacks: Shaw bought back shares between its August 2020 balance sheet and the March 2021 share count. Row `buybacks` in 2021E = -(shares at FY2020 - shares at 2021-03-12) x offer price / (1 + the 70% premium), an estimate of what they cost. It is 0 in later years, and is paid like a dividend: out of cash and out of equity.
+- Cash sweep: cash before financing = opening cash + operating cash flow - capital spending - lease principal - dividends - buybacks. Debt changes by minimum cash minus that figure, but can't fall below 0. Closing cash follows from the cash flow statement.
 
 DCF of Shaw
 - Free cash flow = EBITDA - `t` x (EBITDA - depreciation and amortization) - capital spending - new leases - increase in net working capital. Leases count as debt, as they do in the $6 billion the release quotes, so new leases count as spending.
-- Discounted to the start of 2021 at mid-year points (0.5, 1.5 ... 6.5). Cost of capital: the average of the rates rebuilt from the CIBC and TD inputs (capital asset pricing plus their size premium), plus the scenario's adjustment.
-- Terminal value at the end of 2027 (discounted 7 years) by growth: 2027 free cash flow x (1+g)/(rate-g), adjusted for the mid-year point by (1+rate)^0.5. Shown next to it: the middle of the CIBC and TD terminal multiples times 2027 EBITDA, discounted 7 years with no mid-year adjustment.
-- Equity value = enterprise value - debt - leases - preferred shares at redemption value + cash, at FY2020. Per share on the shares in the agreement plus options by the treasury method at the offer price.
+- Valued at closing, the opening of 2022, because that is when Rogers pays. `fcf` is shown from 2021E, but only 2022E to 2027E are discounted, at mid-year points (0.5, 1.5 ... 5.5). `discount_factor` and `pv_fcf` start in 2022E. Cash earned in 2021E is already in the closing balance sheet. Cost of capital: the average of the rates rebuilt from the CIBC and TD inputs (capital asset pricing plus their size premium), plus the scenario's adjustment.
+- Terminal year: capital spending plus new leases is set equal to depreciation and amortization, as it was in FY2020 (1,223 against 1,217). Otherwise the tax saving on depreciation that nobody pays for would run for ever. `terminal_fcf` = (2027 EBITDA - 2027 depreciation and amortization) x (1-t) - 2027 increase in net working capital.
+- Growth after 2027 is the assumption plus the scenario's growth lever.
+- Terminal value at the end of 2027 (discounted 6 years) by growth: `terminal_fcf` x (1+g)/(rate-g), adjusted for the mid-year point by (1+rate)^0.5. Shown next to it: the middle of the CIBC and TD terminal multiples times 2027 EBITDA, discounted 6 years with no mid-year adjustment. `implied_growth` uses `terminal_fcf` too.
+- Equity value = enterprise value - debt - leases - preferred shares at redemption value + cash, on Shaw's 2021E balance sheet. Per share on the shares in the agreement plus options by the treasury method at the offer price.
+- `Comps` stays at the announcement: FY2020 EBITDA, and FY2020 debt, leases, preferred shares and cash, with the buybacks taken off cash. That figure is the row `net_debt_at_announcement`.
 
 Deal
 - Cash price: $40.50 for every share outside the family, $16.20 for each family share. Share part: the fixed 23.6 million Rogers shares, at (40.50-16.20)/0.417206775 per share.
-- Uses: cash to shareholders, Rogers shares, options cashed out at offer price less exercise price, preferred shares redeemed at $25 (counts are the facts `Shaw.preferred_shares_a.FY2020` and `Shaw.preferred_shares_b.FY2020`), fees. Sources: Rogers shares and new debt. Rogers' spare cash has already gone to repay debt in 2021E, so no cash on hand appears.
+- Uses: cash to shareholders, Rogers shares, options cashed out at offer price less exercise price (never below 0), preferred shares redeemed at $25 (counts are the facts `Shaw.preferred_shares_a.FY2020` and `Shaw.preferred_shares_b.FY2020`), fees. Sources: Rogers shares and new debt. Rogers' spare cash has already gone to repay debt in 2021E, so no cash on hand appears.
 - Purchase price for accounting = cash to shareholders + share value + options. Fees are expensed at closing against equity, with no tax relief.
 - Net assets acquired = Shaw's 2021E equity - preferred shares redeemed at $25 - Shaw's old goodwill + customer relationships uplift - deferred tax on the uplift. Goodwill = price - net assets acquired.
+- Shaw's debt comes over at book value. That is a simplification: its fair value was 1,065 higher at FY2020. `goodwill_debt_at_fair_value` = goodwill + (fair value - book value) x (1-t) shows the effect; it changes no cash.
 
 ProForma
 - Closing balance sheet: Rogers 2021E + Shaw 2021E + adjustments, one column each, and it must balance.
@@ -68,19 +73,21 @@ Accretion
 - Without synergies: remove each year's synergies and integration costs after tax, and also the interest saved on the cash they brought in, compounding at the deal debt rate after tax. This must equal the "no synergies" scenario within 0.001 per share.
 
 Value and return
-- Enterprise value paid = equity price at $40.50 on all shares (family at $16.20 plus the share value) + options + preferred at redemption + FY2020 debt + leases - cash.
-- Value of synergies = after-tax synergies less integration costs, 2022E to 2027E at the same mid-year points, then a perpetuity with no growth on the after-tax run-rate.
-- Net value to Rogers = Shaw's DCF enterprise value + value of synergies - enterprise value paid - fees.
-- Return on the deal = (Shaw EBITDA - Shaw depreciation and amortization + synergies) x (1-t) / (enterprise value paid + fees + integration costs so far), against the cost of capital.
+- `ev_paid` (at the announcement, to compare with the release and with other deals) = equity price at $40.50 on all shares (family at $16.20 plus the share value) + options + `net_debt_at_announcement`.
+- `ev_paid_closing` (to compare with values at closing) = the same equity price and options + preferred at redemption + Shaw's 2021E debt + leases - cash.
+- Value of synergies = after-tax synergies less integration costs, 2022E to 2027E at the same mid-year points from closing, then a perpetuity with no growth on the after-tax run-rate.
+- Net value to Rogers = Shaw's DCF enterprise value + value of synergies - `ev_paid_closing` - fees. The same with the multiple method: `net_value_multiple`, `synergies_needed_multiple`.
+- `extra_investment_cost`: the release's $1 billion fund and $3 billion of additional investment, spread evenly over five years from closing and discounted at the same mid-year points, before any tax saving. The release doesn't say how much of it is new spending, so it's left out of net value and shown beside it as the most it could cost.
+- Return on the deal = (Shaw EBITDA - Shaw depreciation and amortization + synergies) x (1-t) / (`ev_paid_closing` + fees + integration costs so far), against the cost of capital.
 
 ## Sheets, in order
-1. `Cover`: what this is, colour key, headline outputs, all-checks light, "Not investment advice. Not connected to Rogers or Shaw."
+1. `Cover`: what this is, colour key, headline outputs next to what the company announced (accretion "significant from the first year", leverage "just over 5x", payout below 30%), break-even synergies by both methods with their range, the simplifications that matter, all-checks light, "Not investment advice. Not connected to Rogers or Shaw."
 2. `Inputs`: every fact used, with id, value, unit, document, page and link; every assumption with its reason; the scenario table and the live scenario column.
 3. `Rogers`, 4. `Shaw`: standalone three statements, 2019A to 2027E, Shaw with segments and free cash flow. History shows the grouping, and grouped totals equal the printed totals.
 5. `DCF`, 6. `Comps` (five precedents, range, implied Shaw value per share), 7. `Deal`, 8. `ProForma`, 9. `Accretion`, 10. `Returns` (value and return).
-11. `Sensitivity`: Shaw value per share by cost of capital and growth; net value to Rogers by synergies and cost of capital; first-full-synergy-year (2024E) accretion by synergies and deal debt rate. Excel data tables. A data table needs its input cell on its own sheet, so `Sensitivity` holds adders for cost of capital, growth, synergies and debt rate (all 0 at rest) that the model adds to the live scenario.
-12. `Scenarios`: the scenario selector (a number, 1 = base) and an Excel data table over it: 2022E to 2024E accretion, leverage at closing and 2024E, net value, return in 2024E, largest balance error.
-13. `Checks`: each check with value, tolerance and pass or fail, and one total. At least: the balance sheet in every period for Rogers, Shaw, closing and merged; closing cash against the cash flow statement; sources equal uses; grouped history against printed totals; no-synergy path; largest balance error over all scenarios.
+11. `Sensitivity`: Shaw value per share by cost of capital and growth; net value to Rogers by synergies and cost of capital; first-full-synergy-year (2024E) accretion by synergies and deal debt rate. Excel data tables. A data table needs its input cell on its own sheet, so `Sensitivity` holds adders for cost of capital, growth, synergies and debt rate (all 0 at rest) that the model adds to the live scenario. Two more one-way tables: net value and synergies needed, by both methods, at a cost of capital of 5.0%, base and 6.0% (the CIBC range); and 2024E accretion with and without synergies at the base deal debt rate and at Rogers' own 4.09% average rate.
+12. `Scenarios`: the scenario selector (a number, 1 = base) and an Excel data table over it: 2022E to 2024E accretion, leverage at closing and 2024E, net value, return in 2024E, cost of capital, largest balance error.
+13. `Checks`: each check with value, tolerance and pass or fail, and one total. At least: the balance sheet in every period for Rogers, Shaw, closing and merged; closing cash against the cash flow statement; sources equal uses; grouped history against printed totals; no-synergy path; largest balance error over all scenarios; cost of capital at least 2 points above growth; all four sensitivity adders at 0; `ev_paid` within 500 of the release's rounded $26 billion; merged revenue, EBITDA (less synergies), capital spending and depreciation equal to Rogers plus Shaw in every year.
 
 ## Row ids
 The checker looks for these. Other rows are allowed. Costs, taxes, spending and dividends are shown as negative numbers; balances as positive numbers.
@@ -89,20 +96,20 @@ The checker looks for these. Other rows are allowed. Costs, taxes, spending and 
 - Income: `revenue`, `ebitda`, `depreciation`, `restructuring`, `interest`, `other`, `pretax`, `tax`, `net_income`; `Rogers` also `shares` (millions) and `eps`. Forecast `restructuring` and `other` are 0. In history, `interest` is all finance costs and `other` is whatever else lies between EBITDA and pretax income.
 - `Shaw` also: `revenue_wireline`, `revenue_wireless`, `revenue_eliminations`, `ebitda_wireline`, `ebitda_wireless`.
 - Balance: `cash`, `working_assets`, `fixed_assets`, `intangibles`, `investments`, `other_assets`, `goodwill`, `total_assets`, `debt`, `leases`, `working_liabilities`, `other_liabilities`, `deferred_tax`, `equity`, `total_liabilities_equity`, `balance_check`.
-- Cash flow, forecast years only: `cfo`, `change_working_capital` (inside `cfo`), `capex`, `lease_principal`, `dividends`, `debt_change`, `cash_change`.
+- Cash flow, forecast years only: `cfo`, `change_working_capital` (inside `cfo`), `capex`, `lease_principal`, `dividends`, `buybacks` (`Shaw` only), `debt_change`, `cash_change`.
 
-`DCF`, 2021E to 2027E: `fcf`, `discount_factor`, `pv_fcf`. Single values: `cost_of_equity_cibc`, `wacc_cibc`, `cost_of_equity_td`, `wacc_td`, `wacc`, `growth`, `pv_terminal_growth`, `ev_growth`, `pv_terminal_multiple`, `ev_multiple`, `net_debt_and_preferred`, `equity_value`, `diluted_shares` (millions), `value_per_share`, `value_per_share_multiple`, `implied_growth` (the growth the multiple method implies).
+`DCF`: `fcf` 2021E to 2027E; `discount_factor`, `pv_fcf` 2022E to 2027E. Single values: `cost_of_equity_cibc`, `wacc_cibc`, `cost_of_equity_td`, `wacc_td`, `wacc`, `growth`, `terminal_fcf`, `pv_terminal_growth`, `ev_growth`, `pv_terminal_multiple`, `ev_multiple`, `net_debt_and_preferred`, `equity_value`, `diluted_shares` (millions), `value_per_share`, `value_per_share_multiple`, `implied_growth` (the growth the multiple method implies).
 
-`Comps`: `multiple_low`, `multiple_median`, `multiple_average`, `multiple_high`, `ebitda_base` (Shaw FY2020), `value_per_share_low`, `value_per_share_median`, `value_per_share_high`, `deal_multiple` (enterprise value paid over FY2020 EBITDA).
+`Comps`: `net_debt_at_announcement`, `multiple_low`, `multiple_median`, `multiple_average`, `multiple_high`, `ebitda_base` (Shaw FY2020), `value_per_share_low`, `value_per_share_median`, `value_per_share_high`, `deal_multiple` (enterprise value paid over FY2020 EBITDA).
 
-`Deal`: `cash_to_shareholders`, `share_value`, `options_cost`, `preferred_redemption`, `fees`, `total_uses`, `new_debt`, `total_sources`, `new_shares` (millions), `issue_price`, `equity_price`, `purchase_price`, `uplift`, `uplift_deferred_tax`, `net_assets_acquired`, `goodwill`, `ev_paid`.
+`Deal`: `cash_to_shareholders`, `share_value`, `options_cost`, `preferred_redemption`, `fees`, `total_uses`, `new_debt`, `total_sources`, `new_shares` (millions), `issue_price`, `equity_price`, `purchase_price`, `uplift`, `uplift_deferred_tax`, `net_assets_acquired`, `goodwill`, `goodwill_debt_at_fair_value`, `ev_paid`, `ev_paid_closing`.
 
-`ProForma`: a closing balance sheet with the columns Rogers, Shaw, Adjustments and Closing, using the balance ids with the prefix `closing_`; then, by year from 2022E, the income, balance and cash flow ids above plus `synergies`, `integration`, `uplift_amortization`, `debt_rogers`, `debt_shaw`, `debt_deal`, `leverage`. `leverage_closing` is a single value. Here `ebitda` includes synergies, and `depreciation` leaves out `uplift_amortization`.
+`ProForma`: a closing balance sheet with the columns Rogers, Shaw, Adjustments and Closing, using the balance ids with the prefix `closing_`; then, by year from 2022E, the income, balance and cash flow ids above plus `synergies`, `integration`, `uplift_amortization`, `debt_rogers`, `debt_shaw`, `debt_deal`, `leverage`. `leverage_closing` is a single value, and so is `leverage_2020`: both companies' FY2020 net debt (Shaw's with the buybacks, without preferred shares) plus `new_debt`, on their FY2020 EBITDA, less the same derivative assets. `payout` = dividends over net income, by year. Here `ebitda` includes synergies, and `depreciation` leaves out `uplift_amortization`.
 
 `Accretion`, 2022E to 2027E: `eps_alone`, `eps_merged`, `accretion` (merged over alone, less 1), `eps_cash_merged`, `accretion_cash`, `eps_no_synergies`, `accretion_no_synergies`.
 
-`Returns`: single values `value_synergies`, `shaw_value`, `net_value`, `synergies_needed` (the yearly run-rate at which `net_value` is 0); by year from 2022E `nopat`, `invested_capital`, `return_on_deal`, `cost_of_capital`.
+`Returns`: single values `value_synergies`, `shaw_value`, `net_value`, `synergies_needed` (the yearly run-rate at which `net_value` is 0), `net_value_multiple`, `synergies_needed_multiple`, `extra_investment_cost`; by year from 2022E `nopat`, `invested_capital`, `return_on_deal`, `cost_of_capital`.
 
-`Scenarios`: one row per scenario, number in A, name in B, then columns headed `accretion_2022E`, `accretion_2023E`, `accretion_2024E`, `leverage_closing`, `leverage_2024E`, `net_value`, `return_2024E`, `largest_balance_error`.
+`Scenarios`: one row per scenario, number in A, name in B, then columns headed `accretion_2022E`, `accretion_2023E`, `accretion_2024E`, `leverage_closing`, `leverage_2024E`, `net_value`, `return_2024E`, `cost_of_capital`, `largest_balance_error`.
 
 `Checks`: columns id, description, value, tolerance, pass. The last row is `all_checks`, with 1 when every check passes.

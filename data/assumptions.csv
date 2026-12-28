@@ -57,3 +57,6 @@ rogers.lease_rate,all,,ratio,Rogers.interest_leases.FY2020,Rogers.lease_liabilit
 rogers.lease_principal_share,all,,ratio,-Rogers.lease_payments.FY2020,Rogers.lease_liabilities_current.FY2020+Rogers.lease_liabilities.FY2020,2020 lease principal over closing lease liabilities
 rogers.dividend_per_share,all,,CAD per share,Rogers.dividend_per_share.FY2020,,Held at the 2020 dividend
 rogers.minimum_cash,all,,CAD millions,Rogers.cash.FY2019,,"Cash at the end of 2019, before the pandemic build-up"
+deal.extra_investment_years,all,5,years,,,"The release gives five years for the 5G part. We spread the fund and the additional investment over the same five years"
+check.rate_growth_gap,all,0.02,ratio,,,"Judgement: with less than 2 points between the cost of capital and growth, a terminal value isn't meaningful"
+check.transaction_value_tolerance,all,500,CAD millions,,,The release rounds the transaction value to the nearest billion

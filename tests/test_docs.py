@@ -40,6 +40,10 @@ FIGURES = [
     *((name, text) for name in (RESULTS, DEFEND) for text in one("{:,.0f}", ("Deal", "goodwill", "Value"))),
     *((name, text) for name in (RESULTS, DEFEND) for row in ("accretion", "accretion_no_synergies")
       for text in one("{:.1%}", ("Accretion", row, "2024E"))),
+    (README, "{:.1%} in 2022, {:.1%} in 2023, {:.1%} in 2024 and {:.1%} in 2025".format(
+        *(F["Forecast", "actual_return_on_capital", f"FY{year}"] for year in range(2022, 2026)))),
+    *((README, text) for text in one("the return is {:.1%}", ("Receipt", "deal_return_consent_fees", "Average"))),
+    *((README, text) for text in one("below the ${:.2f} we forecast", ("Receipt", "eps_adjusted", "rogers_alone"))),
     (DEFEND, f"fall {-F['Accretion', 'accretion', '2022E']:.1%}"),
 ]
 
@@ -47,3 +51,16 @@ FIGURES = [
 @pytest.mark.parametrize(("name", "text"), FIGURES)
 def test_a_figure_in_a_document_is_the_workbooks(name, text):
     assert text in (ROOT / name).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("name", [README, "site/index.html", "scripts/build_deck.py", "scripts/build_memo.py"])
+def test_the_early_interest_is_the_workbooks(name):
+    """This figure is only in a note in the workbook, so it's typed in each document."""
+    assert "cost about $0.31 a share in 2022" in F["Receipt", "eps_adjusted_with_depreciation", "source"]
+    assert "about $0.31" in (ROOT / name).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("name", [README, "site/index.html"])
+def test_the_cash_dividend_share_is_the_workbooks(name):
+    share = -F["Results", "Rogers.dividends_paid.FY2024.RCI_AR24", "Value"] / F["Results", "Rogers.free_cash_flow.FY2024.RCI_AR24", "Value"]
+    assert f"Cash dividends alone were {share:.0%} of free cash flow" in (ROOT / name).read_text(encoding="utf-8")

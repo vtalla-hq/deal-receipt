@@ -3,9 +3,9 @@
 Did Rogers' purchase of Shaw deliver what the company promised, and did shareholders get their money's worth?
 
 **Partly, and not clearly.** Rogers reported the $1 billion a year of savings it promised, but no filing lets us check it. Compared with
-two rivals, its 2024 accounts show between $0.1 and $1.2 billion. The deal earned 5.2% on its price in 2024 on our planned measure, near
-the low end of the 5% to 6% cost of capital that CIBC estimated for Shaw in 2021, and 2.4% after all the depreciation Rogers books on
-what it bought.
+two rivals, its 2024 accounts show between $0.1 and $1.2 billion, about $0.6 billion on average. We estimate the deal earned 5.2% on its price in
+2024 (4.2% to 6.3%, depending on the rival). That is near the low end of the 5% to 6% cost of capital that Shaw's bank CIBC estimated in
+2021. After all the depreciation Rogers books on what it bought, it earned 2.4% (1.4% to 3.5%).
 
 **See it:** https://deal-receipt.vercel.app
 
@@ -26,9 +26,9 @@ All money is in Canadian dollars. BCE and TELUS stand in for "no merger", so mos
 | Savings above $1 billion a year within two years | Rogers reported $1 billion a year by early 2024 | company says met, filings can't confirm |
 | Much higher earnings per share, as reported | $3.33 in 2022, $3.25 in 2024 | not met |
 | The same, as Rogers adjusts it | $3.79 to $5.09. With the $917 million of depreciation it leaves out: $3.82 | met, on Rogers' own measure only |
-| Much higher cash flow per share | $8.90 to $10.64 | met |
+| Much higher cash flow per share | $8.90 to $10.64. Rogers gave no number, so met means above both 2022 and our forecast for Rogers alone | met |
 | Debt just over 5 times yearly earnings at closing | 5.1 with a full year of Shaw, 6.2 as reported | met |
-| Dividends below 30% within 24 months | 35.2% of free cash flow, 61.8% of net income | not met |
+| Dividends below 30% within 24 months | 35.2% of free cash flow, 61.8% of net income. Rogers didn't say 30% of what, so we needed both below it. Cash dividends alone were 24% of free cash flow | not met |
 | Investment-grade credit rating kept | Yes, at four agencies | met |
 | Closing in the first half of 2022 | April 3, 2023 | not met |
 
@@ -55,8 +55,9 @@ later reports --> facts with pages --> forecast against actual, two peers --> re
                                           separate Python program recomputes every sheet
 ```
 
-1. The 2021 model uses only documents published by announcement day. It was committed and tagged `announcement-day`, together with
-   the [rules for judging](docs/RECEIPT_PLAN.md), before any later figure was loaded. Changes made to the rules afterwards are listed there.
+1. The 2021 model uses only documents published by announcement day, plus the bank opinions in Shaw's shareholder circular that April.
+   We built it in December 2026. It was committed and tagged `announcement-day`, together with the
+   [rules for judging](docs/RECEIPT_PLAN.md), before any later figure was loaded. Changes made to the rules afterwards are listed there.
 2. The 2024 results are compared with that forecast, and with how costs and margins moved at BCE and TELUS.
 3. Python and Excel agree on all 1,599 cells compared, to within 0.001 on amounts and 0.000001 on ratios.
 
@@ -81,7 +82,13 @@ ten minutes between files from Rogers, as that site asks.
 - **The rules weren't written blind.** We already knew that the deal closed, that Rogers reported $1 billion, and a few later debt figures.
   The [plan](docs/RECEIPT_PLAN.md) lists what was known.
 - **The planned return sits on the edge.** 5.2% is just inside the range. Without the 2022 outage credits it is 4.7%, just below.
-- The lower return, 2.4%, was added after the results were known. So were the $3.82 and the outage view. None changes a verdict.
+- The lower return, 2.4%, was added after the results were known. So were the $3.82 and the outage view. None is used for a verdict, but
+  all three are worse: 2.4% and 4.7% fall below the 5% to 6% range, and $3.82 is below the $4.67 we forecast for Rogers alone.
+- The price leaves out $819 million of fees Rogers paid to keep the Shaw financing when closing slipped. With them the return is 5.1%.
+- 2022 isn't a clean starting point. Interest on money borrowed early for Shaw had already cut its earnings by about $0.31 a share.
+- Rogers' after-tax return on all its capital was 8.4% in 2022, 6.0% in 2023, 6.5% in 2024 and 5.5% in 2025. The deal isn't the only
+  reason it moved: Rogers took in MLSE, a sports company, in 2025.
+- Net income in 2024 was 46% below the forecast and finance costs 49% above it. Those two forecasts still include Shaw's wireless business.
 - Shaw's wireless business wasn't all sold. About 501,000 Shaw Mobile customers stayed with Rogers, and we can't separate their costs.
 - Shaw's 2022 depreciation for its cable business isn't printed. We split its total by revenue.
 - The forecast assumed the deal would close at the start of 2022. It closed 15 months later, so the forecast's 2024 had more time to save.

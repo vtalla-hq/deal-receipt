@@ -56,8 +56,10 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - P1, fresh clone of bfb886a (December 28, 2026): `uv sync --locked`, then 396 tests passed, none skipped; `build_db.py` 1,141 facts and 173 totals, 0 wrong; `compare.py` 1,599 cells, 0 misses; ruff clean. CI green on the same commit.
 - P1, history scan of the same commit: 46 commits, 185 stored files, nothing found. Every commit uses the noreply address. No filings or long excerpts in git.
 
+- A new reader (Opus, no earlier contact) read the site, deck, memo, README and receipt. After one look it said what the page checks and found, and what puzzled it. 287 displayed figures checked, 0 differed. Verdict "publish after fixes": two blockers, both in the wording (the 5% to 6% cost of capital comes from Shaw's April 2021 circular, not from announcement-day documents, and the site made a December 2026 forecast sound like one from 2021), 20 to fix and 9 minor. All fixed.
+
 ## In progress
-- Someone new reads the site, deck, memo and the receipt sheet.
+- A new agent re-checks those fixes.
 
 ## Next
-- Fix what they find, repeat the scan on the last commit, report to the coordinator.
+- Repeat the fresh clone and the scan on the last commit, report to the coordinator.

@@ -26,9 +26,12 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 
 - Round 2 re-check (new Opus agent, 36 deliberate breaks): rebuild matched to 2e-11. Main findings: the last year grew for free (net value about 900 too high), 19 breaks weren't caught by the Checks sheet, break-even let the integration bill shrink. All accepted; rules changed in commits 62fd125 and 2f6ccb5. Shaw's debt stays at book value, with the effect of fair value (up to 785 after tax) stated on the cover.
 
+- Round 2 fixes, commit 721f5ff. Compare: 1,243 cells, 0 misses. Tests: 70 passed. Workbook checks: 49 of 49 in real Excel. All 19 breaks the reviewer got past the checks now fail them.
+- Base case: net value 8,815 (growth) or 10,207 (multiple); -3,791 or -2,399 without synergies; break-even about 340 or 230 a year; Shaw 33.34 or 36.12 a share against 40.50; 2022E/23E/24E accretion -12.6% / +10.6% / +30.6%.
+- Every source document is downloaded and matches its checksum. The later ones are unopened.
+
 ## In progress
-- Round 3, the last: agent A updates the workbook, agent B the checker, apart from each other.
-- `scripts/download.py` in the background for the Rogers 2022 report. No later report is opened before the tag.
+- Round 3 re-check by a new Opus agent: freeze or not.
 
 ## Next
-- Compare, short re-check by a new agent, tag `announcement-day`. Then later results, final workbook, deck, memo, Power BI files, site, P1.
+- Tag `announcement-day` and add the test that the frozen file matches the tag. Then later results, final workbook, deck, memo, Power BI files, site, P1.

@@ -4,7 +4,7 @@ import sys
 import openpyxl
 import pytest
 
-from checker import compare, recompute
+from checker import compare, receipt, recompute
 
 
 @pytest.fixture
@@ -13,6 +13,8 @@ def inp():
 
 
 RIGHT_TERMINAL = recompute.terminal_cash_flow
+RIGHT_PARTS = receipt.price_parts
+ROGERS_ALONE = 7  # where write_final puts that column
 GRIDS = [("growth", "cost of capital", (0.005, 0.005)), ("cost of capital", "synergy", (0.005, 500)),
          ("deal debt", "synergy", (0.01, 500))]
 
@@ -352,11 +354,212 @@ def test_exit_codes(workbook, tmp_path):
 
 
 def test_every_tight_tolerance_belongs_to_a_row(inp):
-    rows = {row for columns in recompute.model(inp).values() for values in columns.values() for row in values}
-    assert compare.RATIOS <= rows | set(recompute.scenario_table(inp)[1])
+    sheets = [*recompute.model(inp).values(), *receipt.receipt(inp, receipt.Later()).values()]
+    rows = {row for columns in sheets for values in columns.values() for row in values}
+    assert compare.RATIOS <= rows | set(recompute.scenario_table(inp)[1]) | {"difference_share"}
 
 
 @pytest.mark.skipif(not compare.WORKBOOK.exists(), reason="the announcement-day workbook hasn't been built yet")
 def test_the_real_workbook_matches():
     result = compare.compare()
+    assert result.compared and result.misses == []
+
+
+# --- The final sheets ---
+
+FINAL = compare.ROOT / "model" / "final" / "deal_receipt.xlsx"
+
+
+@pytest.fixture
+def later():
+    return receipt.Later()
+
+
+def write_final(path, inp, later):
+    """The frozen sheets and the final ones, each table under its own header row, as the contract lays them out."""
+    write_workbook(path, inp)
+    book = openpyxl.load_workbook(path)
+    for name, columns in receipt.receipt(inp, later).items():
+        sheet = book.create_sheet(name)
+        for _ in range(3):
+            sheet.append([name])
+        previous = None
+        for row in dict.fromkeys(row for values in columns.values() for row in values):
+            titles = [column for column in columns if row in columns[column]]
+            if titles != previous:
+                sheet.append(["", "", "", *titles])
+                previous = titles
+            sheet.append([row, "label", "unit", *(columns[column][row] for column in titles)])
+    sheet = book.create_sheet("Results")
+    for _ in range(3):
+        sheet.append(["Results"])
+    sheet.append(["Id", "Figure", "Value"])
+    for key in sorted(later.used):
+        sheet.append([key, "label", later.facts[key]])
+    book.save(path)
+
+
+@pytest.fixture
+def final(tmp_path, inp, later):
+    path = tmp_path / "receipt.xlsx"
+    write_final(path, inp, later)
+    return path
+
+
+def test_the_plan_worked_out_by_hand(inp, later):
+    sheets = receipt.receipt(inp, later)
+    assert receipt.problems(later, sheets) == []
+    got = sheets["Receipt"]
+    # BCE's costs 11,847 to 12,206 to 11,788; TELUS's 9,878 to 10,830 to 10,859
+    assert sheets["Peers"]["BCE"]["cost_growth"] == pytest.approx(11788 / 11847 - 1)
+    assert sheets["Peers"]["TELUS"]["cost_growth"] == pytest.approx(10859 / 9878 - 1)
+    # 9,003 of Rogers and 4,170 - 2,049 of Shaw wireline, against 10,987
+    assert got["No peers"]["cost_test"] == pytest.approx(9003 + 2121 - 10987)
+    assert got["BCE"]["cost_test"] == pytest.approx(11124 * 11788 / 11847 - 10987)
+    gained = 9617 / 20604 - 8442 / 19566
+    peers = (9831 / 21619 - 9454 / 21301 + 6724 / 17583 - 5874 / 15752) / 2
+    assert got["Average"]["margin_test"] == pytest.approx((gained - peers) * 20604)
+    # Net cash, shares, borrowings, leases and three years of costs
+    price = 16903 + 1450 + (200 + 1000 + 3526) + (59 + 268) + (192 + 320 + 130)
+    assert got["TELUS"]["price"] == price == 24048
+    profit = (9617 - 6393 * 6724 / 5874 - 1198 * 4170 / 5461) * 0.737
+    assert got["TELUS"]["deal_return"] == pytest.approx(profit / price)
+    # 1,053 of depreciation in nine months is 1,404 a year
+    assert got["TELUS"]["deal_return_new_depreciation"] == pytest.approx(
+        (9617 - 6393 * 6724 / 5874 - 1404) * 0.737 / price)
+    assert got[receipt.FIRST]["shaw_borrowings"] == 4726 and got[receipt.FIRST]["shaw_leases"] == 327
+    in_2025 = (9820 - (241 - 88) - 6393 * 6724 / 5874 - 1198 * 4170 / 5461) * 0.737
+    assert got["TELUS"]["deal_return_2025"] == pytest.approx(in_2025 / (price + 89))
+    assert got["No peers"]["margin_test"] is None
+    # Rogers' 2022 equity, borrowings and leases, less cash of 463 and 12,837 set aside for the deal
+    capital = 10092 + 2985 + 1828 + 29905 + 362 + 1666 - 463 - 12837
+    assert sheets["Forecast"]["FY2022"]["actual_return_on_capital"] == pytest.approx((6393 - 2576) * 0.737 / capital)
+
+
+def test_forecast_free_cash_flow_worked_out_by_hand(inp):
+    m = recompute.model(inp)
+    y = m["ProForma"]["2024E"]
+    # Interest on the three debts alone; tax plus 26.3% of a fifteenth of the uplift
+    prior = m["ProForma"]["2023E"]
+    interest = prior["debt_rogers"] * 0.0409 + prior["debt_shaw"] * 224 / 4599 + prior["debt_deal"] * 0.031
+    tax = -y["tax"] + 0.263 * m["Deal"]["value"]["uplift"] / 15
+    assert receipt.forecast_free_cash_flow(inp, m, "2024E") == pytest.approx(y["ebitda"] + y["capex"] - interest - tax)
+
+
+def test_the_verdicts(inp, later):
+    verdicts = receipt.receipt(inp, later)["Receipt"]["verdict"]
+    assert verdicts == {
+        "synergies": "company says met, filings can't confirm", "eps_reported": "not met", "eps_adjusted": "met",
+        "cash_flow_per_share": "met", "leverage": "met", "payout": "not met", "rating": "met", "closing": "not met"}
+
+
+@pytest.mark.parametrize("key, value, row, verdict", [
+    ("Rogers.synergies_reported.2024-03-31.RCI_Q124", 999, "synergies", "not met"),
+    ("Rogers.eps_basic.FY2024.RCI_AR24", 3.34, "eps_reported", "not met"),  # above 2022, below Rogers alone
+    ("Rogers.eps_basic.FY2024.RCI_AR24", 4.67, "eps_reported", "met"),
+    ("Rogers.adjusted_eps_basic.FY2024.RCI_AR24", 4.66, "eps_adjusted", "not met"),
+    ("Rogers.adjusted_eps_basic.FY2022.RCI_AR23", 5.1, "eps_adjusted", "not met"),  # above Rogers alone, below 2022
+    ("Rogers.pro_forma_leverage_ratio.2023-06-30.RCI_Q223", 5.4, "leverage", "met"),
+    ("Rogers.pro_forma_leverage_ratio.2023-06-30.RCI_Q223", 5.5, "leverage", "not met"),
+    ("Rogers.pro_forma_leverage_ratio.2023-06-30.RCI_Q223", 6.2, "leverage", "not met"),
+    ("Rogers.payout_net_income.FY2024.RCI_AR24", 0.29, "payout", "not met"),
+    ("Rogers.payout_free_cash_flow.FY2024.RCI_AR24", 0.29, "payout", "not met"),
+    ("Rogers.investment_grade_agencies.FY2024.RCI_AR24", 3, "rating", "not met"),
+    ("Deal.closing_date.2023-04-03.RCI_AR23", 2022.4, "closing", "met"),
+])
+def test_a_verdict_follows_its_figure(inp, later, key, value, row, verdict):
+    later.facts[key] = value
+    assert receipt.receipt(inp, later)["Receipt"]["verdict"][row] == verdict
+
+
+@pytest.mark.parametrize("cost, margin, verdict", [
+    (1000, 1000, "visible in the accounts"), (999, 2000, "partly visible"), (1, 1, "partly visible"),
+    (0, 2000, "not visible"), (2000, -1, "not visible")])
+def test_the_saving_verdict_at_its_limits(cost, margin, verdict):
+    assert receipt.saving_verdict(cost, margin, 1000) == verdict
+
+
+def test_a_matching_final_workbook_passes(final, workbook, inp, later):
+    result = compare.compare(final)
+    assert result.misses == []
+    assert result.compared > compare.compare(workbook).compared + len(receipt.STEPS) * 20
+
+
+def wrong_step(later):
+    """TELUS's 2024 as restated in its 2025 report, against 2023 as printed the year before."""
+    for line in ("revenue", "adjusted_ebitda"):
+        later.facts[f"TELUS.{line}.FY2024.T_AR24"] = later.facts[f"TELUS.{line}.FY2024.T_AR25"]
+
+
+@pytest.mark.parametrize("part, broken, missed, untouched", [
+    (None, wrong_step, "Peers cost_growth TELUS", "Peers cost_growth BCE"),
+    ("shaw_wireline", lambda later: {"revenue": 5461.0, "ebitda": 2534.0, "costs": 2927.0},
+     "Receipt combined_costs_2022 BCE", "Receipt price"),
+    ("wireless_forecast", lambda inp, m, year: dict.fromkeys(
+        ("revenue", "ebitda", "operating_costs", "capex", "depreciation"), 0.0),
+     "Forecast revenue without_wireless", "Forecast revenue forecast"),
+    ("price_parts", lambda later: RIGHT_PARTS(later) | {"net_cash_paid": 16903.0 - 2155.0},
+     "Receipt price BCE", "Receipt extra_profit"),
+    ("average", lambda first, second: second, "Receipt cost_test Average", "Receipt cost_test TELUS"),
+    # Nine months of depreciation taken for a year.
+    ("new_depreciation", lambda later: 1053.0, "Receipt deal_return_new_depreciation BCE", "Receipt deal_return BCE"),
+    # Interest on leases left in, which Rogers' own free cash flow leaves out.
+    ("lease_interest", lambda inp, m: 0.0, "Forecast payout_free_cash_flow forecast",
+     "Forecast payout_net_income"),
+])
+def test_a_final_workbook_that_breaks_a_rule_is_caught(tmp_path, inp, later, monkeypatch, part, broken, missed,
+                                                       untouched):
+    with monkeypatch.context() as patch:
+        if part:
+            patch.setattr(receipt, part, broken)
+        else:
+            broken(later)
+        write_final(tmp_path / "wrong.xlsx", inp, later)
+    misses = compare.compare(tmp_path / "wrong.xlsx").misses
+    assert any(miss.startswith(missed) for miss in misses)
+    assert not any(miss.startswith(untouched) for miss in misses)
+
+
+@pytest.mark.parametrize("part, broken, problem", [
+    ("price_parts", lambda later: RIGHT_PARTS(later) | {"net_cash_paid": 16903.0 - 2155.0}, "price against"),
+    ("average", lambda first, second: second, "Peers cost_growth average")])
+def test_receipt_checks_catch_it_too(inp, later, monkeypatch, part, broken, problem):
+    monkeypatch.setattr(receipt, part, broken)
+    sheets = receipt.receipt(inp, later)
+    assert any(p.startswith(problem) for p in receipt.problems(later, sheets))
+    assert sheets["Receipt"][receipt.LAST]["receipt_checks"] == 0
+
+
+@pytest.mark.parametrize("sheet, row, column, value, miss", [
+    ("Receipt", "payout", 5, lambda v: "met", "Receipt payout verdict"),
+    ("Receipt", "eps_adjusted", ROGERS_ALONE, lambda v: None, "Receipt eps_adjusted rogers_alone"),
+    ("Receipt", "eps_adjusted", ROGERS_ALONE, lambda v: 5.0, "Receipt eps_adjusted rogers_alone"),
+    ("Receipt", "closing", 6, lambda v: None, "Receipt closing source"),
+    ("Receipt", "payout", 4, lambda v: None, "Receipt payout got"),
+    ("Receipt", "shaw_leases", 3, lambda v: -v, "Receipt shaw_leases"),
+    ("Receipt", "saving_verdict", 3, lambda v: "visible in the accounts", "Receipt saving_verdict"),
+    ("Receipt", "margin_test", 6, lambda v: 0, "Receipt margin_test No peers"),
+    ("Receipt", "receipt_checks", 3, lambda v: 0, "Receipt receipt_checks"),
+    ("Receipt", "deal_return", 0, lambda v: "", "Receipt deal_return BCE: missing row"),
+    ("Forecast", "goodwill", 4, lambda v: 1, "Forecast goodwill without_wireless"),
+    ("Forecast", "margin", 7, lambda v: v + 0.000002, "Forecast margin difference_share"),
+    ("Results", "Rogers.revenue.FY2024.RCI_AR24", 2, lambda v: v + 1, "Results Rogers.revenue.FY2024.RCI_AR24"),
+])
+def test_a_changed_final_cell_is_caught(final, sheet, row, column, value, miss):
+    change(final, sheet, row, column, value)
+    misses = compare.compare(final).misses
+    assert misses and all(found.startswith(miss.split(":")[0].rsplit(" ", 1)[0]) for found in misses)
+    assert any(found.startswith(miss) for found in misses)
+
+
+def test_a_final_workbook_without_the_new_sheets_is_caught(tmp_path, inp):
+    (tmp_path / "final").mkdir()
+    write_workbook(tmp_path / "final" / "deal_receipt.xlsx", inp)
+    assert compare.compare(tmp_path / "final" / "deal_receipt.xlsx").misses == [
+        "Peers: missing sheet", "Forecast: missing sheet", "Receipt: missing sheet", "Results: missing sheet"]
+
+
+@pytest.mark.skipif(not FINAL.exists(), reason="the final workbook hasn't been built yet")
+def test_the_real_final_workbook_matches():
+    result = compare.compare(FINAL)
     assert result.compared and result.misses == []

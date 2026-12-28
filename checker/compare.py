@@ -1,6 +1,9 @@
-"""Compare the workbook's saved values with the recomputation. Exits 1 on any miss.
+"""Compare a workbook's saved values with the recomputation. Exits 1 on any miss.
 
 Usage: uv run python checker/compare.py [path]
+
+Without a path it checks the frozen announcement-day workbook. A workbook under model/final, or one that holds any of
+the final sheets, must match on those too.
 """
 import sys
 from itertools import dropwhile, pairwise, takewhile
@@ -10,7 +13,7 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from checker import recompute
+from checker import receipt, recompute
 
 WORKBOOK = ROOT / "model" / "announcement" / "deal_receipt_2021.xlsx"
 HEADER_ROW = 4
@@ -25,6 +28,13 @@ RATIOS = {
     "eps_merged", "accretion", "eps_cash_merged", "accretion_cash", "eps_no_synergies", "accretion_no_synergies",
     "return_on_deal", "cost_of_capital", "accretion_2022E", "accretion_2023E", "accretion_2024E", "leverage_2024E",
     "return_2024E", "leverage_2020", "payout",
+    # The final sheets
+    "cost_growth", "ebitda_growth", "margin_change", "margin", "payout_net_income", "payout_free_cash_flow",
+    "return_on_capital", "difference_share", "actual_margin", "actual_eps", "actual_eps_adjusted",
+    "actual_cash_flow_per_share", "actual_leverage", "actual_return_on_capital", "actual_borrowing_rate",
+    "eps_reported", "eps_adjusted", "cash_flow_per_share", "rating", "closing", "deal_return", "deal_return_2025",
+    "deal_return_new_depreciation", "cost_of_capital_low", "cost_of_capital_high", "model_return_on_deal",
+    "borrowing_rate_2024",
 }
 # Words in a grid's printed "Across:" and "Down:" headers, and the adder that axis moves.
 AXES = {"cost of capital": "wacc_add", "growth": "growth_add", "synergy": "synergy_add", "deal debt": "debt_rate_add"}
@@ -56,6 +66,11 @@ class Comparison:
         self.largest[tolerance] = max(self.largest[tolerance], (difference, where))
         if not difference <= tolerance:
             self.misses.append(f"{where}: found {found:.6f}, expected {expected:.6f}, off by {difference:.6f}")
+
+    def words(self, where, found, expected):
+        self.compared += 1
+        if text(found) != expected:
+            self.misses.append(f"{where}: found {found!r}, expected {expected!r}")
 
 
 def compare_sheet(result, name, rows, expected):
@@ -161,7 +176,70 @@ def compare_tables(result, rows, inp):
                 result.number(f"Sensitivity {name} at a rate of {rate:.4f}", name, line[header.index(title)], value)
 
 
-def compare(path=WORKBOOK, inp=None):
+def compare_headed(result, name, rows, expected):
+    """A sheet with several tables: a figure's column is the nearest header above it with that title."""
+    ids = {}
+    for number, row in enumerate(rows):
+        ids.setdefault(text(row[0]), []).append(number)
+    for column, values in expected.items():
+        for row, value in values.items():
+            where = f"{name} {row} {column}"
+            found = ids.get(row, [])
+            if len(found) != 1:
+                result.misses.append(f"{where}: {'row id is used twice' if found else 'missing row'}")
+                continue
+            cells = rows[found[0]]
+            if column == receipt.FIRST:
+                picked = [cells[3]]
+            elif column in (receipt.ANYWHERE, receipt.LAST):
+                filled = [cell for cell in cells[3:] if text(cell)] or [None]
+                picked = filled if column == receipt.ANYWHERE else filled[-1:]
+            else:
+                # The header may go on, as in "FY2023 (part year with Shaw)".
+                place = next((n for above in reversed(rows[:found[0]]) for n, cell in enumerate(above)
+                              if text(cell) == column or text(cell).startswith((f"{column} ", f"{column},"))), None)
+                if place is None:
+                    result.misses.append(f"{where}: missing column")
+                    continue
+                picked = [cells[place]]
+            for cell in picked:
+                if value is None or value == receipt.WORDS:
+                    if bool(text(cell)) != (value == receipt.WORDS):
+                        result.misses.append(f"{where}: found {cell!r}, expected {value or 'a blank'}")
+                elif isinstance(value, str):
+                    result.words(where, cell, value)
+                else:
+                    result.number(where, column if column == "difference_share" else row, cell, value)
+
+
+def compare_results(result, rows, later):
+    """Every later figure the recomputation read has to be listed in Results, under its id, with the same value."""
+    header = [text(cell).lower() for cell in rows[HEADER_ROW - 1]] if len(rows) >= HEADER_ROW else []
+    if "value" not in header:
+        result.misses.append("Results: no value column")
+        return
+    listed = {text(row[0]): row[header.index("value")] for row in rows[HEADER_ROW:]}
+    for key in sorted(later.used):
+        if key in listed:
+            result.number(f"Results {key}", key, listed[key], later.facts[key])
+        else:
+            result.misses.append(f"Results {key}: missing row")
+
+
+def compare_final(result, sheets, inp, later):
+    expected = receipt.receipt(inp, later)
+    for name, columns in expected.items():
+        if name in sheets:
+            compare_headed(result, name, sheets[name], columns)
+        else:
+            result.misses.append(f"{name}: missing sheet")
+    if "Results" in sheets:
+        compare_results(result, sheets["Results"], later)
+    else:
+        result.misses.append("Results: missing sheet")
+
+
+def compare(path=WORKBOOK, inp=None, later=None):
     inp = inp or recompute.Inputs()
     result = Comparison()
     book = openpyxl.load_workbook(path, data_only=True)
@@ -185,6 +263,8 @@ def compare(path=WORKBOOK, inp=None):
         result.number("Checks all_checks", "all_checks", checks[0][4], 1)
     else:
         result.misses.append("Checks all_checks: missing row")
+    if "final" in Path(path).parts or {"Results", "Peers", "Forecast", "Receipt"} & set(sheets):
+        compare_final(result, sheets, inp, later or receipt.Later())
     return result
 
 

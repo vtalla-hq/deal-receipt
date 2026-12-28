@@ -209,11 +209,11 @@ Shaw,shares,options_outstanding,FY2020,7358130,shares,SHAW_AR20,115,113,"7,358,1
 Shaw,shares,options_exercise_price,FY2020,26.36,CAD per share,SHAW_AR20,115,113,26.36,Weighted average
 Shaw,shares,class_a_shares,2021-03-12,22372064,shares,ARRANGEMENT,110,C-2,"22,372,064",
 Shaw,shares,class_b_shares,2021-03-12,476237390,shares,ARRANGEMENT,110,C-2,"476,237,390",
-Deal,terms,family_cash_total,2021-03-13,917990415,CAD,ARRANGEMENT,96,,"917,990,415",
-Deal,terms,family_rogers_shares,2021-03-13,23641470.4,shares,ARRANGEMENT,96,,"23,641,470.40",
-Deal,terms,family_cash_per_share,2021-03-13,16.2,CAD per share,ARRANGEMENT,96,,$16.20,
-Deal,terms,family_exchange_ratio,2021-03-13,0.417206775,Rogers shares per Shaw share,ARRANGEMENT,96,,0.417206775,
-Deal,terms,family_shaw_shares,2021-03-12,56666075,shares,FAIRNESS,2,E-1,"56,666,075",
+Deal,terms,family_cash_total,2021-03-13,917990415,CAD,ARRANGEMENT,96,"Schedule A, 3","917,990,415",
+Deal,terms,family_rogers_shares,2021-03-13,23641470.4,shares,ARRANGEMENT,96,"Schedule A, 3","23,641,470.40",
+Deal,terms,family_cash_per_share,2021-03-13,16.2,CAD per share,ARRANGEMENT,96,"Schedule A, 3",$16.20,
+Deal,terms,family_exchange_ratio,2021-03-13,0.417206775,Rogers shares per Shaw share,ARRANGEMENT,96,"Schedule A, 3",0.417206775,
+Deal,terms,family_shaw_shares,2021-03-12,56666075,shares,FAIRNESS,2,E-2,"56,666,075",
 CIBC,cibc_wacc,cost_of_debt_pretax,2021-03-12,0.03,ratio,FAIRNESS,6,E-6,3.0%,"Dated March 12, 2021; public in the April 2021 circular"
 CIBC,cibc_wacc,tax_rate,2021-03-12,0.263,ratio,FAIRNESS,6,E-6,26.3%,"Dated March 12, 2021; public in the April 2021 circular"
 CIBC,cibc_wacc,risk_free_rate,2021-03-12,0.014,ratio,FAIRNESS,6,E-6,1.4%,"Dated March 12, 2021; public in the April 2021 circular"
@@ -228,18 +228,18 @@ CIBC,cibc_wacc,wacc_low,2021-03-12,0.05,ratio,FAIRNESS,6,E-6,5.0%,"Dated March 1
 CIBC,cibc_wacc,wacc_high,2021-03-12,0.06,ratio,FAIRNESS,6,E-6,6.0%,"Dated March 12, 2021; public in the April 2021 circular"
 CIBC,cibc_wacc,terminal_multiple_low,2021-03-12,9.0,multiple,FAIRNESS,6,E-6,9.0,
 CIBC,cibc_wacc,terminal_multiple_high,2021-03-12,10.0,multiple,FAIRNESS,6,E-6,10.0x,
-TD,td_wacc,cost_of_debt_pretax,2021-03-12,0.031,ratio,FAIRNESS,13,F-6,3.1%,Public in the April 2021 circular
-TD,td_wacc,tax_rate,2021-03-12,0.263,ratio,FAIRNESS,13,F-6,26.3%,Public in the April 2021 circular
-TD,td_wacc,risk_free_rate,2021-03-12,0.014,ratio,FAIRNESS,13,F-6,1.4%,Public in the April 2021 circular
-TD,td_wacc,equity_risk_premium,2021-03-12,0.05,ratio,FAIRNESS,13,F-6,5.0%,Public in the April 2021 circular
-TD,td_wacc,size_premium,2021-03-12,0.008,ratio,FAIRNESS,13,F-6,0.8%,Public in the April 2021 circular
-TD,td_wacc,unlevered_beta,2021-03-12,0.7,ratio,FAIRNESS,13,F-6,0.70,Public in the April 2021 circular
-TD,td_wacc,levered_beta,2021-03-12,0.98,ratio,FAIRNESS,13,F-6,0.98,Public in the April 2021 circular
-TD,td_wacc,cost_of_equity,2021-03-12,0.071,ratio,FAIRNESS,13,F-6,7.1%,Public in the April 2021 circular
-TD,td_wacc,debt_weight,2021-03-12,0.35,ratio,FAIRNESS,13,F-6,35%,Public in the April 2021 circular
-TD,td_wacc,wacc,2021-03-12,0.054,ratio,FAIRNESS,13,F-6,5.4%,Public in the April 2021 circular
-TD,td_wacc,terminal_multiple_low,2021-03-12,8.0,multiple,FAIRNESS,14,F-7,8.0x,
-TD,td_wacc,terminal_multiple_high,2021-03-12,9.0,multiple,FAIRNESS,14,F-7,9.0x,
+TD,td_wacc,cost_of_debt_pretax,2021-03-13,0.031,ratio,FAIRNESS,13,F-6,3.1%,Public in the April 2021 circular
+TD,td_wacc,tax_rate,2021-03-13,0.263,ratio,FAIRNESS,13,F-6,26.3%,Public in the April 2021 circular
+TD,td_wacc,risk_free_rate,2021-03-13,0.014,ratio,FAIRNESS,13,F-6,1.4%,Public in the April 2021 circular
+TD,td_wacc,equity_risk_premium,2021-03-13,0.05,ratio,FAIRNESS,13,F-6,5.0%,Public in the April 2021 circular
+TD,td_wacc,size_premium,2021-03-13,0.008,ratio,FAIRNESS,13,F-6,0.8%,Public in the April 2021 circular
+TD,td_wacc,unlevered_beta,2021-03-13,0.7,ratio,FAIRNESS,13,F-6,0.70,Public in the April 2021 circular
+TD,td_wacc,levered_beta,2021-03-13,0.98,ratio,FAIRNESS,13,F-6,0.98,Public in the April 2021 circular
+TD,td_wacc,cost_of_equity,2021-03-13,0.071,ratio,FAIRNESS,13,F-6,7.1%,Public in the April 2021 circular
+TD,td_wacc,debt_weight,2021-03-13,0.35,ratio,FAIRNESS,13,F-6,35%,Public in the April 2021 circular
+TD,td_wacc,wacc,2021-03-13,0.054,ratio,FAIRNESS,13,F-6,5.4%,Public in the April 2021 circular
+TD,td_wacc,terminal_multiple_low,2021-03-13,8.0,multiple,FAIRNESS,14,F-7,8.0x,
+TD,td_wacc,terminal_multiple_high,2021-03-13,9.0,multiple,FAIRNESS,14,F-7,9.0x,
 Precedent,precedent,dery_ev,2020-10-21,405,CAD millions,FAIRNESS,7,E-7,$405,Cogeco buys DERYtelecom
 Precedent,precedent,dery_ev_ebitda,2020-10-21,9.2,multiple,FAIRNESS,7,E-7,9.2x,Cogeco buys DERYtelecom
 Precedent,precedent,mts_ev,2016-05-02,3860,CAD millions,FAIRNESS,7,E-7,"$3,860",BCE buys MTS; on 2016E EBITDA

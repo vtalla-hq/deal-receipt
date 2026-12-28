@@ -13,25 +13,25 @@ shaw.growth_wireless,2024E,0.06,ratio,,,Wireless revenue grew 11.4% in FY2020. W
 shaw.growth_wireless,2025E,0.05,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
 shaw.growth_wireless,2026E,0.04,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
 shaw.growth_wireless,2027E,0.03,ratio,,,Wireless revenue grew 11.4% in FY2020. We fade it as the base grows
-shaw.margin_wireline,all,0.485,ratio,,,"FY2020 was 48.3%. Guidance for FY2021 is EBITDA growth, so we round up slightly and hold it"
-shaw.margin_wireless,2021E,0.3,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
-shaw.margin_wireless,2022E,0.315,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
-shaw.margin_wireless,2023E,0.33,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
-shaw.margin_wireless,2024E,0.34,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
-shaw.margin_wireless,2025E,0.35,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
-shaw.margin_wireless,2026E,0.355,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
-shaw.margin_wireless,2027E,0.36,ratio,,,"FY2020 was 28.9%, up from 19.0% (part of the rise is IFRS 16). We let scale add about a point a year"
+shaw.margin_wireline,all,0.485,ratio,,,"FY2020 was 48.3%. Shaw guided to growing EBITDA in FY2021 for the whole company, so we round up slightly and hold it"
+shaw.margin_wireless,2021E,0.3,ratio,,,"FY2020 was 28.9%, up from 19.0%. More than half of that rise came from the IFRS 16 lease rules, so we let scale add only about a point a year"
+shaw.margin_wireless,2022E,0.315,ratio,,,"FY2020 was 28.9%, up from 19.0%. More than half of that rise came from the IFRS 16 lease rules, so we let scale add only about a point a year"
+shaw.margin_wireless,2023E,0.33,ratio,,,"FY2020 was 28.9%, up from 19.0%. More than half of that rise came from the IFRS 16 lease rules, so we let scale add only about a point a year"
+shaw.margin_wireless,2024E,0.34,ratio,,,"FY2020 was 28.9%, up from 19.0%. More than half of that rise came from the IFRS 16 lease rules, so we let scale add only about a point a year"
+shaw.margin_wireless,2025E,0.35,ratio,,,"FY2020 was 28.9%, up from 19.0%. More than half of that rise came from the IFRS 16 lease rules, so we let scale add only about a point a year"
+shaw.margin_wireless,2026E,0.355,ratio,,,"FY2020 was 28.9%, up from 19.0%. More than half of that rise came from the IFRS 16 lease rules, so we let scale add only about a point a year"
+shaw.margin_wireless,2027E,0.36,ratio,,,"FY2020 was 28.9%, up from 19.0%. More than half of that rise came from the IFRS 16 lease rules, so we let scale add only about a point a year"
 shaw.capex_share,all,,ratio,Shaw.capex_guidance.FY2021,Shaw.revenue.FY2020,"FY2021 guidance of about $1.0 billion against FY2020 revenue, held"
 shaw.depreciation_share,all,,ratio,-Shaw.depreciation_amortization.FY2020-Shaw.amortization_equipment_revenue.FY2020-Shaw.amortization_equipment_costs.FY2020,Shaw.revenue.FY2020,"FY2020 share of revenue, held"
-shaw.debt_rate,all,,ratio,Shaw.interest_long_term_debt.FY2020,Shaw.debt_at_maturity.FY2020,FY2020 interest on long-term debt over the debt owed at year end
+shaw.debt_rate,all,,ratio,Shaw.interest_long_term_debt.FY2020,Shaw.debt_at_maturity.FY2020,FY2020 interest on long-term debt over the long-term debt owed at maturity (short-term borrowings left out of both)
 shaw.lease_rate,all,,ratio,Shaw.interest_leases.FY2020,Shaw.lease_liabilities_current.FY2020+Shaw.lease_liabilities.FY2020,FY2020 lease interest over closing lease liabilities
 shaw.lease_principal_share,all,,ratio,-Shaw.lease_payments.FY2020,Shaw.lease_liabilities_current.FY2020+Shaw.lease_liabilities.FY2020,FY2020 lease principal over closing lease liabilities
-shaw.dividend_per_share,all,,CAD per share,Shaw.dividend_per_class_b_share.FY2020,,The FY2020 regular dividend. The release says it continues unchanged
+shaw.dividend_per_share,all,,CAD per share,Shaw.dividend_per_class_b_share.FY2020,,"The FY2020 regular Class B dividend, used for both classes (Class A gets $0.0025 less). The release says it continues unchanged"
 shaw.minimum_cash,all,,CAD millions,Shaw.cash_opening.FY2019,,Cash at the start of fiscal 2019. Net debt is the same whatever the split
-general.tax_rate,all,0.263,ratio,,,The rate in both fairness opinions and Shaw's FY2020 statutory rate
-dcf.terminal_growth,all,0.01,ratio,,,"The top of the range in Shaw's own impairment test (cable 0.5%, wireless 1.0%)"
+general.tax_rate,all,0.263,ratio,,,The rate in both fairness opinions and Shaw's FY2020 statutory rate. Rogers' own was 26.6%
+dcf.terminal_growth,all,0.01,ratio,,,"The top of the range in Shaw's own impairment test (cable 0.5%, wireless 1.0%, satellite -4.0%)"
 deal.preferred_redemption_price,all,,CAD per share,Shaw.preferred_redemption_price.FY2020,,The redemption price in the terms of both series
-deal.debt_rate,all,0.031,ratio,,,The higher of the pre-tax debt costs in the two fairness opinions (3.0% and 3.1%)
+deal.debt_rate,all,0.031,ratio,,,"The higher of the pre-tax debt costs in the two fairness opinions (3.0% and 3.1%). The banks chose these for Shaw. Rogers' own average rate was 4.09%, and the Sensitivity sheet shows the result at that rate"
 deal.fees_share,all,0.01,ratio,,,"Judgement: advisers, financing and legal fees at 1% of the equity price. Not disclosed at announcement"
 deal.customer_relationships_share,all,0.2,ratio,,,Judgement: customer relationships at 20% of the equity price. Not known until the accounts after closing
 deal.customer_relationships_life,all,15,years,,,Judgement: straight-line over 15 years
@@ -57,6 +57,6 @@ rogers.lease_rate,all,,ratio,Rogers.interest_leases.FY2020,Rogers.lease_liabilit
 rogers.lease_principal_share,all,,ratio,-Rogers.lease_payments.FY2020,Rogers.lease_liabilities_current.FY2020+Rogers.lease_liabilities.FY2020,2020 lease principal over closing lease liabilities
 rogers.dividend_per_share,all,,CAD per share,Rogers.dividend_per_share.FY2020,,Held at the 2020 dividend
 rogers.minimum_cash,all,,CAD millions,Rogers.cash.FY2019,,"Cash at the end of 2019, before the pandemic build-up"
-deal.extra_investment_years,all,5,years,,,"The release gives five years for the 5G part. We spread the fund and the additional investment over the same five years"
+deal.extra_investment_years,all,5,years,,,The release gives five years for the 5G part. We spread the fund and the additional investment over the same five years
 check.rate_growth_gap,all,0.02,ratio,,,"Judgement: with less than 2 points between the cost of capital and growth, a terminal value isn't meaningful"
 check.transaction_value_tolerance,all,500,CAD millions,,,The release rounds the transaction value to the nearest billion

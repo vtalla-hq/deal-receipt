@@ -56,7 +56,8 @@ def compare_sheet(result, name, rows, expected):
             ids.setdefault(text(row[0]), []).append(number)
     years = {text(cell): place for place, cell in enumerate(rows[HEADER_ROW - 1])} if len(rows) >= HEADER_ROW else {}
     first_closing = min((n for key, places in ids.items() if key.startswith("closing_") for n in places), default=0)
-    closing = next((row for row in ([text(c) for c in r] for r in reversed(rows[:first_closing]))
+    # The header may carry a year, as in "Rogers 2021E".
+    closing = next((row for row in ([text(c).split(" ")[0] for c in r] for r in reversed(rows[:first_closing]))
                     if set(CLOSING) <= set(row)), [])
     for column, values in expected.items():
         if column == "value":

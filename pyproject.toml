@@ -17,3 +17,9 @@ dev = [
     "pywin32>=312 ; sys_platform == 'win32'",
     "ruff>=0.17.8",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120

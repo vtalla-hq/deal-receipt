@@ -252,3 +252,15 @@ Precedent,precedent,bce_2007_ev,2007-06-30,51700,CAD millions,FAIRNESS,7,E-7,"$5
 Precedent,precedent,bce_2007_ev_ebitda,2007-06-30,7.8,multiple,FAIRNESS,7,E-7,7.8x,"Buyout of BCE, terminated"
 Precedent,precedent,shaw_ev,2021-03-15,26632,CAD millions,FAIRNESS,7,E-7,"$26,632",CIBC figure for this deal
 Precedent,precedent,shaw_ev_ebitda,2021-03-15,10.9,multiple,FAIRNESS,7,E-7,10.9x,"CIBC figure for this deal, LTM February 2021"
+Deal,terms,offer_price,2021-03-15,40.5,CAD per share,RELEASE,1,,$40.50,
+Deal,terms,equity_value_approx,2021-03-15,20000,CAD millions,RELEASE,1,,$20 billion,Rounded by the company
+Deal,terms,transaction_value_approx,2021-03-15,26000,CAD millions,RELEASE,1,,$26 billion,Rounded by the company
+Deal,terms,shaw_debt_approx,2021-03-15,6000,CAD millions,RELEASE,1,,$6 billion,Rounded by the company
+Deal,terms,ev_ebitda_2021e,2021-03-15,10.7,multiple,RELEASE,1,,10.7x,Consensus 2021 calendar-year EBITDA
+Deal,terms,ev_ebitda_2021e_after_synergies,2021-03-15,7.6,multiple,RELEASE,1,,7.6x,
+Deal,terms,premium_class_b,2021-03-15,0.7,ratio,RELEASE,1,,70%,Approximate
+Deal,promise,promise_synergies,2021-03-15,1000,CAD millions per year,RELEASE,1,,$1 billion,Promise: expected to exceed this annually within two years of closing
+Deal,promise,promise_leverage_at_close,2021-03-15,5.0,multiple,RELEASE,1,,5x,Promise: just over 5x at closing
+Deal,promise,promise_payout_ratio,2021-03-15,0.3,ratio,RELEASE,1,,30%,Promise: dividend payout ratio below this within 24 months of close
+Deal,promise,promise_accretive_year,2021-03-15,1,year after closing,RELEASE,1,,first year after closing,Promise: significantly accretive to earnings and cash flow per share from this year
+Deal,terms,expected_close_latest,2021-03-15,2022.5,year,RELEASE,1,,first half of 2022,Closing expected in the first half of 2022

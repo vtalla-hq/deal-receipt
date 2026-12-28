@@ -160,10 +160,9 @@ def shaw_operations(inp, lever, prior, year):
 
 
 def buybacks(inp):
-    """What Shaw paid for the shares it bought back between August 2020 and March 2021, at the price before the offer."""
+    """An estimate of what Shaw paid for the shares it bought back between August 2020 and March 2021."""
     before = (inp.fact("Shaw.class_a_shares.FY2020") + inp.fact("Shaw.class_b_shares.FY2020")) / 1e6
-    price = inp.fact("Deal.offer_price.2021-03-15") / (1 + inp.fact("Deal.premium_class_b.2021-03-15"))
-    return (before - shaw_shares(inp)) * price
+    return (before - shaw_shares(inp)) * inp.assumption("shaw.buyback_price")
 
 
 def standalone(inp, company, lever):
@@ -246,10 +245,12 @@ def years_from_closing(year):
     return MERGED.index(year) + 0.5
 
 
-def terminal_cash_flow(inp, last):
-    """2027's free cash flow with capital spending and new leases equal to depreciation and amortization."""
+def terminal_cash_flow(inp, last, growth):
+    """2027's free cash flow if capital spending and new leases replace what wears out and let fixed assets grow."""
     keep = 1 - inp.assumption("general.tax_rate")
-    return (last["ebitda"] + last["depreciation"]) * keep + last["change_working_capital"]
+    # Divided by 1 + growth because the terminal value multiplies the whole flow by it.
+    for_growth = growth * last["fixed_assets"] / (1 + growth)
+    return (last["ebitda"] + last["depreciation"]) * keep + last["change_working_capital"] - for_growth
 
 
 def growth_after_2027(inp, lever):
@@ -280,7 +281,7 @@ def dcf(inp, lever, shaw, wacc_add=0.0, growth_add=0.0):
         factor = (1 + rate) ** -years_from_closing(year)
         out[year] |= {"discount_factor": factor, "pv_fcf": out[year]["fcf"] * factor}
     pv = sum(out[year]["pv_fcf"] for year in MERGED)
-    last = one["terminal_fcf"] = terminal_cash_flow(inp, shaw["2027E"])
+    last = one["terminal_fcf"] = terminal_cash_flow(inp, shaw["2027E"], growth)
 
     one["pv_terminal_growth"] = last * (1 + growth) / (rate - growth) * (1 + rate) ** 0.5 / (1 + rate) ** 6
     one["ev_growth"] = pv + one["pv_terminal_growth"]
@@ -288,7 +289,8 @@ def dcf(inp, lever, shaw, wacc_add=0.0, growth_add=0.0):
     terminal = multiple * shaw["2027E"]["ebitda"]
     one["pv_terminal_multiple"] = terminal / (1 + rate) ** 6
     one["ev_multiple"] = pv + one["pv_terminal_multiple"]
-    # The growth that makes the growth method, with its mid-year adjustment, give the same terminal value.
+    # The growth that makes the growth method, with its mid-year adjustment, give the same terminal value
+    # from the same terminal cash flow.
     unadjusted = terminal / (1 + rate) ** 0.5
     one["implied_growth"] = (unadjusted * rate - last) / (unadjusted + last)
 
@@ -458,20 +460,30 @@ def accretion(inp, rogers, merged, deal_rate):
     return out
 
 
+def break_even(worth_less_price, value_integration, savings_per_dollar):
+    """The run-rate that brings net value to 0 while the integration bill stays what the scenario says."""
+    return -(worth_less_price + value_integration) / savings_per_dollar
+
+
 def returns(inp, lever, shaw, value, deal, merged, run_rate):
     keep = 1 - inp.assumption("general.tax_rate")
     rate = value["value"]["wacc"]
-    # Value of each $1 of run-rate. The perpetuity's flows also fall mid-year, so 2027's factor carries it.
-    per_dollar = value[MERGED[-1]]["discount_factor"] * keep / rate
+    # What each $1 of run-rate saves and costs. The perpetuity's flows also fall mid-year, so 2027's factor carries it.
+    savings = value[MERGED[-1]]["discount_factor"] * keep / rate
+    bill = 0.0
     for year in MERGED:
         phase, integration_share = synergy_shares(inp, lever, year)
-        per_dollar += (phase - integration_share) * keep * value[year]["discount_factor"]
+        savings += phase * keep * value[year]["discount_factor"]
+        bill -= integration_share * keep * value[year]["discount_factor"]
     paid = deal["ev_paid_closing"] + deal["fees"]
-    one = {"value_synergies": run_rate * per_dollar, "shaw_value": value["value"]["ev_growth"]}
+    one = {"value_savings": run_rate * savings, "value_integration": run_rate * bill,
+           "shaw_value": value["value"]["ev_growth"]}
+    one["value_synergies"] = one["value_savings"] + one["value_integration"]
     for suffix, worth in (("", one["shaw_value"]), ("_multiple", value["value"]["ev_multiple"])):
         one[f"net_value{suffix}"] = worth + one["value_synergies"] - paid
-        one[f"synergies_needed{suffix}"] = (paid - worth) / per_dollar
-    promised = inp.fact("Deal.promise_rural_fund.2021-03-15") + inp.fact("Deal.promise_extra_investment.2021-03-15")
+        one[f"synergies_needed{suffix}"] = break_even(worth - paid, one["value_integration"], savings)
+    promised = sum(inp.fact(f"Deal.promise_{part}.2021-03-15")
+                   for part in ("5g_investment", "rural_fund", "extra_investment"))
     years = int(inp.assumption("deal.extra_investment_years"))
     one["extra_investment_cost"] = sum(promised / years * value[year]["discount_factor"] for year in MERGED[:years])
     out = {"value": one}
@@ -516,6 +528,7 @@ def scenario_table(inp):
             "leverage_closing": m["ProForma"]["value"]["leverage_closing"],
             "leverage_2024E": m["ProForma"]["2024E"]["leverage"],
             "net_value": m["Returns"]["value"]["net_value"],
+            "net_value_multiple": m["Returns"]["value"]["net_value_multiple"],
             "return_2024E": m["Returns"]["2024E"]["return_on_deal"],
             "cost_of_capital": m["DCF"]["value"]["wacc"],
             "largest_balance_error": largest_balance_error(m),

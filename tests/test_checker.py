@@ -12,6 +12,7 @@ def inp():
     return recompute.Inputs()
 
 
+RIGHT_TERMINAL = recompute.terminal_cash_flow
 GRIDS = [("growth", "cost of capital", (0.005, 0.005)), ("cost of capital", "synergy", (0.005, 500)),
          ("deal debt", "synergy", (0.01, 500))]
 
@@ -107,17 +108,17 @@ def test_figures_worked_out_by_hand(inp):
     deal = m["Deal"]["value"]
     assert deal["cash_to_shareholders"] == pytest.approx(17898.706850 + 917.990415)
     assert deal["preferred_redemption"] == pytest.approx(300)
-    # 14,395,443 shares fewer than in August 2020, at $40.50 / 1.7
-    assert m["Shaw"]["2021E"]["buybacks"] == pytest.approx(-342.950260, abs=1e-5)
+    # 14,395,443 shares fewer than in August 2020, at $23.82
+    assert m["Shaw"]["2021E"]["buybacks"] == pytest.approx(-342.899452, abs=1e-5)
     assert [m["Shaw"][y]["buybacks"] for y in recompute.MERGED] == [0] * 6
     # Shaw FY2020: 4,748 of debt + 1,270 of leases + 300 of preferred shares - 763 of cash + the buybacks
-    assert m["Comps"]["value"]["net_debt_at_announcement"] == pytest.approx(5555 + 342.950260)
-    assert deal["ev_paid"] == pytest.approx(20193.683254 + 104.043958 + 5897.950260, abs=0.01)
+    assert m["Comps"]["value"]["net_debt_at_announcement"] == pytest.approx(5555 + 342.899452)
+    assert deal["ev_paid"] == pytest.approx(20193.683254 + 104.043958 + 5897.899452, abs=0.01)
     # (5,613 - 4,548) x 73.7%
     assert deal["goodwill_debt_at_fair_value"] - deal["goodwill"] == pytest.approx(784.905)
     # Net debt of 18,773 and 5,255, the buybacks and the new debt, less 1,101, over 5,857 + 2,391
     assert m["ProForma"]["value"]["leverage_2020"] == pytest.approx(
-        (18773 + 5255 + 342.950260 + deal["new_debt"] - 1101) / 8248)
+        (18773 + 5255 + 342.899452 + deal["new_debt"] - 1101) / 8248)
     # Dividends of $2.00 on 528.64 million shares
     assert m["ProForma"]["2024E"]["payout"] == pytest.approx(1057.282941 / m["ProForma"]["2024E"]["net_income"])
     # 2022E and 2023E: 25% and 75% of $1,000m saved, 60% and 40% of $1,000m spent
@@ -134,20 +135,22 @@ def test_valuation_worked_out_by_hand(inp):
     assert "pv_fcf" not in m["DCF"]["2021E"]
     assert [m["DCF"][y]["discount_factor"] for y in recompute.MERGED] == pytest.approx(
         [1 / (1 + rate) ** n for n in (0.5, 1.5, 2.5, 3.5, 4.5, 5.5)])
-    # Revenue of 6,136.00 with depreciation of 1,217 on 5,407 of it, taxed at 26.3%
+    # Depreciation is 1,217 on each 5,407 of revenue, tax 26.3%, and fixed assets grow 1%
     assert one["terminal_fcf"] == pytest.approx(
-        (last["ebitda"] - last["revenue"] * 1217 / 5407) * 0.737 + last["change_working_capital"])
+        (last["ebitda"] - last["revenue"] * 1217 / 5407) * 0.737 + last["change_working_capital"]
+        - last["fixed_assets"] * 0.01 / 1.01)
     assert one["pv_terminal_growth"] == pytest.approx(one["terminal_fcf"] * 1.01 / (rate - 0.01) / (1 + rate) ** 5.5)
     assert one["pv_terminal_multiple"] == pytest.approx(9 * last["ebitda"] / (1 + rate) ** 6)
-    # $4bn over five years
+    # $6.5bn over five years
     assert m["Returns"]["value"]["extra_investment_cost"] == pytest.approx(
-        800 * sum(1 / (1 + rate) ** n for n in (0.5, 1.5, 2.5, 3.5, 4.5)))
+        1300 * sum(1 / (1 + rate) ** n for n in (0.5, 1.5, 2.5, 3.5, 4.5)))
 
 
 def test_implied_growth_gives_the_multiple_method_its_value(inp):
     one = recompute.model(inp)["DCF"]["value"]
-    at_implied = recompute.model(inp, growth_add=one["implied_growth"] - one["growth"])["DCF"]["value"]
-    assert at_implied["ev_growth"] == pytest.approx(one["ev_multiple"])
+    rate, growth = one["wacc"], one["implied_growth"]
+    assert one["terminal_fcf"] * (1 + growth) / (rate - growth) / (1 + rate) ** 5.5 == pytest.approx(
+        one["pv_terminal_multiple"])
 
 
 def test_growth_lever_reaches_growth_after_2027(inp):
@@ -170,9 +173,19 @@ def test_a_year_late_moves_synergies_and_costs(inp):
 
 @pytest.mark.parametrize("method", ["", "_multiple"])
 def test_needed_synergies_bring_net_value_to_zero(inp, method):
-    needed = recompute.model(inp)["Returns"]["value"][f"synergies_needed{method}"]
-    at_needed = recompute.model(inp, synergy_add=needed - 1000)["Returns"]["value"]
+    base = recompute.model(inp)["Returns"]["value"]
+    needed = base[f"synergies_needed{method}"]
+    # The multiple rises as the run-rate falls, so the integration bill stays at $1,000m.
+    at_needed = recompute.model(inp, synergy_add=needed - 1000, integration_multiple=1000 / needed)["Returns"]["value"]
+    assert at_needed["value_integration"] == pytest.approx(base["value_integration"])
     assert at_needed[f"net_value{method}"] == pytest.approx(0, abs=1e-6)
+
+
+def test_break_even_works_when_nothing_is_saved(inp):
+    one = recompute.model(inp, 2)["Returns"]["value"]
+    assert one["value_savings"] == one["value_integration"] == 0
+    per_dollar = recompute.model(inp)["Returns"]["value"]["value_savings"] / 1000
+    assert one["synergies_needed"] == pytest.approx(-one["net_value"] / per_dollar)
 
 
 def test_grids_at_rest_equal_the_base_case(inp):
@@ -247,10 +260,20 @@ def test_a_rate_too_close_to_growth_is_caught(inp):
 
 
 @pytest.mark.parametrize("rule, broken, missed, untouched", [
-    # The old rule: 2027's own free cash flow runs for ever.
-    ("terminal_cash_flow", lambda inp, last: (
+    # 2027's own free cash flow runs for ever.
+    ("terminal_cash_flow", lambda inp, last, growth: (
         last["ebitda"] - 0.263 * (last["ebitda"] + last["depreciation"]) + last["capex"] + last["lease_principal"]
         + last["change_working_capital"]), "DCF terminal_fcf value", "DCF pv_fcf 2027E"),
+    # Growth is free.
+    ("terminal_cash_flow", lambda inp, last, growth: (
+        (last["ebitda"] + last["depreciation"]) * 0.737 + last["change_working_capital"]),
+     "DCF terminal_fcf value", "DCF pv_terminal_multiple value"),
+    # Growth is paid for, but always at the base rate, so only the grid's other columns and scenarios 6 and 7 are wrong.
+    ("terminal_cash_flow", lambda inp, last, growth: RIGHT_TERMINAL(inp, last, 0.01),
+     "Sensitivity value_per_share at growth_add 0.015", "DCF"),
+    # The integration bill shrinks with the synergies.
+    ("break_even", lambda gap, bill, savings: -gap / (savings + bill / 1000), "Returns synergies_needed value",
+     "Returns net_value value"),
     ("buybacks", lambda inp: 0.0, "Shaw buybacks 2021E", "Rogers debt 2021E"),
     # The old valuation date, a year before closing.
     ("years_from_closing", lambda year: recompute.MERGED.index(year) + 1.5, "DCF discount_factor 2022E",
@@ -274,7 +297,7 @@ def test_a_matching_workbook_passes(workbook):
     assert result.misses == []
     m = recompute.model(recompute.Inputs())
     cells = sum(len(values) for columns in m.values() for values in columns.values())
-    assert result.compared == cells + 7 * 9 + 3 * 9 + 3 * 5 + 2 * 3 + 1
+    assert result.compared == cells + 7 * 10 + 3 * 9 + 3 * 5 + 2 * 3 + 1
 
 
 @pytest.mark.parametrize("sheet, row, column, value, caught", [

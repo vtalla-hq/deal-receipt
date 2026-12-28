@@ -10,6 +10,7 @@ Formulas below name rows instead of cells. Inside [ ]:
     fact:Shaw.goodwill.FY#   a fact, # being the column's year
     as:general.tax_rate      an assumption for all years    series:rogers.growth   the column's year
     list:synergy.phase_in    the rows of an assumption      lever:margin_add       the live scenario
+    count:rogers.growth      how many inputs each forecast year has
 """
 import csv
 import re
@@ -104,10 +105,10 @@ HIST, FCST, AFTER = "2019A:2020A", "2021E:2027E", "2022E:2027E"
 ALL = "2019A:2027E"
 M = "CAD millions"
 
-ASSETS = [("cash", "Cash"), ("working_assets", "Working assets"), ("fixed_assets", "Fixed assets, with right-of-use assets"),
+ASSETS = [("cash", "Cash"), ("working_assets", "Working assets, moving with revenue"), ("fixed_assets", "Fixed assets, with right-of-use assets"),
           ("intangibles", "Intangibles"), ("investments", "Investments"), ("other_assets", "Other long-term assets"),
           ("goodwill", "Goodwill")]
-CLAIMS = [("debt", "Debt"), ("leases", "Leases"), ("working_liabilities", "Working liabilities"),
+CLAIMS = [("debt", "Debt"), ("leases", "Leases"), ("working_liabilities", "Working liabilities, moving with revenue"),
           ("other_liabilities", "Other long-term liabilities"), ("deferred_tax", "Deferred tax"),
           ("equity", "Equity, with non-controlling interests")]
 
@@ -138,10 +139,10 @@ def income_rows(name, depreciation, interest, other, tax):
     return [
         row("depreciation", "Depreciation and amortization", M,
             {HIST: add_facts(name, *depreciation), FCST: "=-[revenue]*[$depreciation_share]"}),
-        row("restructuring", "Restructuring", M, {HIST: add_facts(name, "restructuring"), FCST: 0}),
+        row("restructuring", "Restructuring (0 in the forecast)", M, {HIST: add_facts(name, "restructuring"), FCST: 0}),
         row("interest", "Interest and other finance costs", M,
             {HIST: add_facts(name, *interest), FCST: "=-([debt@-1]*[$debt_rate]+[leases@-1]*[$lease_rate])"}),
-        row("other", "Other income (expense)", M, {HIST: add_facts(name, *other), FCST: 0}),
+        row("other", "Other income or expense (0 in the forecast)", M, {HIST: add_facts(name, *other), FCST: 0}),
         row("pretax", "Pretax income", M, {ALL: "=SUM([ebitda]:[other])"}, total=True),
         row("tax", "Income tax", M, {HIST: add_facts(name, *tax), FCST: "=-[$tax_rate]*[pretax]"}),
         row("net_income", "Net income", M, {ALL: "=[pretax]+[tax]"}, total=True),
@@ -166,7 +167,7 @@ def balance_and_cash_rows(name, history, dividends, buybacks=None):
                 for i, label in items]
 
     return [
-        heading("Balance sheet"),
+        heading("Balance sheet (all depreciation comes off fixed assets; intangibles and other balances stay flat)"),
         *lines(ASSETS),
         row("total_assets", "Total assets", M, {ALL: "=SUM([cash]:[goodwill])"}, total=True),
         *lines(CLAIMS),
@@ -264,8 +265,8 @@ SHAW = [
     one("preferred_dividend", "Preferred dividend", M, "=-[fact:Shaw.preferred_dividends.FY2020]"),
     one("shares_bought_back", "Shares bought back between August 2020 and the agreement", "millions",
         f"=([fact:Shaw.class_a_shares.FY2020]+[fact:Shaw.class_b_shares.FY2020])/{MILLION}-[$common_shares]", MONEY1),
-    one("buyback_price", "Their price: the offer without its premium", "CAD per share",
-        "=[Deal!$offer_price]/(1+[fact:Deal.premium_class_b.2021-03-15])", PRICE),
+    one("buyback_price", "Their price: an estimate, the price before the deal", "CAD per share",
+        "=[as:shaw.buyback_price]", PRICE),
     heading("Income statement (Shaw's fiscal year to August stands in for the calendar year)"),
     row("revenue_wireline", "Wireline revenue", M,
         {HIST: add_facts("Shaw", "revenue_wireline"), FCST: "=[revenue_wireline@-1]*(1+[growth_wireline])"}),
@@ -353,8 +354,12 @@ DCF = [
     row("pv_fcf", "Present value", M, {AFTER: "=[fcf]*[discount_factor]"}, total=True),
     heading("Value with growth after 2027"),
     one("pv_fcf_total", "Present value of 2022E to 2027E", M, "=SUM([pv_fcf@2022E:2027E])"),
-    one("terminal_fcf", "Free cash flow of a steady year: spending equals depreciation", M,
-        "=([Shaw!ebitda@2027E]+[Shaw!depreciation@2027E])*(1-[as:general.tax_rate])+[Shaw!change_working_capital@2027E]"),
+    one("growth_spending", "Spending for fixed assets to grow with revenue", M,
+        "=-[$growth]*[Shaw!fixed_assets@2027E]/(1+[$growth])",
+        note="Over 1 plus growth, because the value after 2027 multiplies by it"),
+    one("terminal_fcf", "Free cash flow of a steady year: spending covers depreciation and growth", M,
+        "=([Shaw!ebitda@2027E]+[Shaw!depreciation@2027E])*(1-[as:general.tax_rate])+[Shaw!change_working_capital@2027E]"
+        "+[$growth_spending]"),
     one("pv_terminal_growth", "Present value after 2027", M,
         "=[$terminal_fcf]*(1+[$growth])/([$wacc]-[$growth])*SQRT(1+[$wacc])/(1+[$wacc])^[year_number@2027E]"),
     one("ev_growth", "Enterprise value", M, "=[$pv_fcf_total]+[$pv_terminal_growth]", total=True),
@@ -377,7 +382,8 @@ DCF = [
     one("equity_value", "Equity value, growth method", M, "=[$ev_growth]-[$net_debt_and_preferred]"),
     one("equity_value_multiple", "Equity value, multiple method", M, "=[$ev_multiple]-[$net_debt_and_preferred]"),
     one("diluted_shares", "Shares, with options by the treasury method", "millions",
-        "=[Shaw!$common_shares]+[Deal!$options]*MAX(0,1-[Deal!$exercise_price]/[Deal!$offer_price])", MONEY1),
+        "=[Shaw!$common_shares]+[Deal!$options]*MAX(0,1-[Deal!$exercise_price]/[Deal!$offer_price])", MONEY1,
+        note="Options are diluted at the offer price, not at the value below"),
     one("value_per_share", "Value per share, growth method", "CAD per share", "=[$equity_value]/[$diluted_shares]",
         PRICE, True),
     one("value_per_share_multiple", "Value per share, multiple method", "CAD per share",
@@ -395,7 +401,7 @@ def comps_rows(notes):
     def per_share(name, label):
         return one(f"value_per_share_{name}", f"Value per Shaw share at the {label} multiple", "CAD per share",
                    f"=([$multiple_{name}]*[$ebitda_base]-[$net_debt_at_announcement])/[DCF!$diluted_shares]", PRICE,
-                   name == "median")
+                   name == "median", "Options are diluted at the offer price")
 
     return [
         heading("Precedent deals in CIBC's opinion: enterprise value over EBITDA"),
@@ -434,7 +440,8 @@ DEAL = [
     one("new_shares", "New Rogers shares, a fixed number", "millions",
         f"=[fact:Deal.family_rogers_shares.2021-03-13]/{MILLION}", "#,##0.000"),
     one("issue_price", "Rogers share price in the exchange", "CAD per share",
-        "=([$offer_price]-[$family_cash])/[$exchange_ratio]", PRICE),
+        "=([$offer_price]-[$family_cash])/[$exchange_ratio]", PRICE,
+        note="Worked out from the offer price, so it moves with it"),
     one("options", "Shaw options", "millions", f"=[fact:Shaw.options_outstanding.FY2020]/{MILLION}", "#,##0.000"),
     one("exercise_price", "Average exercise price", "CAD per share", "=[fact:Shaw.options_exercise_price.FY2020]", PRICE),
     one("preferred_shares", "Shaw preferred shares", "millions",
@@ -445,7 +452,8 @@ DEAL = [
     one("share_value", "Rogers shares to the family", M, "=[$new_shares]*[$issue_price]"),
     one("options_cost", "Options cashed out", M, "=[$options]*MAX(0,[$offer_price]-[$exercise_price])"),
     one("preferred_redemption", "Preferred shares redeemed", M, "=[$preferred_shares]*[as:deal.preferred_redemption_price]"),
-    one("fees", "Fees", M, "=[as:deal.fees_share]*[$equity_price]"),
+    one("fees", "Fees", M, "=[as:deal.fees_share]*[$equity_price]",
+        note="Charged to equity at closing, never to earnings"),
     one("total_uses", "Total uses", M, "=SUM([$cash_to_shareholders]:[$fees])", total=True),
     heading("Sources of money"),
     one("source_shares", "Rogers shares issued", M, "=[$share_value]"),
@@ -547,10 +555,10 @@ PROFORMA = [
     row("depreciation", "Depreciation and amortization", M, {AFTER: BOTH.format("depreciation")}),
     row("uplift_amortization", "Amortization of the customer relationships uplift", M,
         {AFTER: "=-[Deal!$uplift]/[as:deal.customer_relationships_life]"}),
-    row("restructuring", "Restructuring", M, {AFTER: BOTH.format("restructuring")}),
+    row("restructuring", "Restructuring (0 in the forecast)", M, {AFTER: BOTH.format("restructuring")}),
     row("integration", "Integration costs", M, {AFTER: "=-[$run_rate]*[$integration_multiple]*[integration_timing]"}),
     row("interest", "Interest", M, {AFTER: "=-SUM([interest_debt_rogers]:[interest_leases])"}),
-    row("other", "Other income (expense)", M, {AFTER: BOTH.format("other")}),
+    row("other", "Other income or expense (0 in the forecast)", M, {AFTER: BOTH.format("other")}),
     row("pretax", "Pretax income", M, {AFTER: "=SUM([ebitda]:[other])"}, total=True),
     row("tax", "Income tax", M, {AFTER: "=-[as:general.tax_rate]*[pretax]"}),
     row("net_income", "Net income", M, {AFTER: "=[pretax]+[tax]"}, total=True),
@@ -642,37 +650,43 @@ ACCRETION = [
 PERPETUITY = "/[DCF!$wacc]*SQRT(1+[DCF!$wacc])/(1+[DCF!$wacc])^[DCF!year_number@2027E]"
 RETURNS = [
     heading("Value of the synergies, at closing"),
-    row("synergies_after_tax", "Synergies less integration costs, after tax", M,
-        {AFTER: "=[Accretion!synergies_after_tax]"}),
-    row("pv_synergies", "Present value", M, {AFTER: "=[synergies_after_tax]*[DCF!discount_factor]"}),
-    one("pv_synergies_total", "Present value of 2022E to 2027E", M, "=SUM([pv_synergies@2022E:2027E])"),
-    one("pv_synergies_after", "Present value after 2027, with no growth", M,
+    row("savings_after_tax", "Synergies, after tax", M, {AFTER: "=[ProForma!synergies]*(1-[as:general.tax_rate])"}),
+    row("integration_after_tax", "Integration costs, after tax", M,
+        {AFTER: "=[ProForma!integration]*(1-[as:general.tax_rate])"}),
+    one("pv_savings", "Present value of the synergies, 2022E to 2027E", M,
+        "=SUMPRODUCT([savings_after_tax@2022E:2027E],[DCF!discount_factor@2022E:2027E])"),
+    one("pv_savings_after", "Present value after 2027, with no growth", M,
         f"=[ProForma!$run_rate]*(1-[as:general.tax_rate]){PERPETUITY}"),
-    one("value_synergies", "Value of the synergies", M, "=[$pv_synergies_total]+[$pv_synergies_after]", total=True),
+    one("value_savings", "Value of the synergies before integration costs", M, "=[$pv_savings]+[$pv_savings_after]",
+        total=True),
+    one("value_integration", "Value of the integration costs", M,
+        "=SUMPRODUCT([integration_after_tax@2022E:2027E],[DCF!discount_factor@2022E:2027E])"),
+    one("value_synergies", "Value of the synergies", M, "=[$value_savings]+[$value_integration]", total=True),
     heading("What Rogers gets, less what it pays: growth method"),
     one("shaw_value", "Shaw alone, DCF enterprise value", M, "=[DCF!$ev_growth]"),
     one("plus_synergies", "Value of the synergies", M, "=[$value_synergies]"),
     one("less_ev_paid", "Less enterprise value paid", M, "=-[Deal!$ev_paid_closing]"),
     one("less_fees", "Less fees", M, "=-[Deal!$fees]"),
-    one("net_value", "Net value to Rogers", M, "=SUM([$shaw_value]:[$less_fees])", total=True),
+    one("net_value", "Net value to Rogers, growth method", M, "=SUM([$shaw_value]:[$less_fees])", total=True),
     one("shaw_value_multiple", "Shaw alone with the multiple method", M, "=[DCF!$ev_multiple]"),
     one("net_value_multiple", "Net value to Rogers, multiple method", M,
         "=[$shaw_value_multiple]+SUM([$plus_synergies]:[$less_fees])", total=True),
-    heading("Synergies needed to break even"),
-    row("unit_synergies", "After tax, for each $1 of yearly run-rate", "CAD",
-        {AFTER: "=([ProForma!phase_in]-[ProForma!$integration_multiple]*[ProForma!integration_timing])"
-                "*(1-[as:general.tax_rate])"}, PRICE),
-    one("value_per_dollar", "Value of each $1 of yearly run-rate", "CAD",
-        f"=SUMPRODUCT([unit_synergies@2022E:2027E],[DCF!discount_factor@2022E:2027E])"
+    heading("Synergies needed to break even, with the live scenario's integration bill held fixed"),
+    row("unit_savings", "After tax, for each $1 of yearly run-rate", "CAD",
+        {AFTER: "=[ProForma!phase_in]*(1-[as:general.tax_rate])"}, PRICE),
+    one("value_per_dollar", "Value of each $1 of yearly run-rate, before integration costs", "CAD",
+        f"=SUMPRODUCT([unit_savings@2022E:2027E],[DCF!discount_factor@2022E:2027E])"
         f"+(1-[as:general.tax_rate]){PERPETUITY}", PRICE),
     one("synergies_needed", "Yearly run-rate at which net value is 0, growth method", "CAD millions per year",
-        "=-([$shaw_value]+[$less_ev_paid]+[$less_fees])/[$value_per_dollar]", total=True),
+        "=-([$shaw_value]+[$less_ev_paid]+[$less_fees]+[$value_integration])/[$value_per_dollar]", total=True,
+        note="The net value grid on Sensitivity scales the bill with the run-rate, so it crosses 0 elsewhere"),
     one("synergies_needed_multiple", "The same, multiple method", "CAD millions per year",
-        "=-([$shaw_value_multiple]+[$less_ev_paid]+[$less_fees])/[$value_per_dollar]", total=True),
-    heading("Extra investment in the release: the most it could cost, left out of net value"),
-    row("extra_investment", "Connectivity fund and additional investment", M,
-        {AFTER: "=IF([DCF!year_number]<=[as:deal.extra_investment_years],([fact:Deal.promise_rural_fund.2021-03-15]"
-                "+[fact:Deal.promise_extra_investment.2021-03-15])/[as:deal.extra_investment_years],0)"}),
+        "=-([$shaw_value_multiple]+[$less_ev_paid]+[$less_fees]+[$value_integration])/[$value_per_dollar]", total=True),
+    heading("Investment promised in the release: the cost if all of it were new, left out of net value"),
+    row("extra_investment", "5G, the connectivity fund and the additional investment", M,
+        {AFTER: "=IF([DCF!year_number]<=[as:deal.extra_investment_years],([fact:Deal.promise_5g_investment.2021-03-15]"
+                "+[fact:Deal.promise_rural_fund.2021-03-15]+[fact:Deal.promise_extra_investment.2021-03-15])"
+                "/[as:deal.extra_investment_years],0)"}),
     one("extra_investment_cost", "Present value at closing, before any tax saving", M,
         "=SUMPRODUCT([extra_investment@2022E:2027E],[DCF!discount_factor@2022E:2027E])", total=True),
     heading("Return on the deal"),
@@ -690,7 +704,8 @@ SCENARIO_OUTPUTS = [
     ("accretion_2022E", "[Accretion!accretion@2022E]", PERCENT), ("accretion_2023E", "[Accretion!accretion@2023E]", PERCENT),
     ("accretion_2024E", "[Accretion!accretion@2024E]", PERCENT),
     ("leverage_closing", "[ProForma!$leverage_closing]", MULTIPLE), ("leverage_2024E", "[ProForma!leverage@2024E]", MULTIPLE),
-    ("net_value", "[Returns!$net_value]", MONEY), ("return_2024E", "[Returns!return_on_deal@2024E]", PERCENT),
+    ("net_value", "[Returns!$net_value]", MONEY),
+    ("net_value_multiple", "[Returns!$net_value_multiple]", MONEY), ("return_2024E", "[Returns!return_on_deal@2024E]", PERCENT),
     ("cost_of_capital", "[DCF!$wacc]", PERCENT),
     ("largest_balance_error", "MAX([Checks!balance_rogers@=C]:[Checks!balance_merged@=C])", ERROR),
 ]
@@ -710,12 +725,125 @@ def merged_gap(line, less=""):
     return f"=SUMPRODUCT(ABS([ProForma!{line}{span}]{less}-[Rogers!{line}{span}]-[Shaw!{line}{span}]))"
 
 
-def check_rows(scenario_count):
-    """id, description, formula, and a tolerance if it isn't 0.001."""
+NEXT, OPENING = "@2022E:2027E", "@2021E:2026E"  # the forecast years, and the year before each
+RATE, KEEP = "[DCF!$wacc]", "(1-[as:general.tax_rate])"
+COMMON = f"([fact:Shaw.class_a_shares.2021-03-12]+[fact:Shaw.class_b_shares.2021-03-12])/{MILLION}"
+PRICE_PAID = f"[Deal!$offer_price]*{COMMON}"  # the family's cash and shares are worth the offer price too
+SHAW_NET_DEBT = "([ProForma!closing_debt@=E]+[ProForma!closing_leases@=E]-[ProForma!closing_cash@=E])"
+SHARES_ALONE = "[fact:Rogers.weighted_shares_basic.FY2020]"
+SHARES_MERGED = f"({SHARES_ALONE}+[fact:Deal.family_rogers_shares.2021-03-13]/{MILLION})"
+
+
+def npv(flows, last):
+    """Excel's own functions, instead of the discount factors: yearly flows at mid-year, then a value at the end of 2027."""
+    return f"(NPV({RATE},{flows})*SQRT(1+{RATE})+PV({RATE},COLUMNS({flows}),0,-({last})))"
+
+
+def outside(limit, *rates):
+    """How many of the rates are below 0 or above the limit."""
+    return "=" + "+".join(f"({r}<0)+({r}>[as:{limit}])" for r in rates)
+
+
+def valuation_checks():
+    growth, flows = "[DCF!$growth]", f"[Shaw!free_cash_flow{NEXT}]"
+    year_2028 = (f"((1+{growth})*([Shaw!free_cash_flow@2027E]-[Shaw!capex@2027E]+[Shaw!new_leases@2027E]"
+                 f"+[Shaw!depreciation@2027E])-{growth}*[Shaw!fixed_assets@2027E])")
+    multiples = ",".join(f"AVERAGE([fact:{bank}.terminal_multiple_low.{day}],[fact:{bank}.terminal_multiple_high.{day}])"
+                         for bank, day in (("CIBC", "2021-03-12"), ("TD", "2021-03-13")))
+    parts = "+[Returns!$value_savings]+[Returns!$value_integration]-[Deal!$ev_paid_closing]"
+    fees = f"-[as:deal.fees_share]*{PRICE_PAID}"
+    needed = f"-([ProForma!$run_rate]-[Returns!$synergies_needed{{0}}])*{KEEP}*{{1}}"
+    per_dollar = npv(f"[ProForma!phase_in{NEXT}]", f"SQRT(1+{RATE})/{RATE}")
+    gap = "ABS([Returns!$net_value{0}]" + needed.replace("{1}", per_dollar) + ")"
+    return [
+        ("rates_used", "Cost of capital and growth less the banks' average, the scenario and the adders (hundredths of a point)",
+         (f"=(ABS({RATE}-([DCF!$wacc_cibc]+[DCF!$wacc_td])/COUNT([DCF!$wacc_cibc],[DCF!$wacc_td])-[lever:cost_of_capital_add]"
+          f"-[Sensitivity!$adder_cost_of_capital])+ABS({growth}-[as:dcf.terminal_growth]-[lever:growth_add]"
+          "-[Sensitivity!$adder_growth]))*100*100")),
+        ("ev_growth", "Shaw's value by growth, less Excel's NPV of the cash flows on Shaw and of a full 2028",
+         f"=[DCF!$ev_growth]-{npv(flows, f'{year_2028}/({RATE}-{growth})*SQRT(1+{RATE})')}"),
+        ("ev_multiple", "Shaw's value by multiple, less Excel's NPV of the same cash flows",
+         f"=[DCF!$ev_multiple]-{npv(flows, f'AVERAGE({multiples})*[Shaw!fcf_ebitda@2027E]')}"),
+        ("value_per_share", "Shaw's value per share, less the offer price moved by the gap in enterprise value (both methods)",
+         "=" + "+".join(f"ABS([DCF!$value_per_share{m}]-[Deal!$offer_price]-([DCF!$ev_{e}]-[Deal!$ev_paid_closing])"
+                        "/[DCF!$diluted_shares])" for m, e in (("", "growth"), ("_multiple", "multiple")))),
+        ("ev_paid_closing", "Enterprise value paid at closing, less the price of all shares and Shaw's column at closing",
+         (f"=[Deal!$ev_paid_closing]-({PRICE_PAID}+[Deal!$options_cost]+[Deal!$preferred_redemption]+{SHAW_NET_DEBT})")),
+        ("synergy_value", "Value of the synergies, less Excel's NPV of the lines on ProForma",
+         (f"=[Returns!$value_synergies]-{KEEP}*({npv(f'[ProForma!synergies{NEXT}]', f'[ProForma!$run_rate]/{RATE}*SQRT(1+{RATE})')}"
+          f"+{npv(f'[ProForma!integration{NEXT}]', '0')})")),
+        ("net_value", "Net value by growth, less its parts", f"=[Returns!$net_value]-([DCF!$ev_growth]{parts}{fees})"),
+        ("net_value_multiple", "Net value by multiple, less its parts",
+         f"=[Returns!$net_value_multiple]-([DCF!$ev_multiple]{parts}{fees})"),
+        ("break_even", "Net value, less what is lost when the run-rate falls to break-even (both methods)",
+         f"={gap.replace('{0}', '')}+{gap.replace('{0}', '_multiple')}"),
+    ]
+
+
+def merged_checks():
+    interest = (f"([ProForma!debt{OPENING}]-[ProForma!debt_shaw{OPENING}]-[ProForma!debt_deal{OPENING}])*[as:rogers.debt_rate]"
+                f"+[ProForma!debt_shaw{OPENING}]*[as:shaw.debt_rate]"
+                f"+[ProForma!debt_deal{OPENING}]*([as:deal.debt_rate]+[lever:deal_debt_rate_add]+[Sensitivity!$adder_debt_rate])"
+                f"+[Rogers!leases{OPENING}]*[as:rogers.lease_rate]+[Shaw!leases{OPENING}]*[as:shaw.lease_rate]")
+    net_assets = ("[ProForma!closing_total_assets@=E]-[ProForma!closing_goodwill@=E]"
+                  "-SUM([ProForma!closing_debt@=E]:[ProForma!closing_deferred_tax@=E])-[Deal!$preferred_redemption]")
+    return [
+        ("goodwill", "Goodwill added at closing, less the price above Shaw's net assets on the closing balance sheet",
+         (f"=[ProForma!closing_goodwill@=G]-[ProForma!closing_goodwill@=D]-({PRICE_PAID}+[Deal!$options_cost]-({net_assets}"
+          f"+[as:deal.customer_relationships_share]*{PRICE_PAID}*{KEEP}))")),
+        ("merged_interest", "Merged interest, less opening balances times the input rates, all years",
+         f"=SUMPRODUCT(ABS([ProForma!interest{NEXT}]+{interest}))"),
+        ("merged_shares", "Merged shares, less Rogers' FY2020 count and the shares in the agreement, all years",
+         f"=SUMPRODUCT(ABS([ProForma!shares{NEXT}]-{SHARES_MERGED}))"),
+        ("merged_eps", "Earnings per share, Rogers alone and merged, less net income over those counts, all years",
+         (f"=SUMPRODUCT(ABS([Accretion!eps_merged{NEXT}]-[ProForma!net_income{NEXT}]/{SHARES_MERGED})"
+          f"+ABS([Accretion!eps_alone{NEXT}]-[Rogers!net_income{NEXT}]/{SHARES_ALONE}))")),
+        ("accretion", "Accretion, less the change in net income over the change in shares, all years (points)",
+         (f"=SUMPRODUCT(ABS(1+[Accretion!accretion{NEXT}]-[ProForma!net_income{NEXT}]/[Rogers!net_income{NEXT}]"
+          f"*{SHARES_ALONE}/{SHARES_MERGED}))*100")),
+    ]
+
+
+def input_checks(yearly):
+    def margin(name):
+        return (f"=SUMPRODUCT((ABS([{name}!ebitda@2021E:2027E]/[{name}!revenue@2021E:2027E]"
+                f"-[{name}!ebitda@2020A]/[{name}!revenue@2020A])>[as:check.margin_band])*1)")
+
+    banks = [("CIBC", "2021-03-12"), ("TD", "2021-03-13")]
+    rates = [f"[as:{n}.{kind}_rate]" for n in ("rogers", "shaw") for kind in ("debt", "lease")]
+    rates += ["[as:deal.debt_rate]", "[ProForma!$deal_debt_rate]"]
+    rates += [f"[fact:{bank}.{line}.{day}]" for bank, day in banks for line in ("risk_free_rate", "cost_of_debt_pretax")]
+    book_debt = "([fact:Shaw.long_term_debt.FY2020]+[fact:Shaw.long_term_debt_current.FY2020])"
+    fair, bank_rate = "[fact:Shaw.long_term_debt_fair_value.FY2020]", \
+        "AVERAGE([fact:CIBC.cost_of_debt_pretax.2021-03-12],[fact:TD.cost_of_debt_pretax.2021-03-13])"
+    return [
+        ("limit_tax", "Tax rates below 0 or above the limit on Inputs, counted",
+         outside("check.tax_limit", "[as:general.tax_rate]", *(f"[fact:{b}.tax_rate.{day}]" for b, day in banks)), 0),
+        ("limit_interest", "Interest rates below 0 or above the limit on Inputs, counted",
+         outside("check.interest_limit", *rates), 0),
+        ("limit_margin_rogers", "Forecast years with Rogers' EBITDA margin too far from FY2020, counted", margin("Rogers"), 0),
+        ("limit_margin_shaw", "Forecast years with Shaw's EBITDA margin too far from FY2020, counted", margin("Shaw"), 0),
+        ("limit_phase_in", "Synergy phase-in: years that fall, a start below 0, or an end that isn't 1",
+         ("=SUMPRODUCT(([ProForma!phase_in@2023E:2027E]<[ProForma!phase_in@2022E:2026E])*1)+([ProForma!phase_in@2022E]<0)"
+          "+ABS([ProForma!phase_in@2027E]-1)+ABS(INDEX([list:synergy.phase_in],ROWS([list:synergy.phase_in]))-1)")),
+        ("limit_integration", "Integration timing, on Inputs and on ProForma, less 1",
+         f"=ABS(SUM([list:synergy.integration_timing])-1)+ABS(SUM([ProForma!integration_timing{NEXT}])-1)"),
+        ("limit_years", "Yearly assumptions without exactly one input for a forecast year, counted",
+         "=SUMPRODUCT(" + "+".join(f"ABS([count:{i}]-1)" for i in yearly) + ")", 0),
+        ("limit_fair_value", "Fair value of Shaw's debt outside its limits: book value, and its interest for ever at the banks' rate",
+         f"={fair}-MEDIAN({fair},{book_debt},{book_debt}*[as:shaw.debt_rate]/{bank_rate})"),
+    ]
+
+
+def check_rows(scenario_count, yearly):
+    """id, description, formula, and a tolerance if it isn't 0.001. A check never repeats the formula it tests."""
     first, last = SCENARIO_HEADER + 2, SCENARIO_HEADER + 1 + scenario_count
     col = {name: get_column_letter(3 + i) for i, (name, _, _) in enumerate(SCENARIO_OUTPUTS)}
     errors = f"Scenarios!${col['largest_balance_error']}${first}:${col['largest_balance_error']}${last}"
-    net = f"Scenarios!${col['net_value']}"
+    def table_gap(name):
+        c = f"${col[name]}$"
+        return f"ABS(INDEX(Scenarios!{c}{first}:{c}{last},[Scenarios!$selector])-[Returns!${name}])"
+
     return [
         ("balance_rogers", "Rogers' balance sheet: largest gap in any year",
          largest("Rogers", "balance_check", "balance_check", ALL)),
@@ -731,6 +859,8 @@ def check_rows(scenario_count):
         ("cash_merged", "Merged closing cash against its cash flow",
          largest("ProForma", "cash_check", "cash_check", AFTER)),
         ("sources_uses", "Sources less uses of money", "=[Deal!$total_sources]-[Deal!$total_uses]"),
+        ("new_debt", "New debt, less the enterprise value paid, fees, Shaw's own net debt and the family's shares",
+         f"=[Deal!$new_debt]-([Deal!$ev_paid_closing]+[Deal!$fees]-{SHAW_NET_DEBT}-[Deal!$share_value])"),
         ("family_shares", "Family shares at the exchange ratio, less the Rogers shares in the agreement (millions)",
          "=[Deal!$family_shares]*[Deal!$exchange_ratio]-[Deal!$new_shares]"),
         ("history_rogers", "Rogers' grouped history against printed totals",
@@ -747,28 +877,27 @@ def check_rows(scenario_count):
          "=[DCF!$wacc_td]-[fact:TD.wacc.2021-03-13]"),
         ("no_synergy_path", "Earnings per share without synergies: formula against a full run of the model",
          "=SUMPRODUCT(ABS([Accretion!eps_no_synergies@2022E:2027E]-[Sensitivity!no_synergy_eps@2019A:2024E]))"),
-        ("synergy_value", "Value of the synergies less run-rate times value per $1",
-         "=[Returns!$value_synergies]-[ProForma!$run_rate]*[Returns!$value_per_dollar]"),
-        ("scenario_table", "Net value in the scenario table less the live model",
-         f"=INDEX({net}${first}:{net.split('!')[1]}${last},[Scenarios!$selector])-[Returns!$net_value]"),
+        ("scenario_table", "Net value by both methods in the scenario table, less the live model",
+         f"={table_gap('net_value')}+{table_gap('net_value_multiple')}"),
         ("rate_growth_gap", "Cost of capital less growth after 2027 (here the value must be at least the tolerance)",
          "=[DCF!$wacc]-[DCF!$growth]", "=[as:check.rate_growth_gap]"),
-        ("terminal_year", "Steady year less the 2027E cash flow with its spending set to depreciation",
-         ("=[DCF!$terminal_fcf]-([DCF!fcf@2027E]-[Shaw!fcf_capex@2027E]-[Shaw!fcf_new_leases@2027E]"
-         "+[Shaw!depreciation@2027E])")),
-        ("buybacks", "Shaw's buybacks against the two printed share counts",
-         (f"=[Shaw!buybacks@2021E]+([fact:Shaw.class_a_shares.FY2020]+[fact:Shaw.class_b_shares.FY2020]"
-         f"-[fact:Shaw.class_a_shares.2021-03-12]-[fact:Shaw.class_b_shares.2021-03-12])/{MILLION}"
-         "*[Deal!$offer_price]/(1+[fact:Deal.premium_class_b.2021-03-15])")),
+        ("buybacks", "Shaw's equity in 2021E less profit, dividends and the shares gone since August 2020 at their price",
+         ("=[Shaw!equity@2021E]-[Shaw!equity@2020A]-[Shaw!net_income@2021E]-[Shaw!dividends@2021E]"
+          "+([fact:Shaw.class_a_shares.FY2020]+[fact:Shaw.class_b_shares.FY2020]"
+          "-[fact:Shaw.class_a_shares.2021-03-12]-[fact:Shaw.class_b_shares.2021-03-12])"
+          f"/{MILLION}*[as:shaw.buyback_price]")),
         ("adders_at_zero", "The four sensitivity adders, which must rest at 0",
          "=SUMPRODUCT(ABS([Sensitivity!$adder_cost_of_capital]:[Sensitivity!$adder_debt_rate]))", 0),
-        ("ev_paid_release", "Enterprise value paid less the release's rounded figure",
+        ("ev_paid_release", "Enterprise value paid less the release's rounded figure: fails on purpose if the offer price is changed",
          "=[Deal!$ev_paid]-[fact:Deal.transaction_value_approx.2021-03-15]", "=[as:check.transaction_value_tolerance]"),
         ("merged_revenue", "Merged revenue less Rogers and Shaw, all years", merged_gap("revenue")),
         ("merged_ebitda", "Merged EBITDA without synergies less Rogers and Shaw, all years",
          merged_gap("ebitda", "synergies")),
         ("merged_capex", "Merged capital spending less Rogers and Shaw, all years", merged_gap("capex")),
         ("merged_depreciation", "Merged depreciation less Rogers and Shaw, all years", merged_gap("depreciation")),
+        *valuation_checks(),
+        *merged_checks(),
+        *input_checks(yearly),
     ]
 
 
@@ -792,7 +921,7 @@ class Book:
         ws.freeze_panes = freeze
         ws.sheet_view.showGridLines = False
         ws.page_setup.orientation, ws.page_setup.paperSize = "landscape", ws.PAPERSIZE_LETTER
-        ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
+        ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, int(name in ("Cover", "DCF", "Sensitivity", "Checks"))
         ws.sheet_properties.pageSetUpPr.fitToPage = True
         ws.print_title_rows = "1:4"
         ws.oddFooter.left.text, ws.oddFooter.right.text = "&A", "Page &P of &N"
@@ -853,6 +982,9 @@ class Book:
             if kind == "series":
                 ids, periods, values = self.inputs["columns"]
                 return f'SUMIFS({values},{ids},"{name}",{periods},{column}$4)'
+            if kind == "count":
+                ids, periods, values = self.inputs["columns"]
+                return f'COUNTIFS({ids},"{name}",{periods},Rogers!$F$4:$L$4,{values},"<>")'
             place, _, move = token.partition("@")
             other, _, name = place.rpartition("!")
             line = self.at[other or sheet, name.lstrip("$")]
@@ -1009,7 +1141,6 @@ ADDERS = [
 def write_sensitivity(book, scenarios):
     ws = book.sheet("Sensitivity", "Sensitivity", "Excel data tables on the live scenario. Each table feeds its steps through "
                     "the adders below; leave the adders at 0.", [30, 44, 22, *[13] * 6], "A5")
-    ws.page_setup.fitToHeight = 1
     higher_rates = max(range(len(scenarios)), key=lambda i: number(scenarios[i]["deal_debt_rate_add"]))
     steps = [
         ("step_cost_of_capital", "Step: half the width of CIBC's range", "ratio",
@@ -1063,7 +1194,11 @@ def write_sensitivity(book, scenarios):
     synergies = ("synergies", "yearly synergy run-rate, CAD millions", MONEY)
     table(16, "shaw_value", "Shaw value per share, growth method (CAD)", "[DCF!$value_per_share]", PRICE,
           capital, ("growth", "growth after 2027", PERCENT2))
-    table(26, "net_value", "Net value to Rogers (CAD millions)", "[Returns!$net_value]", MONEY, synergies, capital)
+    table(26, "net_value", "Net value to Rogers, growth method (CAD millions)", "[Returns!$net_value]", MONEY, synergies, capital)
+    book.put(ws, "B24", '="A value isn\'t meaningful with less than "&TEXT([as:check.rate_growth_gap]*100,"0")&" points between the '
+             'two rates, as in the top right corner of the base case."', color="595959")
+    book.put(ws, "B34", "The integration bill scales with the run-rate here. The break-even figures hold it fixed, so this grid "
+             "doesn't cross 0 at them.", color="595959")
     table(36, "accretion", "Accretion (dilution) in 2024E, the first year of full synergies", "[Accretion!accretion@2024E]",
           PERCENT, synergies, ("debt_rate", "interest rate on deal debt", PERCENT2))
 
@@ -1113,15 +1248,18 @@ def write_sensitivity(book, scenarios):
         ("Synergies needed, multiple", "[Returns!$synergies_needed_multiple]", MONEY),
     ], [("range_low", f"=[fact:CIBC.wacc_low.2021-03-12]-({level('cost_of_capital')})"), ("range_base", 0),
         ("range_high", f"=[fact:CIBC.wacc_high.2021-03-12]-({level('cost_of_capital')})")])
-    one_way(60, "Accretion (dilution) in 2024E at the banks' debt cost for Shaw and at Rogers' own average rate", "debt_rate", [
+    book.put(ws, "B58", "Synergies needed hold the live scenario's integration bill fixed; in the net value grid above it "
+             "scales with the run-rate.", color="595959")
+    one_way(60, "Accretion (dilution) in 2024E and payout in 2023E, at the banks' debt cost for Shaw and at Rogers' own average rate", "debt_rate", [
         ("With synergies", "[Accretion!accretion@2024E]", PERCENT),
         ("Without synergies", "[Accretion!accretion_no_synergies@2024E]", PERCENT),
+        ("Dividends over free cash flow", "[ProForma!payout_free_cash_flow@2023E]", PERCENT),
     ], [("rate_base", 0), ("rate_rogers", f"=[as:rogers.debt_rate]-({level('debt_rate')})")])
 
 
 def write_scenarios(book, scenarios):
     ws = book.sheet("Scenarios", "Scenarios", "Type a scenario number in the yellow cell and the whole workbook follows. The "
-                    "table runs every scenario and doesn't change with it.", [18, 34, *[16] * 8, 21], "C5")
+                    "table runs every scenario and doesn't change with it.", [18, 34, *[16] * 9, 21], "C5")
     count = len(scenarios)
     book.at["Scenarios", "selector"] = 4
     book.put(ws, "A4", "selector", color="808080")
@@ -1137,7 +1275,8 @@ def write_scenarios(book, scenarios):
 
     head = SCENARIO_HEADER
     book.header(ws, head - 1, ["", "", "Accretion 2022E", "Accretion 2023E", "Accretion 2024E", "Leverage at closing",
-                               "Leverage 2024E", "Net value to Rogers, CAD millions", "Return on the deal 2024E", "Cost of capital",
+                               "Leverage 2024E", "Net value, growth method, CAD millions",
+                               "Net value, multiple method, CAD millions", "Return on the deal 2024E", "Cost of capital",
                                "Largest balance error"])
     ws.row_dimensions[head - 1].height = 38
     for i, text in enumerate(["number", "name", *(name for name, _, _ in SCENARIO_OUTPUTS)]):
@@ -1165,7 +1304,7 @@ def write_scenarios(book, scenarios):
 
 def write_checks(book, checks):
     ws = book.sheet("Checks", "Checks", "Each check passes when its value is within the tolerance either way, unless it says otherwise. "
-                    "Balances are in CAD millions, so 0.001 is a thousand dollars.", [24, 78, 14, 14, 10], "A5")
+                    "Balances are in CAD millions, so 0.001 is a thousand dollars.", [24, 96, 14, 14, 10], "A5")
     book.header(ws, 4, ["id", "description", "value", "tolerance", "pass"])
     ws["C4"].alignment = Alignment(vertical="top", horizontal="right")
     line = 4
@@ -1239,8 +1378,8 @@ def write_cover(book):
     rises, times = ("significant rise", None), 'TEXT({announced},"0.0")&"x"'
     leverage = ('=IF(ROUND({model},0)<>{announced},"The model disagrees",'
                 f'IF({{model}}<{{announced}},"The model is a little lower than "&{times},"The model agrees"))')
-    payout = ('=IF({model}<{announced},"The model agrees","The model disagrees: still above "&TEXT({announced},"0%"))'
-              '&"')
+    payout = ('=IF({model}>={announced},"The model disagrees: still above "&TEXT({announced},"0%"),'
+              'IF(ROUND({model},1+1)={announced},"The model agrees, but only just","The model agrees"))')
     block(["What Rogers announced, and what the model shows", "Unit", "Model", "Announced", "Does the model agree?"], [
         ("Earnings per share against Rogers alone, 2022E, the first year", "ratio", accretion("accretion"), rises,
          verdict("The model agrees on the direction", "The model disagrees: earnings per share fall in the first year")),
@@ -1253,9 +1392,11 @@ def write_cover(book):
         ("Leverage with the new debt, on FY2020 figures", "multiple", ("=[ProForma!$leverage_2020]", MULTIPLE),
          announced("promise_leverage_at_close", '"just over "0.0"x"'), leverage),
         ("Dividends over net income, 2023E, 24 months after closing", "ratio", ("=[ProForma!payout@2023E]", PERCENT),
-         announced("promise_payout_ratio", '"below "0%'), payout + '"'),
+         announced("promise_payout_ratio", '"below "0%'), payout),
         ("Dividends over free cash flow, 2023E", "ratio", ("=[ProForma!payout_free_cash_flow@2023E]", PERCENT),
-         announced("promise_payout_ratio", '"below "0%'), payout + '. The release doesn\'t say which ratio it means"'),
+         announced("promise_payout_ratio", '"below "0%'), payout + '&". The release doesn\'t say which ratio it means"'),
+        ('="The same, with deal debt at "&TEXT([as:rogers.debt_rate],"0.00%")&", Rogers\' own rate"', "ratio",
+         ("=[Sensitivity!rate_rogers@=F]", PERCENT), announced("promise_payout_ratio", '"below "0%'), payout),
         ("Enterprise value paid, at the announcement", M, ("=[Deal!$ev_paid]", MONEY),
          announced("transaction_value_approx", MONEY), "The release rounds to the nearest billion"),
         ("Synergies, yearly run-rate", "CAD millions per year", ("=[ProForma!$run_rate]", MONEY),
@@ -1265,11 +1406,13 @@ def write_cover(book):
     def two(id):
         return (f"=[Returns!${id}]", MONEY), (f"=[Returns!${id}_multiple]", MONEY)
 
+    def tens(value):
+        """Rounded to the nearest ten: the method isn't more precise than that."""
+        return f'TEXT(ROUND(MAX(0,{value})/100,1)*100,"#,##0")'
+
     def spread(column):
-        low, high = (f"MAX(0,{f}([Sensitivity!range_low@={column}],[Sensitivity!range_high@={column}]))"
-                     for f in ("MIN", "MAX"))
-        # Rounded to the nearest ten: the method isn't more precise than that.
-        return '="about "&TEXT(ROUND(' + low + '/100,1)*100,"#,##0")&" to "&TEXT(ROUND(' + high + '/100,1)*100,"#,##0")', None
+        low, high = (f"{f}([Sensitivity!range_low@={column}],[Sensitivity!range_high@={column}])" for f in ("MIN", "MAX"))
+        return f'="about "&{tens(low)}&" to "&{tens(high)}', None
 
     block(["Is the price earned back?", "Unit", "Growth method", "Multiple method", "Note"], [
         ("Shaw value per share, alone", "CAD per share", ("=[DCF!$value_per_share]", PRICE),
@@ -1278,6 +1421,10 @@ def write_cover(book):
         (('="Synergies needed to break even, cost of capital "&TEXT([fact:CIBC.wacc_low.2021-03-12],"0.0%")&" to "'
          '&TEXT([fact:CIBC.wacc_high.2021-03-12],"0.0%")'), "CAD millions per year", spread("F"), spread("G"),
          "A range over CIBC's cost of capital, to the nearest ten"),
+        ('="The same, at the live cost of capital of "&TEXT([DCF!$wacc],"0.0%")', "CAD millions per year",
+         (f'="about "&{tens("[Returns!$synergies_needed]")}', None),
+         (f'="about "&{tens("[Returns!$synergies_needed_multiple]")}', None),
+         '="With the integration bill held at "&TEXT(-SUM([ProForma!integration@2022E:2027E]),"#,##0")'),
         ("Return on the deal, 2024E", "ratio", ("=[Returns!return_on_deal@2024E]", PERCENT), None,
          '="After tax and with synergies. The cost of capital is "&TEXT([DCF!$wacc],"0.0%")'),
     ])
@@ -1298,7 +1445,7 @@ def write_cover(book):
         ("Goodwill", M, ("=[Deal!$goodwill]", MONEY), None, "Depends on our judgement of customer relationships"),
         ("Value of the synergies, at closing", M, ("=[Returns!$value_synergies]", MONEY), None,
          "After tax and integration costs"),
-        ("Extra investment in the release, at most", M, ("=[Returns!$extra_investment_cost]", MONEY), None,
+        ("Investment promised in the release, if all of it were new", M, ("=[Returns!$extra_investment_cost]", MONEY), None,
          "Not in net value. The release doesn't say how much of it is new spending"),
     ])
 
@@ -1309,14 +1456,17 @@ def write_cover(book):
         "to August stands in for the calendar year."),
         "Rogers alone puts all its spare cash into repaying debt.",
         ('="Shaw\'s debt comes over at book value. At fair value, goodwill would be "'
-        '&TEXT([Deal!$goodwill_debt_at_fair_value],"#,##0")&" instead of "&TEXT([Deal!$goodwill],"#,##0")&"."'),
+        '&TEXT([Deal!$goodwill_debt_at_fair_value],"#,##0")&" instead of "&TEXT([Deal!$goodwill],"#,##0")'
+         '&", and net value up to "&TEXT([Deal!$goodwill_debt_at_fair_value]-[Deal!$goodwill],"#,##0")&" lower."'),
         ("Shaw's restricted, performance and deferred share units are left out: $36 million at August 2020 (Shaw 2020 Annual "
         "Report, PDF page 116)."),
         ("Four of the five precedent multiples are from before IFRS 16 (2019), which raised EBITDA by moving rent out of it, "
          "so they aren't fully comparable with Shaw's."),
-        ('="The release\'s connectivity fund and additional investment aren\'t in net value. They could cost up to "'
-         '&TEXT([Returns!$extra_investment_cost],"#,##0")&", before any tax saving. Nor is the "'
-         '&TEXT([fact:Deal.promise_5g_investment.2021-03-15],"#,##0")&" it promises for 5G."'),
+        ('="The "&TEXT([fact:Deal.promise_5g_investment.2021-03-15]+[fact:Deal.promise_rural_fund.2021-03-15]'
+         '+[fact:Deal.promise_extra_investment.2021-03-15],"#,##0")&" the release promises to invest isn\'t in net value. '
+         'If all of it were new, it would cost "&TEXT([Returns!$extra_investment_cost],"#,##0")&" at closing, before any tax saving."'),
+        ("The release promises not to raise wireless prices for Freedom Mobile customers for at least three years. That price "
+         "freeze isn't modelled."),
         ('="The Shaw family gets "&TEXT([Deal!$new_shares]/([Rogers!shares@2021E]+[Deal!$new_shares]),"0.0%")'
         '&" of the merged company, so that part of the net value is theirs."'),
     ):
@@ -1361,7 +1511,7 @@ def build():
         book.rows(ws, specs, YEARS if has_years else ["Value", ""])
     write_sensitivity(book, scenarios)
     write_scenarios(book, scenarios)
-    write_checks(book, check_rows(len(scenarios)))
+    write_checks(book, check_rows(len(scenarios), sorted({a["id"] for a in assumptions if a["period"].endswith("E")})))
     book.finish()
     book.wb.calculation.fullCalcOnLoad = True
     return book.wb

@@ -103,13 +103,13 @@ def balance_gaps(values):
 
 def failed_checks(values):
     line = lines(values["Checks"])
-    assert list(line)[-1] == "all_checks" and len(line) > 25
+    assert list(line)[-1] == "all_checks" and len(line) > 45
     return [i for i, cell in line.items() if cell[0].row > 4 and cell[4].value != 1]
 
 
 def broken_rules(values):
     """The rules the balance checks can't see, worked out again from the figures around them."""
-    rogers, shaw, dcf, merged = (lines(values[s]) for s in ("Rogers", "Shaw", "DCF", "ProForma"))
+    rogers, shaw, merged = (lines(values[s]) for s in ("Rogers", "Shaw", "ProForma"))
     single = {s: {i: line[3].value for i, line in lines(values[s]).items()} for s in ("DCF", "Deal", "Comps", "Returns")}
     fact = {fact_id(f): float(f["value"]) for f in rows_of("facts_announcement.csv")}
     assumed = {a["id"]: float(a["value"]) for a in rows_of("assumptions.csv") if a["value"] and a["period"] == "all"}
@@ -120,17 +120,27 @@ def broken_rules(values):
         return shaw[id][column].value
 
     steady = (shaw_at("ebitda", at_2027) + shaw_at("depreciation", at_2027)) * keep \
-        + shaw_at("change_working_capital", at_2027)
+        + shaw_at("change_working_capital", at_2027) - d["growth"] / (1 + d["growth"]) * shaw_at("fixed_assets", at_2027)
     years = range(at_2021 + 1, at_2027 + 1)
     wacc = d["wacc"]
-    value = sum(dcf["fcf"][c].value / (1 + wacc) ** (c - at_2021 - 0.5) for c in years)
+    factor = {c: 1 / (1 + wacc) ** (c - at_2021 - 0.5) for c in years}
+    value = by_multiple = sum(shaw_at("free_cash_flow", c) * factor[c] for c in years)
+    by_multiple += d["terminal_multiple"] * shaw_at("ebitda", at_2027) / (1 + wacc) ** 6
     value += steady * (1 + d["growth"]) / (wacc - d["growth"]) / (1 + wacc) ** 5.5
     bought = sum(fact[f"Shaw.class_{c}_shares.FY2020"] - fact[f"Shaw.class_{c}_shares.2021-03-12"] for c in "ab") / 1e6
-    paid = -bought * fact["Deal.offer_price.2021-03-15"] / (1 + fact["Deal.premium_class_b.2021-03-15"])
+    paid = -bought * assumed["shaw.buyback_price"]
     equity = shaw_at("equity", 4) + sum(shaw_at(i, at_2021) for i in ("net_income", "dividends", "buybacks"))
     preferred = deal["preferred_redemption"]
     net_debt = {c: shaw_at("debt", c) + shaw_at("leases", c) - shaw_at("cash", c) + preferred for c in (4, at_2021)}
     price = deal["equity_price"] + deal["options_cost"]
+    returns = single["Returns"]
+    for_ever = factor[at_2027] / wacc
+    saved = sum(merged["synergies"][c].value * keep * factor[c] for c in years) + merged["run_rate"][3].value * keep * for_ever
+    spent = sum(merged["integration"][c].value * keep * factor[c] for c in years)
+    per_dollar = sum(merged["phase_in"][c].value * keep * factor[c] for c in years) + keep * for_ever
+    before_savings = {"": value - price - net_debt[at_2021] - deal["fees"] + spent}
+    before_savings["_multiple"] = before_savings[""] - value + by_multiple
+    promised = sum(fact[f"Deal.promise_{i}.2021-03-15"] for i in ("5g_investment", "rural_fund", "extra_investment"))
     pairs = {
         "terminal_fcf": (d["terminal_fcf"], steady),
         "ev_growth": (d["ev_growth"], value),
@@ -139,9 +149,15 @@ def broken_rules(values):
         "net_debt_at_announcement": (single["Comps"]["net_debt_at_announcement"], net_debt[4] - paid),
         "ev_paid": (deal["ev_paid"], price + net_debt[4] - paid),
         "ev_paid_closing": (deal["ev_paid_closing"], price + net_debt[at_2021]),
-        "net_value": (single["Returns"]["net_value"], value + single["Returns"]["value_synergies"] - price
-                      - net_debt[at_2021] - deal["fees"]),
+        "ev_multiple": (d["ev_multiple"], by_multiple),
+        "value_savings": (returns["value_savings"], saved),
+        "value_integration": (returns["value_integration"], spent),
+        "value_synergies": (returns["value_synergies"], saved + spent),
+        "extra_investment_cost": (returns["extra_investment_cost"], promised / 5 * sum(factor[c] for c in list(years)[:5])),
     }
+    for method, rest in before_savings.items():
+        pairs[f"net_value{method}"] = (returns[f"net_value{method}"], rest + saved)
+        pairs[f"synergies_needed{method}"] = (returns[f"synergies_needed{method}"], -rest / per_dollar)
     for id in ("revenue", "ebitda", "capex", "depreciation"):
         gaps = [merged[id][c].value - (merged["synergies"][c].value if id == "ebitda" else 0)
                 - rogers[id][c].value - shaw_at(id, c) for c in years]
@@ -291,11 +307,19 @@ def test_a_balance_that_is_off_is_caught():
     assert [gap[:3] for gap in balance_gaps(broken)] == [("ProForma", "", 8)]
 
 
-def test_the_old_terminal_year_is_caught():
+def test_growth_that_nobody_pays_for_is_caught():
     broken = load(True)
     dcf = lines(broken["DCF"])
-    dcf["terminal_fcf"][3].value = dcf["fcf"][11].value  # the year as forecast, with depreciation above spending
+    dcf["terminal_fcf"][3].value -= dcf["growth_spending"][3].value
     assert broken_rules(broken) == ["terminal_fcf"]
+
+
+def test_a_break_even_that_shrinks_the_integration_bill_is_caught():
+    broken = load(True)
+    returns = {i: line[3] for i, line in lines(broken["Returns"]).items()}
+    run_rate = lines(broken["ProForma"])["run_rate"][3].value
+    returns["synergies_needed"].value = run_rate * (1 - returns["net_value"].value / returns["value_synergies"].value)
+    assert broken_rules(broken) == ["synergies_needed"]
 
 
 def test_missing_buybacks_are_caught():

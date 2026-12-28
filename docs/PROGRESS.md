@@ -37,8 +37,12 @@ Read `~/portfolio/MASTER2.md` (Project E) first. This file says where the work s
 - E3 figures: 655 later facts in `data/facts_later.csv` from Rogers (2022 to 2025 reports, two quarterly releases), Shaw 2022, TELUS and BCE. All found on their pages; 173 printed totals add up; 10 restated figures flagged in SQL.
 - Hand calculation of the plan's tests for 2024: cost test 662 (BCE only 82, TELUS only 1,242, no peers 137); margin test 517 (502 to 531). By the plan's rule: **partly visible**. Deal return about 5.3% (4.2% to 6.3%) against 5% to 6%.
 
+- Checker for the final sheets (`checker/receipt.py`), written apart from the workbook. First full comparison: 1,554 cells, no number that differs.
+- Two less flattering views added after the results were known, and marked so: the return after all depreciation on what was bought (2.5%, against 5.3% as planned) and adjusted earnings per share with the 917 million Rogers leaves out (3.82, against 5.09).
+- Power BI: tables, measures and build steps in `powerbi/`. 23 measure values tested in Excel's Data Model, 0 wrong. No `.pbix`, because Desktop isn't installed.
+
 ## In progress
-- Rules for the four final sheets are in `docs/CONTRACT.md` ("The receipt"). Agent A builds them in `scripts/build_receipt.py`; agent B extends the checker apart from A.
+- Workbook author: last rows and notes in the final workbook. Site agent: second version of `site/`.
 
 ## Next
-- Compare, blind review of the final sheets, `.xlsm`, deck, memo, Power BI files, site, P1.
+- Compare again, commit the final workbook, blind review of the final sheets by a new agent, deck and memo, review of the site by someone new, README and the other docs, P1.

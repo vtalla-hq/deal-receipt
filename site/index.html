@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rogers–Shaw Deal Receipt: Did the Merger Deliver What Was Promised?</title>
+  <meta name="description" content="Rogers bought Shaw promising $1 billion a year in savings. A line-by-line receipt checking seven merger promises, 2024 accounts, and whether the $24.0 billion price was earned back.">
+  <meta name="theme-color" content="#E4E8ED">
+  <meta property="og:title" content="Rogers–Shaw Deal Receipt: Did the Merger Deliver What Was Promised?">
+  <meta property="og:description" content="Rogers said buying Shaw would save $1 billion a year. Only part shows up in the 2024 accounts, and the $24.0 billion price hasn’t clearly been earned back.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg-counter: #E4E8ED;
+      --bg-paper: #FAFBFC;
+      --bg-paper-alt: #F2F5F8;
+      --bg-slot: #1E252D;
+      --ink: #171C22;
+      --ink-muted: #475261;
+      --rule: #C6CFD9;
+      --rule-strong: #8F9CAE;
+      --link: #1D4B7A;
+      --link-hover: #102F4F;
+
+      --met-ink: #13542F;
+      --met-bg: #E5F3EB;
+      --met-border: #9AC9AE;
+
+      --miss-ink: #7D1B44;
+      --miss-bg: #F8E9F0;
+      --miss-border: #D9A3B8;
+
+      --part-ink: #694205;
+      --part-bg: #FAF0D7;
+      --part-border: #D8B979;
+
+      --chart-range: #6A7B92;
+      --chart-avg: #1F3654;
+      --chart-bce: #1D4B7A;
+      --chart-telus: #694205;
+
+      --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", ui-monospace, monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-counter);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 100%;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 16px 64px;
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      background-color: var(--bg-counter);
+      color: var(--ink);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -64px;
+      background: var(--ink);
+      color: var(--bg-paper);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+      outline: 3px solid var(--link);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      transition: color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      a:hover {
+        color: var(--link-hover);
+      }
+    }
+
+    a:focus-visible {
+      outline: 2.5px solid var(--ink);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      scroll-margin-top: 24px;
+    }
+
+    p {
+      margin: 0;
+      max-width: 66ch;
+    }
+
+    p + p {
+      margin-top: 12px;
+    }
+
+    data {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92em;
+    }
+
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* Printer slot & till receipt hero */
+    .register-stage {
+      padding-top: 28px;
+      margin-bottom: 48px;
+    }
+
+    .printer-slot {
+      max-width: 716px;
+      margin: 0 auto;
+      height: 14px;
+      background: var(--bg-slot);
+      border-radius: 7px;
+      box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.55);
+      position: relative;
+      z-index: 2;
+    }
+
+    .printer-chute {
+      max-width: 688px;
+      margin: -7px auto 0;
+      overflow: hidden;
+      padding: 0 8px 20px;
+    }
+
+    .receipt-paper {
+      background: var(--bg-paper);
+      position: relative;
+      padding: 32px 28px 30px;
+      border-left: 1px solid #D3DBE4;
+      border-right: 1px solid #D3DBE4;
+      box-shadow: 0 14px 30px -14px rgba(23, 28, 34, 0.24), 0 2px 6px rgba(23, 28, 34, 0.08);
+      animation: receiptFeed 420ms var(--ease-out) both;
+    }
+
+    @keyframes receiptFeed {
+      from {
+        transform: translateY(-28px);
+        opacity: 0.9;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .receipt-paper {
+        animation: none;
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    .receipt-tear {
+      display: block;
+      width: 100%;
+      height: 12px;
+      filter: drop-shadow(0 6px 6px rgba(23, 28, 34, 0.1));
+    }
+
+    .receipt-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed var(--rule);
+      margin-bottom: 22px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .receipt-brand {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .receipt-meta {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .finding h1 {
+      font-size: clamp(1.5rem, 3.6vw, 2.05rem);
+      font-weight: 750;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .finding-lead {
+      font-size: 1.0625rem;
+      color: var(--ink);
+      line-height: 1.55;
+      max-width: 60ch;
+    }
+
+    .finding-note {
+      margin-top: 10px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .receipt-divider {
+      border: 0;
+      border-top: 2px dashed var(--rule);
+      margin: 24px 0 20px;
+    }
+
+    .receipt-section-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Semantic HTML receipt table */
+    .receipt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .receipt-table thead th {
+      text-align: left;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 0 10px 10px 0;
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .receipt-table thead th:last-child {
+      padding-right: 0;
+      text-align: right;
+    }
+
+    .receipt-table tbody th,
+    .receipt-table tbody td {
+      padding: 13px 10px 13px 0;
+      border-bottom: 1px dotted var(--rule-strong);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .receipt-table tbody tr:last-child th,
+    .receipt-table tbody tr:last-child td {
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .receipt-table tbody th {
+      font-weight: 600;
+      color: var(--ink);
+      width: 30%;
+    }
+
+    .receipt-table tbody td.col-got {
+      width: 40%;
+    }
+
+    .receipt-table tbody td.col-verdict {
+      width: 30%;
+      padding-right: 0;
+      text-align: right;
+    }
+
+    .sub-line {
+      display: block;
+      margin-top: 6px;
+    }
+
+    .sub-note {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Status badges: distinct symbol + border + ink (colour never the only signal) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.3;
+      border: 1px solid transparent;
+      text-align: left;
+    }
+
+    .badge-met {
+      color: var(--met-ink);
+      background: var(--met-bg);
+      border-color: var(--met-border);
+    }
+
+    .badge-not-met {
+      color: var(--miss-ink);
+      background: var(--miss-bg);
+      border-color: var(--miss-border);
+    }
+
+    .badge-part {
+      color: var(--part-ink);
+      background: var(--part-bg);
+      border-color: var(--part-border);
+    }
+
+    .badge-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .receipt-tally {
+      margin-top: 18px;
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+    }
+
+    .tally-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .tally-value {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+
+    .tally-stamp {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--part-bg);
+      border: 1.5px solid var(--part-border);
+      border-radius: 3px;
+      color: var(--part-ink);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    /* Evidence sections below the receipt */
+    .audit-section {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid #C5CED9;
+    }
+
+    .audit-section:first-of-type {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .audit-section h2 {
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    /* HTML + CSS range-and-dot charts: every label stays >= 12 CSS px on phones */
+    .figure-box {
+      background: var(--bg-paper);
+      border: 1px solid #CFD7E0;
+      border-radius: 4px;
+      padding: 18px 20px 16px;
+      margin: 0 0 18px;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+
+    .chart-legend li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chart-legend .legend-strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .key-shape {
+      display: inline-block;
+      flex: none;
+    }
+
+    .shape-bce {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 2.5px solid var(--chart-bce);
+    }
+
+    .shape-avg {
+      width: 10px;
+      height: 10px;
+      background: var(--chart-avg);
+      transform: rotate(45deg);
+    }
+
+    .shape-telus {
+      width: 10px;
+      height: 10px;
+      background: var(--chart-telus);
+    }
+
+    .shape-flat {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 11px solid var(--ink-muted);
+    }
+
+    .shape-band {
+      width: 14px;
+      height: 11px;
+      border: 1px solid var(--part-border);
+      background: repeating-linear-gradient(
+        45deg,
+        var(--part-bg),
+        var(--part-bg) 3px,
+        #E7CFA0 3px,
+        #E7CFA0 5px
+      );
+    }
+
+    .dot-chart {
+      position: relative;
+      display: grid;
+      grid-template-columns: 142px minmax(0, 1fr);
+      column-gap: 16px;
+    }
+
+    .dot-chart-header {
+      grid-column: 2;
+      position: relative;
+      height: 22px;
+      margin-bottom: 4px;
+    }
+
+    .ref-banner {
+      position: absolute;
+      top: 0;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--part-ink);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .ref-banner-savings {
+      left: 71.43%;
+      transform: translateX(-50%);
+    }
+
+    .ref-banner-cost {
+      left: 78.57%;
+      transform: translateX(-50%);
+    }
+
+    .chart-body {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      position: relative;
+    }
+
+    .chart-track-bg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 158px;
+      right: 0;
+      pointer-events: none;
+      border-bottom: 1.5px solid var(--rule-strong);
+      z-index: 0;
+    }
+
+    .grid-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #DCE3EB;
+    }
+
+    .ref-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 2px dashed var(--part-ink);
+    }
+
+    .cost-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-left: 1px solid var(--part-border);
+      border-right: 1px solid var(--part-border);
+      background: repeating-linear-gradient(
+        45deg,
+        var(--part-bg),
+        var(--part-bg) 4px,
+        #ECD7AC 4px,
+        #ECD7AC 6px
+      );
+    }
+
+    .chart-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      align-items: center;
+      min-height: 76px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .chart-row-short {
+      min-height: 54px;
+    }
+
+    .row-title {
+      grid-column: 1;
+      text-align: right;
+      padding-right: 4px;
+    }
+
+    .row-name {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .row-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .row-plot {
+      grid-column: 2;
+      position: relative;
+      height: 72px;
+    }
+
+    .chart-row-short .row-plot {
+      height: 46px;
+    }
+
+    .range-bar {
+      position: absolute;
+      top: 34px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--chart-range);
+      transform: translateY(-50%);
+    }
+
+    .marker {
+      position: absolute;
+      top: 34px;
+      transform: translate(-50%, -50%);
+    }
+
+    .chart-row-short .marker {
+      top: 23px;
+    }
+
+    .marker-bce {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 2.5px solid var(--chart-bce);
+      z-index: 2;
+    }
+
+    .marker-telus {
+      width: 12px;
+      height: 12px;
+      background: var(--chart-telus);
+      z-index: 2;
+    }
+
+    .marker-avg {
+      width: 12px;
+      height: 12px;
+      background: var(--chart-avg);
+      transform: translate(-50%, -50%) rotate(45deg);
+      z-index: 3;
+    }
+
+    .marker-flat {
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-bottom: 13px solid var(--ink-muted);
+      z-index: 2;
+    }
+
+    .pt-label {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      line-height: 1.2;
+      white-space: nowrap;
+      z-index: 4;
+    }
+
+    .pt-avg {
+      top: 4px;
+      font-weight: 700;
+      color: var(--ink);
+      transform: translateX(-50%);
+    }
+
+    .pt-bce {
+      top: 48px;
+      color: var(--chart-bce);
+      font-weight: 600;
+    }
+
+    .pt-telus {
+      top: 48px;
+      color: var(--chart-telus);
+      font-weight: 600;
+    }
+
+    .pt-center {
+      transform: translateX(-50%);
+    }
+
+    .pt-inline-left {
+      top: 26px;
+      color: var(--chart-bce);
+      font-weight: 600;
+    }
+
+    .pt-inline-right {
+      top: 26px;
+      color: var(--chart-telus);
+      font-weight: 600;
+    }
+
+    .pt-flat {
+      top: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .chart-axis {
+      grid-column: 2;
+      position: relative;
+      height: 26px;
+      margin-top: 6px;
+    }
+
+    .axis-tick {
+      position: absolute;
+      top: 0;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      transform: translateX(-50%);
+    }
+
+    .axis-tick-start {
+      left: 0;
+      transform: none;
+    }
+
+    .axis-tick-end {
+      right: 0;
+      transform: none;
+    }
+
+    .axis-tick-key {
+      font-weight: 700;
+      color: var(--part-ink);
+    }
+
+    .axis-unit {
+      grid-column: 2;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .figure-caption {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dotted var(--rule);
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 16px;
+    }
+
+    /* Data tables */
+    .table-wrap {
+      background: var(--bg-paper);
+      border: 1px solid #CFD7E0;
+      border-radius: 4px;
+      padding: 14px 18px 16px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .data-table caption {
+      text-align: left;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding-bottom: 10px;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 9px 10px 9px 0;
+      border-bottom: 1px solid #E1E6EC;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child th,
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .data-table thead th {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .data-table .num-col {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .data-table th:last-child,
+    .data-table td:last-child {
+      padding-right: 0;
+    }
+
+    .data-table .emphasis-cell {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .standalone-benchmark {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--rule-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      font-size: 0.9rem;
+    }
+
+    .standalone-benchmark strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Return pair readout: unified comparison panel */
+    .return-pair {
+      background: var(--bg-paper);
+      border: 1px solid #CFD7E0;
+      border-radius: 4px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 16px;
+    }
+
+    .return-measure {
+      padding: 16px 18px;
+    }
+
+    .return-measure + .return-measure {
+      border-left: 1px dashed var(--rule-strong);
+      background: var(--bg-paper-alt);
+    }
+
+    .return-measure h3 {
+      font-size: 0.95rem;
+      font-weight: 650;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .return-big {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .return-range {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Limits & check lists */
+    .check-list {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid #C5CED9;
+    }
+
+    .check-list li {
+      padding: 11px 0;
+      border-bottom: 1px solid #C5CED9;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 16px;
+    }
+
+    .check-list code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--bg-paper);
+      border: 1px solid #CFD7E0;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1.5px solid #B8C3D0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    footer p + p {
+      margin-top: 6px;
+    }
+
+    /* Mobile layout: zero sideways scroll & chart text stays >= 12px down to 360px */
+    @media (max-width: 620px) {
+      .register-stage {
+        padding-top: 18px;
+        margin-bottom: 36px;
+      }
+
+      .receipt-paper {
+        padding: 22px 16px 22px;
+      }
+
+      .receipt-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+
+      .receipt-table,
+      .receipt-table tbody,
+      .receipt-table tr,
+      .receipt-table th,
+      .receipt-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .receipt-table tbody tr {
+        padding: 14px 0;
+        border-bottom: 1px dotted var(--rule-strong);
+      }
+
+      .receipt-table tbody tr:last-child {
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .receipt-table tbody th,
+      .receipt-table tbody td,
+      .receipt-table tbody td.col-got,
+      .receipt-table tbody td.col-verdict,
+      .receipt-table tbody tr:last-child th,
+      .receipt-table tbody tr:last-child td {
+        padding: 0;
+        border-bottom: 0;
+        width: 100%;
+        text-align: left;
+      }
+
+      .receipt-table tbody th {
+        margin-bottom: 6px;
+        font-size: 0.98rem;
+      }
+
+      .receipt-table tbody td.col-got {
+        margin-bottom: 8px;
+      }
+
+      .receipt-table tbody td.col-got::before {
+        content: "What happened: ";
+        font-weight: 600;
+        color: var(--ink-muted);
+      }
+
+      .badge-stack {
+        align-items: flex-start;
+      }
+
+      .figure-box {
+        padding: 14px 12px 14px;
+      }
+
+      .dot-chart {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+      }
+
+      .dot-chart-header,
+      .chart-axis,
+      .axis-unit {
+        grid-column: 1;
+      }
+
+      .chart-track-bg {
+        left: 0;
+      }
+
+      .ref-banner-savings {
+        left: auto;
+        right: 0;
+        transform: none;
+      }
+
+      .ref-banner-cost {
+        left: auto;
+        right: 0;
+        transform: none;
+      }
+
+      .chart-row {
+        display: block;
+        min-height: 0;
+        padding-top: 8px;
+      }
+
+      .row-title {
+        text-align: left;
+        padding-right: 0;
+        margin-bottom: 4px;
+        background: rgba(250, 251, 252, 0.9);
+        display: inline-block;
+        padding: 0 6px 2px 0;
+      }
+
+      .row-plot {
+        height: 70px;
+      }
+
+      .chart-row-short .row-plot {
+        height: 44px;
+      }
+
+      .return-pair {
+        grid-template-columns: 1fr;
+      }
+
+      .return-measure + .return-measure {
+        border-left: 0;
+        border-top: 1px dashed var(--rule-strong);
+      }
+
+      .table-wrap {
+        padding: 12px 12px 14px;
+      }
+
+      .data-table {
+        font-size: 0.875rem;
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 8px 6px 8px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" class="page">
+    <!-- 1. The finding + 2. The receipt -->
+    <div class="register-stage">
+      <div class="printer-slot" aria-hidden="true"></div>
+      <div class="printer-chute">
+        <article class="receipt-paper" aria-labelledby="receipt-heading">
+          <header class="receipt-top">
+            <span class="receipt-brand">Rogers–Shaw merger receipt</span>
+            <span class="receipt-meta">Announced March 15, 2021; closed April 3, 2023</span>
+          </header>
+
+          <section class="finding" aria-label="Main finding">
+            <h1 id="receipt-heading">Rogers said buying Shaw would save <data value="1000" data-cell="Receipt!synergies!promised">$1 billion</data> a year. Only part shows up in the accounts.</h1>
+            <p class="finding-lead">
+              Rogers Communications bought Shaw Communications in a Canadian telecom merger. We rebuilt the deal using announcement-day documents alone, froze that model, and checked it against 2024 annual reports and two rivals outside the deal (BCE and TELUS). We could find only part of the promised savings in the accounts. The return on the price was <data class="num" value="0.05268816419569975" data-cell="Receipt!deal_return!Average">5.3%</data> a year on our planned measure, inside the <data class="num" value="0.05" data-cell="Receipt!cost_of_capital_low">5%</data> to <data class="num" value="0.06" data-cell="Receipt!cost_of_capital_high">6%</data> cost of the money, and <data class="num" value="0.024584829199026426" data-cell="Receipt!deal_return_full_depreciation!Average">2.5%</data> counting all the wear and tear Rogers books on what it bought, below it. So the price hasn’t clearly been earned back.
+            </p>
+            <p class="finding-note">All amounts are in Canadian dollars. Figures are provisional while review is underway.</p>
+          </section>
+
+          <hr class="receipt-divider">
+
+          <section aria-labelledby="promises-heading">
+            <h2 id="promises-heading" class="receipt-section-title">Seven promises checked against the filings</h2>
+
+            <table class="receipt-table">
+              <thead>
+                <tr>
+                  <th scope="col">Promised</th>
+                  <th scope="col">What happened</th>
+                  <th scope="col">Verdict</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    Savings above <data class="num" value="1000" data-cell="Receipt!synergies!promised">$1 billion</data> a year within two years
+                  </th>
+                  <td class="col-got">
+                    Rogers reported <data class="num" value="1000" data-cell="Receipt!synergies!got">$1 billion</data> a year by early 2024.
+                  </td>
+                  <td class="col-verdict">
+                    <span class="badge badge-part"><span aria-hidden="true">◐</span> company says met, filings can’t confirm</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row">
+                    Higher earnings per share
+                    <span class="sub-note">2022 alone vs. 2024 combined</span>
+                  </th>
+                  <td class="col-got">
+                    <span>As reported: <data class="num" value="3.33" data-cell="Forecast!actual_eps!FY2022">$3.33</data> to <data class="num" value="3.25" data-cell="Forecast!actual_eps!FY2024">$3.25</data>.</span>
+                    <span class="sub-line">As adjusted by Rogers (leaving out one-off costs and <data class="num" value="-917" data-cell="Results!Rogers.shaw_fair_value_depreciation.FY2024.RCI_AR24!Value">$917 million</data> of depreciation on what it bought): <data class="num" value="3.79" data-cell="Forecast!actual_eps_adjusted!FY2022">$3.79</data> to <data class="num" value="5.09" data-cell="Forecast!actual_eps_adjusted!FY2024">$5.09</data>.</span>
+                    <span class="sub-note">Extra information (not used for the verdict): with that depreciation counted, about <data class="num" value="3.8244026217228466" data-cell="Receipt!eps_adjusted_with_depreciation!figure_2024">$3.82</data>.</span>
+                  </td>
+                  <td class="col-verdict">
+                    <span class="badge-stack">
+                      <span class="badge badge-not-met"><span aria-hidden="true">✕</span> reported: not met</span>
+                      <span class="badge badge-met"><span aria-hidden="true">✓</span> adjusted: met</span>
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Higher cash flow per share</th>
+                  <td class="col-got">
+                    <data class="num" value="8.897029702970297" data-cell="Forecast!actual_cash_flow_per_share!FY2022">$8.90</data> in 2022 to <data class="num" value="10.636704119850187" data-cell="Forecast!actual_cash_flow_per_share!FY2024">$10.64</data> in 2024.
+                  </td>
+                  <td class="col-verdict">
+                    <span class="badge badge-met"><span aria-hidden="true">✓</span> met</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Debt just over <data class="num" value="5" data-cell="Receipt!leverage!promised">5</data> times yearly earnings at closing</th>
+                  <td class="col-got">
+                    <data class="num" value="5.1" data-cell="Receipt!leverage!got">5.1</data> times counting a full year of Shaw’s earnings.
+                    <span class="sub-note">Rogers also printed <data class="num" value="6.2" data-cell="Results!Rogers.debt_leverage_ratio.2023-06-30.RCI_Q223!Value">6.2</data> times counting only the three months since closing.</span>
+                  </td>
+                  <td class="col-verdict">
+                    <span class="badge badge-met"><span aria-hidden="true">✓</span> met</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Dividends below <data class="num" value="0.3" data-cell="Receipt!payout!promised">30%</data> of earnings within 24 months</th>
+                  <td class="col-got">
+                    <data class="num" value="0.352" data-cell="Forecast!payout_free_cash_flow!actual">35.2%</data> of free cash flow and <data class="num" value="0.618" data-cell="Forecast!payout_net_income!actual">61.8%</data> of net income in 2024.
+                  </td>
+                  <td class="col-verdict">
+                    <span class="badge badge-not-met"><span aria-hidden="true">✕</span> not met</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Investment-grade credit rating kept</th>
+                  <td class="col-got">
+                    Yes, kept at <data class="num" value="4" data-cell="Receipt!rating!got">4</data> rating agencies.
+                  </td>
+                  <td class="col-verdict">
+                    <span class="badge badge-met"><span aria-hidden="true">✓</span> met</span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th scope="row">Closing in the first half of 2022</th>
+                  <td class="col-got">
+                    Closed April 3, 2023.
+                  </td>
+                  <td class="col-verdict">
+                    <span class="badge badge-not-met"><span aria-hidden="true">✕</span> not met</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="receipt-tally">
+              <span class="tally-label">Receipt total (7 promises)</span>
+              <span class="tally-value">3 met, 2 not met, 1 split, 1 unconfirmed</span>
+            </div>
+            <p class="tally-stamp">
+              <span aria-hidden="true">◐</span> Bottom line: Savings are partly visible in 2024 accounts. Return on the price was <data class="num" value="0.05268816419569975" data-cell="Receipt!deal_return!Average">5.3%</data> a year on our planned measure (inside the <data class="num" value="0.05" data-cell="Receipt!cost_of_capital_low">5%</data> to <data class="num" value="0.06" data-cell="Receipt!cost_of_capital_high">6%</data> cost of the money) and <data class="num" value="0.024584829199026426" data-cell="Receipt!deal_return_full_depreciation!Average">2.5%</data> with all depreciation on what Rogers bought counted (below it), so the price hasn’t clearly been earned back.
+            </p>
+          </section>
+        </article>
+        <svg class="receipt-tear" viewBox="0 0 640 12" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L640,0 L640,2 L624,11 L608,2 L592,11 L576,2 L560,11 L544,2 L528,11 L512,2 L496,11 L480,2 L464,11 L448,2 L432,11 L416,2 L400,11 L384,2 L368,11 L352,2 L336,11 L320,2 L304,11 L288,2 L272,11 L256,2 L240,11 L224,2 L208,11 L192,2 L176,11 L160,2 L144,11 L128,2 L112,11 L96,2 L80,11 L64,2 L48,11 L32,2 L16,11 L0,2 Z" fill="#FAFBFC"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 3. The main chart -->
+    <section class="audit-section" aria-labelledby="savings-heading">
+      <h2 id="savings-heading">How much of the <data value="1000" data-cell="Receipt!synergies!promised">$1 billion</data> shows up in the accounts?</h2>
+      <p class="section-intro">
+        Annual reports don’t have a line called “synergies.” We ran three tests on 2024 accounts (in millions) using BCE and TELUS as yardsticks for what might have happened without a merger. The spread between the two peers is part of the finding, so every average is shown alongside its range.
+      </p>
+
+      <figure class="figure-box">
+        <ul class="chart-legend" aria-label="Chart legend">
+          <li><span class="key-shape shape-bce" aria-hidden="true"></span> BCE</li>
+          <li class="legend-strong"><span class="key-shape shape-avg" aria-hidden="true"></span> Average</li>
+          <li><span class="key-shape shape-telus" aria-hidden="true"></span> TELUS</li>
+          <li><span class="key-shape shape-flat" aria-hidden="true"></span> No yardstick</li>
+        </ul>
+
+        <div class="dot-chart" role="group" aria-label="2024 savings estimates in millions against the 1,000 Rogers reported">
+          <div class="dot-chart-header">
+            <span class="ref-banner ref-banner-savings">Rogers reported: <data value="1000" data-cell="Receipt!synergies!got">1,000</data></span>
+          </div>
+
+          <div class="chart-body">
+            <div class="chart-track-bg" aria-hidden="true">
+              <span class="grid-line" style="left: 0%"></span>
+              <span class="grid-line" style="left: 35.71%"></span>
+              <span class="ref-line" style="left: 71.43%"></span>
+              <span class="grid-line" style="left: 100%"></span>
+            </div>
+
+            <!-- Row 1: Cost test (BCE 82, Avg 662, TELUS 1,242 on 0..1400) -->
+            <div class="chart-row">
+              <div class="row-title">
+                <span class="row-name">Cost test</span>
+                <span class="row-sub">costs vs. peers</span>
+              </div>
+              <div class="row-plot">
+                <span class="range-bar" style="left: 5.83%; width: 82.87%" aria-hidden="true"></span>
+                <span class="marker marker-bce" style="left: 5.83%" aria-hidden="true"></span>
+                <span class="marker marker-avg" style="left: 47.26%" aria-hidden="true"></span>
+                <span class="marker marker-telus" style="left: 88.70%" aria-hidden="true"></span>
+
+                <span class="pt-label pt-avg" style="left: 47.26%"><data value="661.6714569559208" data-cell="Receipt!cost_test!Average">662</data> avg</span>
+                <span class="pt-label pt-bce" style="left: 0">BCE <data value="81.60065839453091" data-cell="Receipt!cost_test!BCE">82</data></span>
+                <span class="pt-label pt-telus" style="right: 0">TELUS <data value="1241.7422555173107" data-cell="Receipt!cost_test!TELUS">1,242</data></span>
+              </div>
+            </div>
+
+            <!-- Row 2: Margin test (BCE 502, Avg 517, TELUS 531 on 0..1400) -->
+            <div class="chart-row">
+              <div class="row-title">
+                <span class="row-name">Margin test</span>
+                <span class="row-sub">margin vs. peers</span>
+              </div>
+              <div class="row-plot">
+                <span class="range-bar" style="left: 35.88%; width: 2.06%" aria-hidden="true"></span>
+                <span class="marker marker-bce" style="left: 35.88%" aria-hidden="true"></span>
+                <span class="marker marker-telus" style="left: 37.94%" aria-hidden="true"></span>
+                <span class="marker marker-avg" style="left: 36.91%" aria-hidden="true"></span>
+
+                <span class="pt-label pt-avg" style="left: 36.91%"><data value="516.7772713078075" data-cell="Receipt!margin_test!Average">517</data> avg</span>
+                <span class="pt-label pt-inline-left" style="right: 67.5%">BCE <data value="502.35288176056355" data-cell="Receipt!margin_test!BCE">502</data></span>
+                <span class="pt-label pt-inline-right" style="left: 41.5%">TELUS <data value="531.2016608550515" data-cell="Receipt!margin_test!TELUS">531</data></span>
+              </div>
+            </div>
+
+            <!-- Row 3: No yardstick (137 on 0..1400) -->
+            <div class="chart-row chart-row-short">
+              <div class="row-title">
+                <span class="row-name">No yardstick</span>
+                <span class="row-sub">2022 costs flat</span>
+              </div>
+              <div class="row-plot">
+                <span class="marker marker-flat" style="left: 9.79%" aria-hidden="true"></span>
+                <span class="pt-label pt-flat" style="left: calc(9.79% + 14px)"><data value="137" data-cell="Receipt!cost_test!No peers">137</data></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-axis" aria-hidden="true">
+            <span class="axis-tick axis-tick-start">0</span>
+            <span class="axis-tick" style="left: 35.71%">500</span>
+            <span class="axis-tick axis-tick-key" style="left: 71.43%">1,000</span>
+            <span class="axis-tick axis-tick-end">1,400</span>
+          </div>
+          <div class="axis-unit">2024 implied savings ($ millions)</div>
+        </div>
+
+        <figcaption class="figure-caption">
+          <span>Pre-set rule: “visible” requires both averages at or above <data value="1000" data-cell="Receipt!synergies!promised">1,000</data>; “partly visible” means both are above 0.</span>
+          <span class="badge badge-part"><span aria-hidden="true">◐</span> Verdict: partly visible</span>
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>2024 peer-yardstick savings tests, in $ millions (Rogers reported <data value="1000" data-cell="Receipt!synergies!got">1,000</data>)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Test</th>
+              <th scope="col" class="num-col">BCE</th>
+              <th scope="col" class="num-col">TELUS</th>
+              <th scope="col" class="num-col">Average</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cost test</th>
+              <td class="num-col"><data value="81.60065839453091" data-cell="Receipt!cost_test!BCE">82</data></td>
+              <td class="num-col"><data value="1241.7422555173107" data-cell="Receipt!cost_test!TELUS">1,242</data></td>
+              <td class="num-col emphasis-cell"><data value="661.6714569559208" data-cell="Receipt!cost_test!Average">662</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Margin test</th>
+              <td class="num-col"><data value="502.35288176056355" data-cell="Receipt!margin_test!BCE">502</data></td>
+              <td class="num-col"><data value="531.2016608550515" data-cell="Receipt!margin_test!TELUS">531</data></td>
+              <td class="num-col emphasis-cell"><data value="516.7772713078075" data-cell="Receipt!margin_test!Average">517</data></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="standalone-benchmark">
+          <span>Costs held at 2022 with no yardstick (not an average)</span>
+          <strong><data value="137" data-cell="Receipt!cost_test!No peers">137</data> ($ millions)</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Was the price earned back? -->
+    <section class="audit-section" aria-labelledby="return-heading">
+      <h2 id="return-heading">Was the price earned back?</h2>
+      <p class="section-intro">
+        Rogers paid <data class="num" value="24048" data-cell="Receipt!price!Average">$24.0 billion</data> for Shaw’s wireline business (cash and shares paid, debt and leases taken on, plus deal costs, less proceeds from selling Freedom Mobile). We compare the deal’s 2024 after-tax return against a <data class="num" value="0.05" data-cell="Receipt!cost_of_capital_low">5%</data> to <data class="num" value="0.06" data-cell="Receipt!cost_of_capital_high">6%</data> cost of money using two depreciation measures, always shown together: Shaw’s own old depreciation, and counting all the wear and tear Rogers books on what it bought (adding the <data class="num" value="-917" data-cell="Results!Rogers.shaw_fair_value_depreciation.FY2024.RCI_AR24!Value">$917 million</data> of 2024 depreciation and amortization Rogers records on the extra value it gave Shaw’s assets).
+      </p>
+
+      <figure class="figure-box">
+        <ul class="chart-legend" aria-label="Return chart legend">
+          <li><span class="key-shape shape-telus" aria-hidden="true"></span> TELUS</li>
+          <li class="legend-strong"><span class="key-shape shape-avg" aria-hidden="true"></span> Average</li>
+          <li><span class="key-shape shape-bce" aria-hidden="true"></span> BCE</li>
+          <li><span class="key-shape shape-band" aria-hidden="true"></span> Cost of money (<data value="0.05" data-cell="Receipt!cost_of_capital_low">5%</data>–<data value="0.06" data-cell="Receipt!cost_of_capital_high">6%</data>)</li>
+        </ul>
+
+        <div class="dot-chart" role="group" aria-label="2024 return on the $24.0 billion price against the 5% to 6% cost of money">
+          <div class="dot-chart-header">
+            <span class="ref-banner ref-banner-cost">Cost of money: <data value="0.05" data-cell="Receipt!cost_of_capital_low">5%</data>–<data value="0.06" data-cell="Receipt!cost_of_capital_high">6%</data></span>
+          </div>
+
+          <div class="chart-body">
+            <div class="chart-track-bg" aria-hidden="true">
+              <span class="grid-line" style="left: 0%"></span>
+              <span class="grid-line" style="left: 28.57%"></span>
+              <span class="grid-line" style="left: 57.14%"></span>
+              <span class="cost-band" style="left: 71.43%; width: 14.29%"></span>
+              <span class="grid-line" style="left: 100%"></span>
+            </div>
+
+            <!-- Row 1: Planned view (TELUS 4.2%, Avg 5.3%, BCE 6.3% on 0..7%) -->
+            <div class="chart-row">
+              <div class="row-title">
+                <span class="row-name">Planned view</span>
+                <span class="row-sub">Shaw’s old depreciation</span>
+              </div>
+              <div class="row-plot">
+                <span class="range-bar" style="left: 60.60%; width: 29.34%" aria-hidden="true"></span>
+                <span class="marker marker-telus" style="left: 60.60%" aria-hidden="true"></span>
+                <span class="marker marker-avg" style="left: 75.27%" aria-hidden="true"></span>
+                <span class="marker marker-bce" style="left: 89.94%" aria-hidden="true"></span>
+
+                <span class="pt-label pt-avg" style="left: 75.27%"><data value="0.05268816419569975" data-cell="Receipt!deal_return!Average">5.3%</data> avg</span>
+                <span class="pt-label pt-telus" style="right: 34%">TELUS <data value="0.042418853725827" data-cell="Receipt!deal_return!TELUS">4.2%</data></span>
+                <span class="pt-label pt-bce" style="right: 0">BCE <data value="0.06295747466557249" data-cell="Receipt!deal_return!BCE">6.3%</data></span>
+              </div>
+            </div>
+
+            <!-- Row 2: Full depreciation (TELUS 1.4%, Avg 2.5%, BCE 3.5% on 0..7%) -->
+            <div class="chart-row">
+              <div class="row-title">
+                <span class="row-name">All wear &amp; tear</span>
+                <span class="row-sub">full depreciation booked</span>
+              </div>
+              <div class="row-plot">
+                <span class="range-bar" style="left: 20.45%; width: 29.34%" aria-hidden="true"></span>
+                <span class="marker marker-telus" style="left: 20.45%" aria-hidden="true"></span>
+                <span class="marker marker-avg" style="left: 35.12%" aria-hidden="true"></span>
+                <span class="marker marker-bce" style="left: 49.79%" aria-hidden="true"></span>
+
+                <span class="pt-label pt-avg" style="left: 35.12%"><data value="0.024584829199026426" data-cell="Receipt!deal_return_full_depreciation!Average">2.5%</data> avg</span>
+                <span class="pt-label pt-telus" style="left: 10%">TELUS <data value="0.014315518729153685" data-cell="Receipt!deal_return_full_depreciation!TELUS">1.4%</data></span>
+                <span class="pt-label pt-bce" style="left: 44%">BCE <data value="0.03485413966889916" data-cell="Receipt!deal_return_full_depreciation!BCE">3.5%</data></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-axis" aria-hidden="true">
+            <span class="axis-tick axis-tick-start">0%</span>
+            <span class="axis-tick" style="left: 28.57%">2%</span>
+            <span class="axis-tick" style="left: 57.14%">4%</span>
+            <span class="axis-tick axis-tick-key" style="left: 71.43%">5%</span>
+            <span class="axis-tick axis-tick-key" style="left: 85.71%">6%</span>
+            <span class="axis-tick axis-tick-end">7%</span>
+          </div>
+          <div class="axis-unit">2024 after-tax return on price</div>
+        </div>
+      </figure>
+
+      <div class="return-pair">
+        <div class="return-measure">
+          <h3>Planned view (Shaw’s old depreciation)</h3>
+          <p class="return-big"><data value="0.05268816419569975" data-cell="Receipt!deal_return!Average">5.3%</data> a year</p>
+          <p class="return-range">
+            Range: <data class="num" value="0.042418853725827" data-cell="Receipt!deal_return!TELUS">4.2%</data> with TELUS to <data class="num" value="0.06295747466557249" data-cell="Receipt!deal_return!BCE">6.3%</data> with BCE. Inside the <data class="num" value="0.05" data-cell="Receipt!cost_of_capital_low">5%</data> to <data class="num" value="0.06" data-cell="Receipt!cost_of_capital_high">6%</data> cost of money.
+          </p>
+        </div>
+
+        <div class="return-measure">
+          <h3>Counting all the wear and tear Rogers books on what it bought</h3>
+          <p class="return-big"><data value="0.024584829199026426" data-cell="Receipt!deal_return_full_depreciation!Average">2.5%</data> a year</p>
+          <p class="return-range">
+            Range: <data class="num" value="0.014315518729153685" data-cell="Receipt!deal_return_full_depreciation!TELUS">1.4%</data> with TELUS to <data class="num" value="0.03485413966889916" data-cell="Receipt!deal_return_full_depreciation!BCE">3.5%</data> with BCE. Below the <data class="num" value="0.05" data-cell="Receipt!cost_of_capital_low">5%</data> to <data class="num" value="0.06" data-cell="Receipt!cost_of_capital_high">6%</data> cost of money with both peers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. What we expected on announcement day against 2024 -->
+    <section class="audit-section" aria-labelledby="forecast-heading">
+      <h2 id="forecast-heading">What we expected on announcement day vs. 2024</h2>
+      <p class="section-intro">
+        Our frozen 2021 model was adjusted in one way: Shaw’s wireless arm (Freedom Mobile) was taken out, because regulators required it to be sold. Revenue came in slightly ahead of that forecast, while adjusted operating profit and margin came in below.
+      </p>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>2024 forecast without Shaw wireless against 2024 actuals</caption>
+          <thead>
+            <tr>
+              <th scope="col">Line</th>
+              <th scope="col" class="num-col">Expected (2021 model)</th>
+              <th scope="col" class="num-col">Got (2024)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Revenue</th>
+              <td class="num-col"><data value="20194.958904847037" data-cell="Forecast!revenue!without_wireless">$20.2B</data></td>
+              <td class="num-col emphasis-cell"><data value="20604" data-cell="Forecast!revenue!actual">$20.6B</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Adjusted operating profit</th>
+              <td class="num-col"><data value="9766.40469363025" data-cell="Forecast!ebitda!without_wireless">$9.77B</data></td>
+              <td class="num-col emphasis-cell"><data value="9617" data-cell="Forecast!ebitda!actual">$9.62B</data></td>
+            </tr>
+            <tr>
+              <th scope="row">Margin</th>
+              <td class="num-col"><data value="0.48360606920008103" data-cell="Forecast!margin!without_wireless">48.4%</data></td>
+              <td class="num-col emphasis-cell"><data value="0.46675402834401086" data-cell="Forecast!margin!actual">46.7%</data></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. What this can't show -->
+    <section class="audit-section" aria-labelledby="limits-heading">
+      <h2 id="limits-heading">What this can’t show</h2>
+      <p>
+        This is one deal measured against two peers, not a controlled experiment. BCE and TELUS also moved differently. TELUS bought LifeWorks in late 2022, which likely pushed up its costs and widened the cost-test spread.
+      </p>
+      <p>
+        We can’t say what would have happened without the merger, what the company counted as a saving, or whether customers paid for it through higher bills or weaker service. A real cost cut can still be hidden by inflation, new spending, or lost revenue.
+      </p>
+    </section>
+
+    <!-- 7. How to check it -->
+    <section class="audit-section" aria-labelledby="check-heading">
+      <h2 id="check-heading">How to check it</h2>
+      <p>
+        The announcement-day model and the judging rules were committed before the later reports were opened (tagged <code translate="no">announcement-day</code> in git), and changes made afterwards are listed with dates. Every input carries its source document and page number, and an independent Python program recomputes the workbook from scratch.
+      </p>
+
+      <ul class="check-list">
+        <li>
+          <span>Full repository and audit trail</span>
+          <a href="https://github.com/vtalla-hq/deal-receipt">github.com/vtalla-hq/deal-receipt</a>
+        </li>
+        <li>
+          <span>Final Excel workbook with live formulas</span>
+          <a href="https://github.com/vtalla-hq/deal-receipt/blob/main/model/final/deal_receipt.xlsx">model/final/deal_receipt.xlsx</a>
+        </li>
+        <li>
+          <span>Judging rules and later changes</span>
+          <a href="https://github.com/vtalla-hq/deal-receipt/blob/main/docs/RECEIPT_PLAN.md">docs/RECEIPT_PLAN.md</a>
+        </li>
+        <li>
+          <span>Prior art and background review</span>
+          <a href="https://github.com/vtalla-hq/deal-receipt/blob/main/docs/PRIOR_ART.md">docs/PRIOR_ART.md</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 8. Footer -->
+    <footer>
+      <p>Not investment advice. Not connected to Rogers or Shaw.</p>
+      <p>Claude Code agents did most of the building.</p>
+    </footer>
+  </main>
+</body>
+</html>

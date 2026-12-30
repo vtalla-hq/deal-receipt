@@ -133,7 +133,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    h1, h2, h3 {
+    h1, h2, h3, #return-heading {
       margin: 0;
       line-height: 1.2;
       letter-spacing: -0.02em;
@@ -1385,10 +1385,13 @@
       color: var(--ink);
     }
 
-    /* Yardstick interactive focus states */
-    .workbench-scope[data-active-yardstick="bce"] .marker:not(.marker-bce),
+    /* Yardstick interactive focus states (keep non-active text labels >= 4.5:1 contrast) */
+    .workbench-scope[data-active-yardstick="bce"] .marker:not(.marker-bce) {
+      opacity: 0.45;
+    }
     .workbench-scope[data-active-yardstick="bce"] .pt-label:not(.pt-bce):not(.pt-inline-left) {
-      opacity: 0.38;
+      color: var(--ink-muted);
+      font-weight: 500;
     }
     .workbench-scope[data-active-yardstick="bce"] .marker-bce {
       transform: translate(-50%, -50%) scale(1.28);
@@ -1396,9 +1399,12 @@
       z-index: 5;
     }
 
-    .workbench-scope[data-active-yardstick="telus"] .marker:not(.marker-telus),
+    .workbench-scope[data-active-yardstick="telus"] .marker:not(.marker-telus) {
+      opacity: 0.45;
+    }
     .workbench-scope[data-active-yardstick="telus"] .pt-label:not(.pt-telus):not(.pt-inline-right) {
-      opacity: 0.38;
+      color: var(--ink-muted);
+      font-weight: 500;
     }
     .workbench-scope[data-active-yardstick="telus"] .marker-telus {
       transform: translate(-50%, -50%) scale(1.28);
@@ -1406,9 +1412,12 @@
       z-index: 5;
     }
 
-    .workbench-scope[data-active-yardstick="flat"] .savings-chart .marker:not(.marker-flat),
+    .workbench-scope[data-active-yardstick="flat"] .savings-chart .marker:not(.marker-flat) {
+      opacity: 0.45;
+    }
     .workbench-scope[data-active-yardstick="flat"] .savings-chart .pt-label:not(.pt-flat) {
-      opacity: 0.34;
+      color: var(--ink-muted);
+      font-weight: 500;
     }
     .workbench-scope[data-active-yardstick="flat"] .marker-flat {
       transform: translate(-50%, -50%) scale(1.25);
@@ -2363,7 +2372,7 @@
                     <span class="drawer-cite-val">Rogers 2024 Annual Report, PDF p. 101 (reported), p. 19 (adjusted), p. 52 ($917M fair-value depreciation)</span>
                   </div>
                   <div class="drawer-note">
-                    Pre-set rule: an accretive promise passes only if 2024 beats both 2022 and our standalone forecast for Rogers without Shaw. Both printed measures point in opposite directions, so both are shown; the $3.82 view putting back fair-value depreciation was added after opening the filings and is not used for the headline verdict.
+                    Rule set after opening the reports (Dec 28 amendment): an accretive promise passes only if 2024 beats both 2022 and our standalone forecast for Rogers without Shaw. Both printed measures point in opposite directions, so both are shown; the $3.82 view putting back fair-value depreciation was added after opening the filings and is not used for the headline verdict.
                   </div>
                 </div>
               </td>
@@ -2391,7 +2400,7 @@
                 <div class="drawer-panel">
                   <div>
                     <span class="drawer-cite-label">Primary filing citation</span>
-                    <span class="drawer-cite-val">Rogers 2024 Annual Report, PDF page 105 (operating cash flow &amp; share count)</span>
+                    <span class="drawer-cite-val">Rogers 2024 Annual Report, PDF page 105 (operating cash flow) &amp; page 67 (weighted shares)</span>
                   </div>
                   <div class="drawer-note">
                     Operating cash flow per share rose from $8.90 in 2022 to $10.64 in 2024, clearing both 2022 and our standalone Rogers-without-Shaw forecast.
@@ -2534,7 +2543,7 @@
               <span class="badge badge-part">1 unconfirmed</span>
             </span>
           </div>
-          <span class="mono" style="font-size: 0.78rem; color: var(--ink-muted);">Source: Receipt sheet rows 4–12</span>
+          <span class="mono" style="font-size: 0.78rem; color: var(--ink-muted);">Source: Receipt sheet rows 5–13</span>
         </div>
 
         <p class="tally-stamp">
@@ -2575,7 +2584,7 @@
           </div>
         </div>
 
-        <div class="telemetry-grid" aria-live="polite">
+        <div class="telemetry-grid">
           <div class="telemetry-cell">
             <div class="telemetry-k">Cost test implied savings</div>
             <div class="telemetry-v" id="tel-cost">$662M</div>
@@ -2615,7 +2624,7 @@
         </div>
 
         <div class="yardstick-context">
-          <span id="ys-context-text"><strong>Peer Average:</strong> Equal-weighted BCE and TELUS baseline. Cost test ($662M) and margin test ($517M) both exceed zero but sit below $1,000M — verdict: partly visible.</span>
+          <span id="ys-context-text" aria-live="polite"><strong>Peer Average:</strong> Equal-weighted BCE and TELUS baseline. Cost test ($662M) and margin test ($517M) both exceed zero but sit below $1,000M — verdict: partly visible.</span>
           <span class="badge badge-part" id="ys-verdict-badge"><span aria-hidden="true">◐</span> Partly visible</span>
         </div>
       </div>
@@ -3027,9 +3036,9 @@
             <span class="stage-check">0 wrong</span>
           </div>
           <h3>DAX &amp; VBA Scenarios</h3>
-          <div class="stage-metric">23 DAX measures</div>
+          <div class="stage-metric">11 DAX measures / 23 checks</div>
           <p class="stage-desc">
-            Power BI measures verified directly inside Excel’s Data Model (7 fail when deliberately broken), paired with the compiled <code translate="no">vba/Scenarios.bas</code> scenario runner.
+            11 Power BI measures (23 filter-state values) verified directly inside Excel’s Data Model (7 fail when deliberately broken), paired with the compiled <code translate="no">vba/Scenarios.bas</code> scenario runner.
           </p>
           <code class="stage-cmd" translate="no">scripts/build_powerbi.py &amp; add_macro.py</code>
         </article>
@@ -3199,7 +3208,7 @@
           costRatio: 0.0583,
           costTone: "is-miss",
           margin: "$502M",
-          marginSub: "BCE wireline/telecom margin benchmark",
+          marginSub: "BCE Bell CTS telecom margin benchmark",
           marginRatio: 0.3588,
           marginTone: "is-part",
           roic: "6.3%",
